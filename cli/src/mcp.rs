@@ -9,6 +9,12 @@ const MAX_LINE: usize = 64 * 1024;
 const CURRENT: &str = "2025-11-25";
 
 pub trait BoundProject {
+    /// A draft only offers the inbox. An unmapped session offers neither.
+    fn registered(&self) -> bool;
+    /// Shared clients must not receive paths from an owner-only project picker.
+    fn share_bindings(&self) -> bool {
+        false
+    }
     /// Return variable names only. Do not surface provider errors to clients.
     fn check(&mut self) -> Option<Report>;
     /// The command is fixed outside the protocol, and must still be authorized.
@@ -52,7 +58,7 @@ fn tool_result(id: &Value, value: Value, failed: bool) -> Value {
     )
 }
 
-fn tools(can_run: bool, can_propose: bool) -> Value {
+fn tools(can_run: bool, project: &impl BoundProject) -> Value {
     let no_args = json!({"type":"object","properties":{},"additionalProperties":false});
     let mut available = vec![
         json!({
@@ -68,10 +74,13 @@ fn tools(can_run: bool, can_propose: bool) -> Value {
             "annotations":{"readOnlyHint":false,"destructiveHint":false,"openWorldHint":false}
         }),
     ];
-    if can_propose {
-        available.extend(requests::tools());
+    if !project.registered() {
+        available.clear();
     }
-    if can_run {
+    if project.request_prefix().is_some() {
+        available.extend(requests::tools(project.share_bindings()));
+    }
+    if can_run && project.registered() {
         available.push(json!({
             "name":"vaultcenter_run",
             "description":"Executa apenas a tarefa fixa autorizada pelo dono. O processo não recebe entrada e a saída é descartada.",
@@ -98,24 +107,28 @@ fn call(id: &Value, params: &Value, can_run: bool, project: &mut impl BoundProje
         return bad();
     };
     match params.get("name").and_then(Value::as_str) {
-        Some("vaultcenter_status") if args.is_empty() => match project.check() {
-            Some(report) => tool_result(
-                id,
-                json!({
-                    "ok":report.missing.is_empty() && report.outdated.is_empty(),
-                    "count":report.count,
-                    "missing":report.missing,
-                    "outdated":report.outdated
-                }),
-                false,
-            ),
-            None => tool_result(id, json!({"ok":false,"error":"check_unavailable"}), true),
-        },
-        Some("vaultcenter_run") if can_run && args.is_empty() => match project.run() {
-            Some(ok) => tool_result(id, json!({"ok":ok}), !ok),
-            None => tool_result(id, json!({"ok":false,"error":"task_unavailable"}), true),
-        },
-        Some("vaultcenter_request_access") if args.len() == 1 => {
+        Some("vaultcenter_status") if project.registered() && args.is_empty() => {
+            match project.check() {
+                Some(report) => tool_result(
+                    id,
+                    json!({
+                        "ok":report.missing.is_empty() && report.outdated.is_empty(),
+                        "count":report.count,
+                        "missing":report.missing,
+                        "outdated":report.outdated
+                    }),
+                    false,
+                ),
+                None => tool_result(id, json!({"ok":false,"error":"check_unavailable"}), true),
+            }
+        }
+        Some("vaultcenter_run") if project.registered() && can_run && args.is_empty() => {
+            match project.run() {
+                Some(ok) => tool_result(id, json!({"ok":ok}), !ok),
+                None => tool_result(id, json!({"ok":false,"error":"task_unavailable"}), true),
+            }
+        }
+        Some("vaultcenter_request_access") if project.registered() && args.len() == 1 => {
             let Some(name) = args.get("name").and_then(Value::as_str) else {
                 return bad();
             };
@@ -132,9 +145,9 @@ fn call(id: &Value, params: &Value, can_run: bool, project: &mut impl BoundProje
             else {
                 return bad();
             };
-            let receipt = project
-                .propose_or_check(request)
-                .and_then(|raw| request.receipt(&raw, project.request_prefix()?));
+            let receipt = project.propose_or_check(request).and_then(|raw| {
+                request.receipt(&raw, project.request_prefix()?, project.share_bindings())
+            });
             match receipt {
                 Some(value) => tool_result(id, value, false),
                 None => tool_result(id, json!({"ok":false,"error":"request_unavailable"}), true),
@@ -184,7 +197,7 @@ fn dispatch(
         }
         "ping" => response(id, json!({})),
         _ if *state != State::Ready => error(id, -32002, "Inicialização incompleta."),
-        "tools/list" => response(id, tools(can_run, project.request_prefix().is_some())),
+        "tools/list" => response(id, tools(can_run, project)),
         "tools/call" => call(id, &msg["params"], can_run, project),
         _ => error(id, -32601, "Método desconhecido."),
     })

@@ -79,6 +79,129 @@ impl Fixture {
 }
 
 #[tokio::test]
+async fn first_approval_creates_only_the_reviewed_local_project_and_its_bindings() -> Result<()> {
+    let mut f = Fixture::new()?;
+    let dir = f.home.path().join("new-app");
+    fs::create_dir(&dir)?;
+    let dir = dir.canonicalize()?.to_str().unwrap().to_owned();
+    let pin = crate::runtime::directory_id(&dir)?;
+    let draft = f.db.mapped_project("local", "app", &dir)?;
+    let generate = json!({"kind":"generate","name":"TOKEN"});
+    let request = propose_for(&mut f.db, &f.w, &draft, &generate, Some(&pin))?;
+    let another = propose_for(
+        &mut f.db,
+        &f.w,
+        &draft,
+        &json!({"kind":"save","name":"SECOND"}),
+        Some(&pin),
+    )?;
+    let req = f.db.pending("local", field(&request, "id")?)?;
+    let sibling = f.db.pending("local", field(&another, "id")?)?;
+    let review = decision(
+        &mut f.db,
+        &f.w,
+        "requestReview",
+        &json!({"id":req.id}),
+        Zeroizing::default(),
+    )
+    .await?;
+    let pending = handle(
+        &mut f.db,
+        &f.w,
+        "pendingRequests",
+        &json!({}),
+        Zeroizing::default(),
+    )
+    .await?;
+    assert_eq!(pending[0], review);
+    assert_eq!(review["newProject"], true);
+    assert_eq!(review["dir"], dir);
+    assert_eq!(review["project"], "app");
+    assert_eq!(review["env"], "dev");
+    assert_eq!(review["defaultPath"], "/local/app/dev/token");
+    let mut modified = review.clone();
+    modified["newProject"] = json!(false);
+    assert!(decision(
+        &mut f.db,
+        &f.w,
+        "approveRequest",
+        &json!({"id":req.id,"review":modified}),
+        Zeroizing::default()
+    )
+    .await
+    .is_err());
+    assert!(f.db.project("local", "app", "dev").is_err());
+    assert!(f.provider.list().await?.is_empty());
+    let project = f.db.request_project(&req)?;
+    let input = json!({"bindings":{"TOKEN":review["defaultPath"]}});
+    let approved = approve(
+        &mut f.db,
+        &f.w,
+        &req,
+        &project,
+        &input,
+        Zeroizing::default(),
+        &f.provider,
+    )
+    .await?;
+    assert_eq!(approved["status"], "approved");
+    let registered = f.db.mapped_project("local", "app", &dir)?;
+    assert_eq!(registered.dir, dir);
+    assert_eq!(json!(registered.bindings), input["bindings"]);
+    assert!(registered.commands.is_empty());
+    assert_ne!(registered.revision, draft.revision);
+    // The old process can poll its exact receipt but cannot submit more work.
+    assert_eq!(
+        f.db.receipt_at("local", "app", "dev", &req.id, Some((&dir, &pin)))?,
+        approved
+    );
+    assert!(f
+        .db
+        .receipt_at("local", "app", "dev", &req.id, Some((&dir, "other-id")))
+        .is_err());
+    assert!(propose_for(&mut f.db, &f.w, &draft, &generate, Some(&pin)).is_err());
+    assert!(f.db.claim(&sibling, &Bindings::new()).is_err());
+    let updated = f.current(&sibling)?;
+    assert_eq!(updated.revision, registered.revision);
+    assert!(view(&updated, &f.w)?.get("newProject").is_none());
+    assert!(f.db.mapped_project("local", "app", &f.p.dir).is_err());
+    assert!(f.db.mapped_project("local", "other", &dir).is_err());
+    Ok(())
+}
+
+#[test]
+fn first_use_is_cancelled_by_rejection_directory_swap_or_manual_registration() -> Result<()> {
+    let mut f = Fixture::new()?;
+    let dir = f.home.path().join("new-app");
+    fs::create_dir(&dir)?;
+    let dir = dir.canonicalize()?.to_str().unwrap().to_owned();
+    let pin = crate::runtime::directory_id(&dir)?;
+    let draft = f.db.mapped_project("local", "app", &dir)?;
+    let input = json!({"kind":"import"});
+    let first = propose_for(&mut f.db, &f.w, &draft, &input, Some(&pin))?;
+    f.db.reject("local", field(&first, "id")?)?;
+    assert!(f.db.project("local", "app", "dev").is_err());
+    let second = propose_for(&mut f.db, &f.w, &draft, &input, Some(&pin))?;
+    let id = field(&second, "id")?;
+    let request = f.db.pending("local", id)?;
+    fs::rename(&dir, f.home.path().join("original"))?;
+    fs::create_dir(&dir)?;
+    assert!(f.db.request_project(&request).is_err());
+    assert!(propose_for(&mut f.db, &f.w, &draft, &input, Some(&pin)).is_err());
+    assert!(f.db.claim(&request, &Bindings::new()).is_err());
+    f.db.bind(
+        "local",
+        &Project {
+            revision: String::new(),
+            ..draft
+        },
+        true,
+    )?;
+    assert_eq!(f.db.receipt("local", "app", "dev", id)?["status"], "stale");
+    Ok(())
+}
+
+#[tokio::test]
 async fn approved_operations_share_references_without_sharing_values_or_grants() -> Result<()> {
     let mut f = Fixture::new()?;
     let cmd = vec!["example".to_string()];

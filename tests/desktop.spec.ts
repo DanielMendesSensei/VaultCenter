@@ -1,11 +1,14 @@
 import { expect, test, type Page } from '@playwright/test'
+import app from '../package.json' with {type:'json'}
+import languages from '../src/locales/languages.json' with {type:'json'}
+import arabic from '../src/locales/ar.json' with {type:'json'}
 
 // Only the browser-to-Rust boundary is simulated. No AWS login, disk access,
 // OS clipboard, real credentials or subprocesses are needed for this suite.
 type Scenario = 'first' | 'locked' | 'ready' | 'offline' | 'empty' | 'expired' | 'keyring' | 'missing' | 'legacy' | 'grants' | 'requests'
 
 declare global {
-  interface Window { simulatedCalls: string[] }
+  interface Window { simulatedCalls: string[]; simulatedLanguage: string; simulatedLinks: string[] }
 }
 
 async function open(page: Page, scenario: Scenario) {
@@ -33,7 +36,7 @@ async function open(page: Page, scenario: Scenario) {
       revision:project.revision,created:now,expires:now+900}
     const prefix = '/local/project/dev/'
     let inbox = mode === 'requests' ? [
-      {...request,id:'new',kind:'generate',name:'SESSION_KEY',defaultPath:prefix+'session_key'},
+      {...request,id:'new',kind:'generate',name:'SESSION_KEY',defaultPath:prefix+'session_key',newProject:true},
       {...request,id:'external',kind:'save',name:'SERVICE_TOKEN',defaultPath:prefix+'service_token'},
       {...request,id:'bind',kind:'bind',name:'SHARED_KEY'},
       {...request,id:'fixed',kind:'bind',name:'FIXED_KEY',reference:localPath},
@@ -42,10 +45,15 @@ async function open(page: Page, scenario: Scenario) {
     window.addEventListener('fixture:expire', () => { inbox=[] })
     const calls: string[] = []
     const bridge = {
-      invoke: async (cmd: string, {action,data}: {action:string; data:Record<string,unknown>}) => {
+      invoke: async (cmd: string, {action,data,locale}: {action:string; data:Record<string,unknown>; locale:string}) => {
         if (cmd !== 'dispatch') throw 'Comando indisponível'
+        window.simulatedLanguage = locale
         calls.push(action)
         switch(action) {
+          case 'openAboutLink':
+            if (Object.keys(data).join() !== 'target' || (data.target !== 'source' && data.target !== 'site')) throw 'Link indisponível.'
+            window.simulatedLinks.push(data.target)
+            return {ok:true}
           case 'session': return {configured:!first,locked}
           case 'activity': return {locked}
           case 'setup': first=false;locked=false;return {locked}
@@ -151,13 +159,13 @@ async function open(page: Page, scenario: Scenario) {
             {name:'SECOND_KEY',duplicateOf:'FIRST_KEY',sensitive:true}
           ]
           case 'reveal':
-            if (mode === 'expired') { locked=true;throw 'VaultCenter bloqueado.' }
+            if (mode === 'expired') { locked=true;throw locale === 'en' ? '[VAULTCENTER_LOCKED] VaultCenter is locked.' : 'VaultCenter bloqueado.' }
             return {value:'EXAMPLE_VALUE_FOR_TEST_ONLY'}
           default: throw 'Ação inesperada'
         }
       }
     }
-    Object.assign(window, {__TAURI_INTERNALS__:bridge, simulatedCalls:calls})
+    Object.assign(window, {__TAURI_INTERNALS__:bridge, simulatedCalls:calls, simulatedLinks:[]})
   }, scenario)
   await page.goto('/')
 }
@@ -170,6 +178,109 @@ async function layout(page: Page) {
     .filter(el => el.scrollWidth > el.clientWidth + 2).map(el => el.className || el.nodeName))
   expect(oversize).toEqual([])
 }
+
+test('language selection works before unlock and persists without recording form data', async ({page}) => {
+  await open(page, 'locked')
+  const select = page.getByRole('combobox', {name:'Idioma'})
+  await expect(select.locator('option')).toHaveCount(languages.length + 1)
+  await expect(select).toHaveValue('')
+  await page.locator('[name=password]').fill('TEST_ONLY_NOT_A_SECRET')
+  await select.selectOption('en')
+  await expect(page.getByRole('heading', {name:'Unlock your vault'})).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr')
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('TEST_ONLY_NOT_A_SECRET')
+  await layout(page)
+  await page.reload()
+  await expect(page.getByRole('combobox', {name:'Language'})).toHaveValue('en')
+  await expect(page.locator('[name=password]')).toHaveValue('')
+  await expect.poll(() => page.evaluate(() => window.simulatedLanguage)).toBe('en')
+  await page.getByRole('combobox', {name:'Language'}).selectOption('')
+  await expect(page.locator('html')).toHaveAttribute('lang','pt-BR')
+  await expect(page.getByRole('heading', {name:'Desbloqueie seu cofre'})).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('vaultcenter-language'))).toBeNull()
+})
+
+test('settings, About and localized lock errors use the native boundary', async ({page}) => {
+  await open(page, 'expired')
+  await button(page, 'Configurações').click()
+  await page.getByRole('combobox', {name:'Idioma'}).selectOption('en')
+  const about = page.getByRole('region', {name:'About VaultCenter'})
+  await expect(about.getByText('Daniel Mendes')).toBeVisible()
+  await expect(about).toContainText('Version ' + app.version)
+  await expect(about).toContainText('MIT License')
+  await expect(about).not.toContainText('Machine translation')
+  await button(page,'senseidanielmendes.com').click()
+  await button(page,'Source code').click()
+  expect(await page.evaluate(() => window.simulatedLinks)).toEqual(['site','source'])
+  expect(await page.evaluate(() => window.simulatedLanguage)).toBe('en')
+  await layout(page)
+  await button(page,'Keys').click()
+  await expect(page.locator('.key-head code')).toHaveText('/local/service')
+  await expect(page.locator('.updated small').last()).toHaveText(
+    await page.evaluate(() => new Intl.DateTimeFormat('en', {dateStyle:'short', timeStyle:'short'}).format(1700000000000)))
+  await button(page,'Reveal key').click()
+  await page.locator('dialog input[type=password]').fill('simulated-password')
+  await button(page,'Reveal for 15 seconds').click()
+  await expect(page.getByRole('heading', {name:'Unlock your vault'})).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page.locator('body')).not.toContainText('[VAULTCENTER_LOCKED]')
+})
+
+test('an English cross-check keeps a request intact and restores the chosen language on dismissal', async ({page}) => {
+  await open(page, 'requests')
+  await button(page, 'Configurações').click()
+  await page.getByRole('combobox', {name:'Idioma'}).selectOption('ar')
+  await expect(page.locator('html')).toHaveAttribute('dir','rtl')
+  await expect(page.locator('.about')).toContainText(arabic['Tradução automática. Confira os detalhes antes de aprovar pedidos.'])
+  await button(page, arabic['Pedidos da IA']).click()
+  await page.getByRole('article').filter({hasText:'SERVICE_TOKEN'}).getByRole('button',{name:arabic['Revisar'], exact:true}).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.locator('[name=secret]').fill('TEST_ONLY_NOT_A_SECRET')
+  await button(page, 'English').click()
+  await expect(dialog.getByText('Paste the credential directly here. Its value stays out of the AI conversation.')).toBeVisible()
+  await expect(dialog.locator('[name=secret]')).toHaveValue('TEST_ONLY_NOT_A_SECRET')
+  await expect(dialog.locator('[name=secret]')).toHaveCount(1)
+  await expect(dialog.getByRole('checkbox')).not.toBeChecked()
+  await expect(button(page,'Approve request')).toBeDisabled()
+  expect(await page.evaluate(() => localStorage.getItem('vaultcenter-language'))).toBe('ar')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+  await expect(dialog).toHaveCount(0)
+  expect(await calls(page)).not.toContain('approveRequest')
+  expect(await page.evaluate(() => JSON.stringify([localStorage,sessionStorage,document.body.innerText]))).not.toContain('TEST_ONLY_NOT_A_SECRET')
+  await layout(page)
+})
+
+test('detects the system language by region without persisting a choice', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'languages', {value:['es-MX','en-US']}))
+  await open(page, 'locked')
+  await expect(page.getByRole('heading', {name:'Desbloquea tu bóveda'})).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es')
+  await expect(page.locator('.language-picker select')).toHaveValue('')
+  expect(await page.evaluate(() => localStorage.getItem('vaultcenter-language'))).toBeNull()
+})
+
+test('all bundled languages load offline and use their declared writing direction', async ({page}) => {
+  await open(page,'locked')
+  const select = page.locator('.language-picker select')
+  await expect(select).toBeVisible()
+  expect(languages.length).toBe(50)
+  const external: string[] = []
+  page.on('request', request => {
+    if (new URL(request.url()).origin !== new URL(page.url()).origin) external.push(request.url())
+  })
+  for (const {code,rtl} of languages) {
+    await select.selectOption(code)
+    await expect(page.locator('html')).toHaveAttribute('lang',code)
+    await expect(page.locator('html')).toHaveAttribute('dir',rtl ? 'rtl' : 'ltr')
+    await expect(page.locator('.sample code').first()).toHaveText('/local/shared/openai')
+    await expect(page.locator('.sample code').first()).toHaveCSS('direction','ltr')
+    await layout(page)
+  }
+  expect(external).toEqual([])
+})
 
 test('first use, isolated demo, rotation and independent restarts', async ({page}) => {
   await open(page,'first')
@@ -444,6 +555,7 @@ async function approveRequest(page:Page) {
 
 test('review an internal random secret request with a pinned destination and no value field', async ({page}) => {
   const dialog = await reviewRequest(page,'SESSION_KEY')
+  await expect(dialog.getByText(/cadastrará este novo projeto no cofre local/)).toBeVisible()
   await expect(dialog.getByText('/local/project/dev/session_key')).toBeVisible()
   await expect(dialog.locator('input[type=password]')).toHaveCount(1)
   await expect(dialog.getByText(/revoga as autorizações/)).toBeVisible()
@@ -453,6 +565,7 @@ test('review an internal random secret request with a pinned destination and no 
 
 test('save only from masked app input, clearing both inputs on rejection and rechecking consent', async ({page}) => {
   const dialog = await reviewRequest(page,'SERVICE_TOKEN')
+  await expect(dialog.getByText(/cadastrará este novo projeto no cofre local/)).toHaveCount(0)
   const secret = dialog.locator('[name=secret]')
   const password = dialog.locator('[name=password]')
   await expect(secret).toHaveAttribute('type','password')

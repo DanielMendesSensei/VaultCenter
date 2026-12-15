@@ -5,7 +5,12 @@ use vaultcenter_core::provider::authorized;
 
 const UUID_PATTERN: &str = "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$";
 
-pub(super) fn tools() -> [Value; 5] {
+pub(super) fn tools(share_bindings: bool) -> [Value; 5] {
+    let status_description = if share_bindings {
+        "Consulta um pedido pelo id. Só após aprovação retorna nomes e referências autorizados. Reinicie a sessão MCP após mudanças nos vínculos."
+    } else {
+        "Consulta o estado de um dos últimos 50 pedidos feitos nesta conexão. O projeto e os vínculos ficam no aplicativo."
+    };
     let variable = json!({"type":"string","pattern":"^[A-Z_][A-Z0-9_]{0,127}$"});
     let named = json!({"type":"object","properties":{"name":variable},"required":["name"],"additionalProperties":false});
     let proposal = |name: &str, description: &str, schema: Value| {
@@ -23,7 +28,7 @@ pub(super) fn tools() -> [Value; 5] {
             json!({"type":"object","properties":{"name":variable,"reference":{"type":"string","description":"Caminho absoluto da chave no cofre, se já for conhecido.","maxLength":1011,"pattern":"^/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$"}},"required":["name"],"additionalProperties":false})),
         json!({
             "name":"vaultcenter_request_status",
-            "description":"Consulta um pedido pelo id. Só após aprovação retorna nomes e referências autorizados. Reinicie a sessão MCP após mudanças nos vínculos.",
+            "description":status_description,
             "inputSchema":{"type":"object","properties":{"id":{"type":"string","pattern":UUID_PATTERN}},"required":["id"],"additionalProperties":false},
             "annotations":{"readOnlyHint":true,"openWorldHint":false}
         }),
@@ -94,7 +99,7 @@ impl<'a> Request<'a> {
         })
     }
 
-    pub(super) fn receipt(self, raw: &Value, prefix: &str) -> Option<Value> {
+    pub(super) fn receipt(self, raw: &Value, prefix: &str, share_bindings: bool) -> Option<Value> {
         let id = raw["id"].as_str().filter(|s| valid_id(s))?;
         let expires = raw["expires"].as_u64()?;
         let status = raw["status"].as_str()?;
@@ -104,7 +109,7 @@ impl<'a> Request<'a> {
         let mut result = json!({"id":id,"status":status,"expires":expires});
         match status {
             "pending" | "processing" | "rejected" | "expired" | "stale" | "failed" => (),
-            "approved" if matches!(self, Self::Propose { .. }) => (),
+            "approved" if !share_bindings || matches!(self, Self::Propose { .. }) => (),
             "approved" => {
                 // Imported .env variable names may also contain lowercase letters.
                 let bindings = raw["bindings"].as_object()?;
@@ -148,18 +153,24 @@ mod tests {
         ] {
             data["status"] = json!(status);
             assert_eq!(
-                request.receipt(&data, PREFIX),
+                request.receipt(&data, PREFIX, true),
                 Some(json!({"id":ID,"status":status,"expires":42}))
             );
         }
         data["status"] = json!("approved");
         assert_eq!(
-            request.receipt(&data, PREFIX),
+            request.receipt(&data, PREFIX, false),
+            Some(json!({"id":ID,"status":"approved","expires":42}))
+        );
+        assert_eq!(
+            request.receipt(&data, PREFIX, true),
             Some(json!({
                 "id":ID,"status":"approved","expires":42,"bindings":{"Api_Key":"/local/shared/key"}
             }))
         );
-        assert!(Request::Status("another").receipt(&data, PREFIX).is_none());
+        assert!(Request::Status("another")
+            .receipt(&data, PREFIX, true)
+            .is_none());
         for bad in [
             json!({}),
             json!({"KEY":"/other/path"}),
@@ -168,9 +179,9 @@ mod tests {
             json!({"KEY=private":"/local/key"}),
         ] {
             data["bindings"] = bad;
-            assert!(request.receipt(&data, PREFIX).is_none());
+            assert!(request.receipt(&data, PREFIX, true).is_none());
         }
         data["status"] = json!("private");
-        assert!(request.receipt(&data, PREFIX).is_none());
+        assert!(request.receipt(&data, PREFIX, true).is_none());
     }
 }

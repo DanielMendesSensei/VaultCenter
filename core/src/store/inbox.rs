@@ -44,6 +44,10 @@ pub(crate) struct Request {
 }
 
 impl Request {
+    pub fn new_project(&self) -> bool {
+        self.revision.starts_with("new:")
+    }
+
     fn row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Self> {
         Ok(Self {
             id: row.get("id")?,
@@ -86,9 +90,12 @@ fn maintain(db: &Connection, slug: &str) -> Result<()> {
     )?;
     db.execute(
         "UPDATE agent_requests SET status='stale' WHERE workspace=?1 AND status='pending'
-        AND NOT EXISTS(SELECT 1 FROM projects p WHERE p.revision=agent_requests.revision
+        AND CASE WHEN substr(revision,1,4)='new:' THEN
+          EXISTS(SELECT 1 FROM projects p WHERE p.workspace=agent_requests.workspace
+            AND p.env=agent_requests.env AND (p.project=agent_requests.project OR p.dir=agent_requests.dir))
+        ELSE NOT EXISTS(SELECT 1 FROM projects p WHERE p.revision=agent_requests.revision
           AND p.workspace=agent_requests.workspace AND p.project=agent_requests.project
-          AND p.env=agent_requests.env AND p.dir=agent_requests.dir)",
+          AND p.env=agent_requests.env AND p.dir=agent_requests.dir) END",
         [slug],
     )?;
     db.execute(
@@ -116,7 +123,8 @@ pub(super) fn ensure_idle(db: &Connection, slug: &str, p: &Project) -> Result<()
     ensure!(
         !db.query_row(
             "SELECT EXISTS(SELECT 1 FROM agent_requests a WHERE status='processing'
-             AND expires+1800>unixepoch() AND ((workspace=?1 AND project=?2 AND env=?3)
+             AND expires+1800>unixepoch() AND ((workspace=?1 AND env=?3 AND
+             (project=?2 OR (substr(revision,1,4)='new:' AND dir=?6)))
              OR (workspace IN (SELECT value FROM json_each(?4)) AND EXISTS (
                 SELECT 1 FROM json_each(a.receipt) r JOIN json_each(?5) b ON b.value=r.value))))",
             params![
@@ -124,7 +132,8 @@ pub(super) fn ensure_idle(db: &Connection, slug: &str, p: &Project) -> Result<()
                 p.project,
                 p.env,
                 same_store(db, slug)?,
-                serde_json::to_string(&p.bindings)?
+                serde_json::to_string(&p.bindings)?,
+                p.dir
             ],
             |row| row.get::<_, bool>(0)
         )?,
@@ -145,6 +154,49 @@ fn pending(db: &Connection, slug: &str, id: &str) -> Result<Request> {
 }
 
 impl Store {
+    /// A draft exists only in memory and in a pending request. Committed
+    /// project revisions are UUIDs and can never equal a draft revision.
+    fn mapped_snapshot(db: &Connection, slug: &str, project: &str, dir: &str) -> Result<Project> {
+        if let Some(p) = Self::read_project(db, slug, project, "dev")? {
+            ensure!(p.dir == dir, UNAVAILABLE);
+            return Ok(p);
+        }
+        ensure!(
+            !db.query_row(
+                "SELECT EXISTS(SELECT 1 FROM projects WHERE workspace=?1 AND env='dev' AND dir=?2)",
+                params![slug, dir],
+                |r| r.get::<_, bool>(0)
+            )?,
+            UNAVAILABLE
+        );
+        Ok(Project {
+            project: project.into(),
+            env: "dev".into(),
+            dir: dir.into(),
+            revision: format!("new:{project}"),
+            ..Project::default()
+        })
+    }
+
+    pub fn mapped_project(&self, slug: &str, project: &str, dir: &str) -> Result<Project> {
+        Self::mapped_snapshot(&self.conn, slug, project, dir)
+    }
+
+    fn reviewed_project(db: &Connection, req: &Request) -> Result<Project> {
+        let p = if req.new_project() {
+            ensure!(req.env == "dev", UNAVAILABLE);
+            Self::mapped_snapshot(db, &req.workspace, &req.project, &req.dir)?
+        } else {
+            Self::read_project(db, &req.workspace, &req.project, &req.env)?.context(UNAVAILABLE)?
+        };
+        req.verify_dir(&p)?;
+        Ok(p)
+    }
+
+    pub fn request_project(&self, req: &Request) -> Result<Project> {
+        Self::reviewed_project(&self.conn, req)
+    }
+
     pub fn enqueue(
         &mut self,
         slug: &str,
@@ -152,6 +204,7 @@ impl Store {
         kind: &str,
         name: Option<&str>,
         reference: Option<&str>,
+        pinned_id: Option<&str>,
     ) -> Result<Value> {
         runtime::check_dir(p)?;
         let directory_id = runtime::directory_id(&p.dir)?;
@@ -159,17 +212,32 @@ impl Store {
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         maintain(&tx, slug)?;
+        let current = if let Some(expected) = pinned_id {
+            ensure!(expected == directory_id && p.env == "dev", UNAVAILABLE);
+            Self::mapped_snapshot(&tx, slug, &p.project, &p.dir)?
+        } else {
+            Self::read_project(&tx, slug, &p.project, &p.env)?.context(UNAVAILABLE)?
+        };
         ensure!(
-            Self::read_project(&tx, slug, &p.project, &p.env)?
-                .is_some_and(|v| v.revision == p.revision && v.dir == p.dir),
+            current.revision == p.revision && current.dir == p.dir,
             "O projeto mudou. Reconecte o MCP."
         );
         let duplicate = tx
             .query_row(
                 "SELECT id FROM agent_requests WHERE workspace=?1
           AND revision=?2 AND directory_id=?3 AND kind=?4 AND name IS ?5 AND reference IS ?6
-          AND status IN ('pending','processing') LIMIT 1",
-                params![slug, p.revision, directory_id, kind, name, reference],
+          AND dir=?7 AND project=?8 AND env=?9 AND status IN ('pending','processing') LIMIT 1",
+                params![
+                    slug,
+                    p.revision,
+                    directory_id,
+                    kind,
+                    name,
+                    reference,
+                    p.dir,
+                    p.project,
+                    p.env
+                ],
                 |r| r.get::<_, String>(0),
             )
             .optional()?;
@@ -197,10 +265,23 @@ impl Store {
     }
 
     pub fn receipt(&self, slug: &str, project: &str, env: &str, id: &str) -> Result<Value> {
+        self.receipt_at(slug, project, env, id, None)
+    }
+
+    pub fn receipt_at(
+        &self,
+        slug: &str,
+        project: &str,
+        env: &str,
+        id: &str,
+        pin: Option<(&str, &str)>,
+    ) -> Result<Value> {
         maintain(&self.conn, slug)?;
+        let (dir, directory_id) = pin.unzip();
         let (status,expires,receipt) = self.conn.query_row(
             "SELECT status,expires,receipt FROM agent_requests WHERE workspace=?1 AND project=?2
-                AND env=?3 AND id=?4",params![slug,project,env,id],|r| Ok((
+                AND env=?3 AND id=?4 AND (?5 IS NULL OR (dir=?5 AND directory_id=?6))",
+                params![slug,project,env,id,dir,directory_id],|r| Ok((
                     r.get::<_,String>(0)?,r.get::<_,i64>(1)?,r.get::<_,Option<String>>(2)?)))
             .optional()?.context(UNAVAILABLE)?;
         let mut out = json!({"id":id,"status":status,"expires":expires});
@@ -244,12 +325,10 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let mut p = Self::read_project(&tx, &req.workspace, &req.project, &req.env)?
-            .context(UNAVAILABLE)?;
+        let mut p = Self::reviewed_project(&tx, req)?;
         p.bindings.extend(additions.clone());
         ensure_idle(&tx, &req.workspace, &p)?;
         ensure!(pending(&tx, &req.workspace, &req.id)? == *req, UNAVAILABLE);
-        req.verify_dir(&p)?;
         let selected = serde_json::to_string(additions)?;
         // Creating a missing path could silently enable previously authorized
         // programs in another project. Imports may only reuse such paths.
@@ -294,15 +373,17 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let mut p = Self::read_project(&tx, &req.workspace, &req.project, &req.env)?
-            .context(UNAVAILABLE)?;
-        req.verify_dir(&p)?;
+        let mut p = Self::reviewed_project(&tx, req)?;
         for (name, path) in additions {
             ensure!(
                 p.bindings.get(name).is_none_or(|old| old == path),
                 "Este nome já está vinculado."
             );
             p.bindings.insert(name.clone(), path.clone());
+        }
+        if req.new_project() {
+            // write_project checks for absence in the very same transaction.
+            p.revision.clear();
         }
         let bound = Self::write_project(&tx, &req.workspace, &p, true)?;
         ensure!(
@@ -318,13 +399,18 @@ impl Store {
         tx.execute(
             "UPDATE agent_requests SET revision=?1
             WHERE revision=?2 AND status='pending' AND directory_id=?3
+            AND workspace=?5 AND project=?6 AND env=?7 AND dir=?8
             AND (name IS NULL OR NOT EXISTS (
                 SELECT 1 FROM json_each(?4) WHERE key=agent_requests.name COLLATE NOCASE))",
             params![
                 bound.revision,
                 req.revision,
                 req.directory_id,
-                serde_json::to_string(additions)?
+                serde_json::to_string(additions)?,
+                req.workspace,
+                req.project,
+                req.env,
+                req.dir
             ],
         )?;
         tx.commit()?;

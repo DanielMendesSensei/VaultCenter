@@ -2,6 +2,53 @@
 
 O servidor fala [MCP por stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Você fixa o espaço, o projeto, o ambiente e, se necessário, uma única tarefa na configuração do cliente. A IA pode pedir mudanças nos vínculos. A aprovação acontece no aplicativo. Nunca envie uma credencial pelo chat.
 
+## Usar vários projetos locais com uma configuração
+
+Se o cliente inicia o processo MCP na pasta do projeto, registre um servidor com `vaultcenter mcp --project-map /caminho/absoluto/projetos.json`. Esse modo usa apenas o cofre local, no ambiente `dev`, sem execução de comandos. O servidor recusa `-w`, `-p`, outro ambiente e tarefas depois de `--`.
+
+Guarde o mapa em uma pasta privada fora dos repositórios. Em Unix, o arquivo deve pertencer ao seu usuário, ter permissão `0600` e ser um arquivo regular sem links. Use caminhos absolutos canônicos, como os de `pwd -P`, e um identificador exclusivo por pasta. Inclua só as raízes que quer autorizar. O limite do arquivo é 1 MiB.
+
+```json
+[
+  {"dir": "/home/user/code/editor", "project": "editor"},
+  {"dir": "/home/user/code/editor/api", "project": "editor-api"},
+  {"dir": "/home/user/code/site", "project": "site", "exact": true}
+]
+```
+
+Em clientes com a seção `mcpServers`, a configuração fica assim.
+
+```json
+{
+  "mcpServers": {
+    "vaultcenter": {
+      "command": "/opt/tools/vaultcenter",
+      "args": ["mcp", "--project-map", "/home/user/.config/vaultcenter/projetos.json"]
+    }
+  }
+}
+```
+
+O processo escolhe a raiz mais específica ao iniciar. No exemplo, `editor/api/src` usa `editor-api`, `editor/docs` usa `editor` e `editor-old` fica fora do mapa. Sem correspondência, o MCP conecta com a lista de ferramentas vazia, sem abrir o catálogo. Nenhum arquivo dentro do repositório escolhe o escopo. O agente não pode alterá-lo por argumentos. Um cadastro com a mesma identidade em outra pasta interrompe a conexão.
+
+Por padrão, cada entrada inclui suas subpastas. Use `"exact": true` em pastas que agrupam projetos independentes. No exemplo, `site` é autorizado e `site/cliente` fica sem ferramentas, mesmo que haja uma raiz mais ampla no mapa. Uma entrada explícita mais profunda continua valendo. Se uma pasta for removida, as outras rotas permanecem disponíveis. Remova a entrada antiga para evitar que o caminho volte a ser usado.
+
+Antes do primeiro cadastro, ficam disponíveis apenas os quatro tipos de pedido da fila e a consulta de recibo. Confira no app a criação do projeto, a pasta e o primeiro vínculo. Ao aprovar, o app grava o projeto e os vínculos juntos. Recusar ou deixar expirar mantém a pasta sem cadastro. Depois da aprovação, a sessão original ainda consulta o recibo. Reconecte para trabalhar com os novos vínculos.
+
+O escopo acompanha a pasta do processo na inicialização. Ao mudar de projeto ou editar o mapa, encerre o processo e reconecte. Se o cliente sempre inicia em uma pasta fixa ou reutiliza o mesmo processo entre projetos, use o seletor local ou configure um servidor explícito por projeto.
+
+### Escolher o projeto a cada pedido no Linux
+
+Em um cliente sem pasta de trabalho confiável, como o Claude Desktop, use os seguintes argumentos no lugar dos anteriores.
+
+```json
+["mcp", "--project-map", "/home/user/.config/vaultcenter/projetos.json", "--choose-project"]
+```
+
+O seletor ignora a pasta atual. Para cada pedido de geração, cadastro de chave, importação ou vínculo, o VaultCenter abre uma lista local de projetos pelo `/usr/bin/zenity`. Confira o projeto e a pasta. Escolher o destino apenas coloca o pedido na fila. A aprovação continua no aplicativo. Cancelar, deixar a janela aberta por 45 segundos ou tentar sem interface gráfica interrompe o pedido.
+
+O cliente recebe apenas o identificador, o estado e o prazo, inclusive após a aprovação. O mapa e os vínculos ficam fora da resposta. A consulta aceita somente os 50 identificadores mais recentes emitidos pela mesma conexão. Reconectar encerra essa consulta. Não há diagnóstico geral, solicitação de acesso avulsa ou execução de tarefas nesse modo.
+
 ## Conectar um projeto local
 
 Cadastre o projeto e o ambiente no aplicativo ou rode `vaultcenter -p editor -e dev init` na pasta do projeto. Configure o cliente MCP com o caminho absoluto do binário instalado. O exemplo usa o cofre local padrão, sem acesso a uma tarefa.
@@ -26,7 +73,7 @@ Por exemplo, peça à IA para gerar `JWT_SECRET` pelo VaultCenter e aguardar sua
 1. A IA recebe um identificador, o estado do pedido e um prazo em segundos Unix. A solicitação pode chegar com o aplicativo fechado.
 2. Abra o espaço correspondente no aplicativo, entre em **Pedidos da IA** e confira a ação, o projeto, a pasta, o ambiente e os vínculos. Para recusar, use **Recusar**.
 3. Para salvar uma credencial externa, digite o valor no campo protegido do app. Para importar, escolha um arquivo dentro do projeto e selecione as variáveis na prévia. Para vincular, escolha uma chave existente ou confira a referência sugerida.
-4. Revise o destino e confirme a aprovação com sua senha e o diálogo do sistema. A IA pode consultar o recibo pelo identificador. Só a consulta de um pedido aprovado inclui os nomes e caminhos dos vínculos autorizados.
+4. Revise o destino e confirme a aprovação com sua senha e o diálogo do sistema. A IA pode consultar o recibo pelo identificador. Só a consulta de um pedido aprovado em uma sessão de projeto fixo inclui os nomes e caminhos dos vínculos autorizados.
 
 | Ferramenta | Entrada de exemplo | Efeito após aprovação |
 | --- | --- | --- |

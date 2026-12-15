@@ -1,3 +1,4 @@
+import { t } from './i18n'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, Check, Clock3, Copy, Eye, FileInput, Folder, History, KeyRound, Link2, LockKeyhole, Plus, RefreshCw, RotateCcw, Search, ShieldCheck } from 'lucide-react'
 import { basePath, bindingsFor, destination, keyTitle, projectTitle, rpc, type Key, type Project, type Scope, useTask } from './api'
@@ -17,7 +18,7 @@ function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select
     const input = event.currentTarget.elements.namedItem('secret') as HTMLInputElement | null
     void run(async () => {
       const dest = path.trim()
-      if (!dest.startsWith(basePath(ws.prefix)) || dest.endsWith('/')) throw new Error('Escolha um nome dentro da pasta ' + basePath(ws.prefix) + '.')
+      if (!dest.startsWith(basePath(ws.prefix)) || dest.endsWith('/')) throw new Error(t('Escolha um nome dentro da pasta {path}.', {path:basePath(ws.prefix)}))
       const request = rpc<{version:number}>('save', {
         workspace: ws.workspace, path: dest, value: ws.demo ? 'demo' : input?.value, expectedVersion: entry?.version ?? 0,
       })
@@ -25,21 +26,21 @@ function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select
       const result = await request
       select(dest)
       close()
-      await refresh((ws.demo ? 'Simulação salva' : 'Chave salva') + ' na versão ' + result.version + '.')
+      await refresh(ws.demo ? t('Simulação salva na versão {version}.', {version:result.version}) : t('Chave salva na versão {version}.', {version:result.version}))
     })
   }
-  return <Modal title={entry ? 'Trocar chave' : 'Nova chave'} close={close} busy={busy}>
+  return <Modal title={entry ? t('Trocar chave') : t('Nova chave')} close={close} busy={busy}>
     <form className="stack" autoComplete="off" onSubmit={submit}>
-      <Field label={ws.local || ws.demo ? 'Caminho no cofre' : 'Caminho no Parameter Store'} hint={ws.demo ? 'Somente dados fictícios nesta demonstração.' : ws.local ? 'Escolha um nome, por exemplo /local/shared/openai.' : destination(ws)}>
+      <Field label={ws.local || ws.demo ? t('Caminho no cofre') : t('Caminho no Parameter Store')} hint={ws.demo ? t('Somente dados fictícios nesta demonstração.') : ws.local ? t('Escolha um nome, por exemplo /local/shared/openai.') : destination(ws)}>
         <input data-focus={!entry ? true : undefined} className="mono" required value={path} readOnly={Boolean(entry)} disabled={busy}
           onChange={e => setPath(e.target.value)} spellCheck={false}/>
       </Field>
-      {!ws.demo && <Field label={entry ? 'Novo valor' : 'Valor da chave'} hint={ws.local ? 'O valor será criptografado neste dispositivo com a proteção do chaveiro do sistema.' : 'O valor será criptografado na AWS como SecureString.'}>
+      {!ws.demo && <Field label={entry ? t('Novo valor') : t('Valor da chave')} hint={ws.local ? t('O valor será criptografado neste dispositivo com a proteção do chaveiro do sistema.') : t('O valor será criptografado na AWS como SecureString.')}>
         <input data-focus={entry ? true : undefined} name="secret" type="password" autoComplete="new-password" required disabled={busy} spellCheck={false}/>
       </Field>}
-      {entry && <Notice kind="warning">Uma nova versão será criada. {consumers} vínculo(s) podem precisar de uma nova execução. A troca no cofre não revoga a chave anterior no provedor.</Notice>}
+      {entry && <Notice kind="warning">{t('Uma nova versão será criada. {count} vínculo(s) podem precisar de uma nova execução. A troca no cofre não revoga a chave anterior no provedor.', {count:consumers})}</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
-      <Actions busy={busy} close={close} label={ws.demo ? 'Criar exemplo' : entry ? 'Salvar nova versão' : 'Criar chave'}/>
+      <Actions busy={busy} close={close} label={ws.demo ? t('Criar exemplo') : entry ? t('Salvar nova versão') : t('Criar chave')}/>
     </form>
   </Modal>
 }
@@ -62,7 +63,7 @@ function Access({ scope, close, entry, copy }: KeyProps & { copy: boolean }) {
         workspace: scope.ws.workspace, path: entry.path, password: takePassword(form),
       })
       if (copy) {
-        scope.notify('Chave copiada. O VaultCenter tentará apagar a cópia em 30 segundos.')
+        scope.notify(t('Chave copiada. O VaultCenter tentará apagar a cópia em 30 segundos.'))
         close()
       } else if (document.hasFocus()) {
         setValue(result.value)
@@ -71,17 +72,17 @@ function Access({ scope, close, entry, copy }: KeyProps & { copy: boolean }) {
       }
     })
   }
-  return <Modal title={copy ? 'Copiar chave' : 'Revelar chave'} busy={busy} close={close}>
+  return <Modal title={copy ? t('Copiar chave') : t('Revelar chave')} busy={busy} close={close}>
     {value != null ? <div className="stack">
       <code className="reveal">{value}</code>
-      <p>O valor desaparece após 15 segundos ou ao sair da janela.</p>
-      <button onClick={close} className="primary">Ocultar e fechar</button>
+      <p>{t('O valor desaparece após 15 segundos ou ao sair da janela.')}</p>
+      <button onClick={close} className="primary">{t('Ocultar e fechar')}</button>
     </div> : <form className="stack" autoComplete="off" onSubmit={submit}>
-      <p>Confirme sua senha local para acessar <code>{entry.path}</code>.</p>
+      <p>{t('Confirme sua senha local para acessar {path}.', {path:entry.path})}</p>
       <PasswordField busy={busy}/>
-      {copy && <Notice>O VaultCenter tentará limpar a área de transferência após 30 segundos. Outros gerenciadores podem reter a chave no histórico.</Notice>}
+      {copy && <Notice>{t('O VaultCenter tentará limpar a área de transferência após 30 segundos. Outros gerenciadores podem reter a chave no histórico.')}</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
-      <Actions busy={busy} close={close} label={copy ? 'Copiar chave' : 'Revelar por 15 s'}/>
+      <Actions busy={busy} close={close} label={copy ? t('Copiar chave') : t('Revelar por 15 s')}/>
     </form>}
   </Modal>
 }
@@ -96,30 +97,31 @@ function Versions({ scope, entry, close }: KeyProps) {
   }
   useEffect(fetchVersions, [])
   function restore() {
+    if (target == null) return
     void run(async () => {
       const result = await rpc<{version:number}>('restore', { ...base, version: target, expectedVersion: entry.version })
       close()
-      await scope.refresh('Versão ' + target + ' restaurada como v' + result.version + '. Os aplicativos precisam ser iniciados novamente.')
+      await scope.refresh(t('Versão {old} restaurada como v{version}. Os aplicativos precisam ser iniciados novamente.', {old:target, version:result.version}))
     })
   }
-  return <Modal title="Histórico de versões" busy={busy} close={close}>
+  return <Modal title={t('Histórico de versões')} busy={busy} close={close}>
     <div className="stack">
       <code>{entry.path}</code>
-      {target ? <Notice kind="warning">Restaurar a v{target} cria uma nova versão com o valor antigo. Confira se ela continua válida no provedor.</Notice>
+      {target ? <Notice kind="warning">{t('Restaurar a v{version} cria uma nova versão com o valor antigo. Confira se ela continua válida no provedor.', {version:target})}</Notice>
         : <div className="stack">
           {items.map(item => <div className="between" key={item.version}>
             <div className="row"><span className="version">v{item.version}</span><small>{readableDate(item.updated, true)}</small></div>
-            {item.version === entry.version ? <span className="current"><Check size={14}/> Atual</span> :
-              <button className="mini" onClick={() => setTarget(item.version)} disabled={busy}><RotateCcw size={14}/>Restaurar</button>}
+            {item.version === entry.version ? <span className="current"><Check size={14}/> {t('Atual')}</span> :
+              <button className="mini" onClick={() => setTarget(item.version)} disabled={busy}><RotateCcw size={14}/>{t('Restaurar')}</button>}
           </div>)}
-          {!items.length && !busy && !error && <p>Nenhuma versão disponível para esta chave.</p>}
+          {!items.length && !busy && !error && <p>{t('Nenhuma versão disponível para esta chave.')}</p>}
         </div>}
-      {busy && <Loader>{target ? 'Restaurando…' : 'Consultando versões…'}</Loader>}
+      {busy && <Loader>{target ? t('Restaurando…') : t('Consultando versões…')}</Loader>}
       {error && <Notice kind="error">{error}</Notice>}
       {target ? <div className="actions">
-        <button disabled={busy} onClick={() => setTarget(undefined)}>Voltar</button>
-        <button disabled={busy} className="primary" onClick={restore}>Restaurar v{target}</button>
-      </div> : error ? <button onClick={fetchVersions} disabled={busy}>Tentar novamente</button> : null}
+        <button disabled={busy} onClick={() => setTarget(undefined)}>{t('Voltar')}</button>
+        <button disabled={busy} className="primary" onClick={restore}>{t('Restaurar v{version}', {version:target})}</button>
+      </div> : error ? <button onClick={fetchVersions} disabled={busy}>{t('Tentar novamente')}</button> : null}
     </div>
   </Modal>
 }
@@ -156,33 +158,33 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
     void run(async () => {
       if (project) {
         await rpc('run', { workspace: ws.workspace, project: project.project, env: project.env, command: ['simular'], quiet: true })
-        await refresh('Reinício simulado. A versão utilizada foi atualizada.')
+        await refresh(t('Reinício simulado. A versão utilizada foi atualizada.'))
       } else {
         await rpc('save', { workspace: ws.workspace, path: entry.path, expectedVersion: entry.version, value: 'demo' })
-        await refresh('Nova versão simulada. Nenhuma chave real foi alterada.')
+        await refresh(t('Nova versão simulada. Nenhuma chave real foi alterada.'))
       }
     })
   }
   return <>
     <div className="heading between">
-      <div><h1>Chaves</h1><small>{loaded ? keys.length === 1 ? '1 chave no cofre' : keys.length + ' chaves no cofre' : 'Consultando o cofre…'}</small></div>
-      {!!keys.length && <button className="primary" disabled={busy || !loaded} onClick={() => setModal('new')}><Plus size={16}/>{ws.demo ? 'Nova chave de exemplo' : 'Nova chave'}</button>}
+      <div><h1>{t('Chaves')}</h1><small>{loaded ? keys.length === 1 ? t('1 chave no cofre') : t('{count} chaves no cofre', {count:keys.length}) : t('Consultando o cofre…')}</small></div>
+      {!!keys.length && <button className="primary" disabled={busy || !loaded} onClick={() => setModal('new')}><Plus size={16}/>{ws.demo ? t('Nova chave de exemplo') : t('Nova chave')}</button>}
     </div>
     {error && <Notice kind="error">{error}</Notice>}
-    {!loaded ? <div className="empty"><Loader>Buscando metadados das chaves…</Loader></div>
-      : !keys.length ? <Empty icon={KeyRound} title="Seu cofre está vazio" action={<>
+    {!loaded ? <div className="empty"><Loader>{t('Buscando metadados das chaves…')}</Loader></div>
+      : !keys.length ? <Empty icon={KeyRound} title={t('Seu cofre está vazio')} action={<>
         <div className="row wrap">
-          <button className="primary" onClick={() => setModal('new')}><Plus size={15}/> Criar chave</button>
-          {!ws.demo && <button onClick={importEnv}><FileInput size={15}/> Importar arquivo .env</button>}
+          <button className="primary" onClick={() => setModal('new')}><Plus size={15}/> {t('Criar chave')}</button>
+          {!ws.demo && <button onClick={importEnv}><FileInput size={15}/> {t('Importar arquivo .env')}</button>}
         </div>
-        {ws.local && <button className="link" onClick={recover}><RotateCcw size={14}/> Recuperar backup</button>}
+        {ws.local && <button className="link" onClick={recover}><RotateCcw size={14}/> {t('Recuperar backup')}</button>}
       </>}>
-        {ws.local ? 'As chaves ficam criptografadas neste computador. Use a mesma chave em vários projetos sem duplicar o valor.' :
-          ws.demo ? 'Crie um exemplo para experimentar.' : 'Só aparecem os parâmetros SecureString da pasta configurada.'}
+        {ws.local ? t('As chaves ficam criptografadas neste computador. Use a mesma chave em vários projetos sem duplicar o valor.') :
+          ws.demo ? t('Crie um exemplo para experimentar.') : t('Só aparecem os parâmetros SecureString da pasta configurada.')}
       </Empty> :
     <div className="split">
-      <section className="inventory" aria-label="Chaves do cofre">
-        <label className="search"><Search size={16}/><input ref={filter} type="search" placeholder="Buscar chave" aria-label="Buscar chave" autoComplete="off"
+      <section className="inventory" aria-label={t('Chaves do cofre')}>
+        <label className="search"><Search size={16}/><input ref={filter} type="search" placeholder={t('Buscar chave')} aria-label={t('Buscar chave')} autoComplete="off"
           value={search} onChange={e => { setSearch(e.target.value); setError('') }}/>{!search && <kbd>⌘/Ctrl K</kbd>}</label>
         <div className="inventory-list">
           {visible.map(item => <button key={item.path} onClick={() => choose(item.path)} aria-pressed={entry?.path === item.path} title={item.path}>
@@ -190,44 +192,44 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
           </button>)}
         </div>
       </section>
-      {!entry ? <Empty icon={Search} title="Nenhuma chave encontrada" action={<button onClick={() => setSearch('')}>Limpar busca</button>}>Tente outra parte do nome ou do caminho.</Empty> :
-      <section className="detail" aria-label="Detalhes da chave">
+      {!entry ? <Empty icon={Search} title={t('Nenhuma chave encontrada')} action={<button onClick={() => setSearch('')}>{t('Limpar busca')}</button>}>{t('Tente outra parte do nome ou do caminho.')}</Empty> :
+      <section className="detail" aria-label={t('Detalhes da chave')}>
         <div className="key-head">
           <span className="symbol"><KeyRound size={22}/></span>
           <div className="grow">
             <div className="row compact wrap"><h2>{keyTitle(entry.path)}</h2><span className="version">v{entry.version}</span></div>
             <code>{entry.path}</code>
           </div>
-          <button disabled={busy} className="primary" onClick={() => ws.demo ? simulate() : setModal('rotate')}><RefreshCw size={15} className={busy ? 'spin' : ''}/>{ws.demo ? 'Simular troca' : 'Trocar chave'}</button>
+          <button disabled={busy} className="primary" onClick={() => ws.demo ? simulate() : setModal('rotate')}><RefreshCw size={15} className={busy ? 'spin' : ''}/>{ws.demo ? t('Simular troca') : t('Trocar chave')}</button>
         </div>
         <div className="secure-bar">
-          <LockKeyhole size={15}/><span className="masked" aria-label="Valor oculto">••••••••••••</span>
+          <LockKeyhole size={15}/><span className="masked" aria-label={t('Valor oculto')}>••••••••••••</span>
           {!ws.demo && <>
-            <button className="icon-button" title="Revelar chave" aria-label="Revelar chave" onClick={() => setModal('reveal')}><Eye size={16}/></button>
-            <button className="icon-button" title="Copiar chave" aria-label="Copiar chave" onClick={() => setModal('copy')}><Copy size={16}/></button>
+            <button className="icon-button" title={t('Revelar chave')} aria-label={t('Revelar chave')} onClick={() => setModal('reveal')}><Eye size={16}/></button>
+            <button className="icon-button" title={t('Copiar chave')} aria-label={t('Copiar chave')} onClick={() => setModal('copy')}><Copy size={16}/></button>
           </>}
-          <button className="ghost" onClick={() => setModal('versions')}><History size={15}/> Histórico</button>
+          <button className="ghost" onClick={() => setModal('versions')}><History size={15}/> {t('Histórico')}</button>
         </div>
         <div className="between row wrap updated">
-          <small className="row compact"><ShieldCheck size={14}/>{ws.demo ? 'Valor simulado' : ws.local ? 'Criptografada neste dispositivo' : 'SecureString'}</small>
+          <small className="row compact"><ShieldCheck size={14}/>{ws.demo ? t('Valor simulado') : ws.local ? t('Criptografada neste dispositivo') : 'SecureString'}</small>
           <small className="row compact"><Clock3 size={13}/>{readableDate(entry.updated, true)}</small>
         </div>
-        {entry.updated > 0 && Date.now()/1000 - entry.updated > 90 * 86400 && <Notice kind="warning">Última alteração em {readableDate(entry.updated)}. Sugerimos revisar após 90 dias. A validade depende do provedor.</Notice>}
+        {entry.updated > 0 && Date.now()/1000 - entry.updated > 90 * 86400 && <Notice kind="warning">{t('Última alteração em {date}. Sugerimos revisar após 90 dias. A validade depende do provedor.', {date:readableDate(entry.updated)})}</Notice>}
         <div className="between subheading">
-          <h3>Aplicativos vinculados</h3>
-          <button className="link" onClick={() => setModal('bind')}><Link2 size={14}/> Vincular</button>
+          <h3>{t('Aplicativos vinculados')}</h3>
+          <button className="link" onClick={() => setModal('bind')}><Link2 size={14}/> {t('Vincular')}</button>
         </div>
         {!!links.length && <div className="tree">
           {links.map(({ project, version, name }) => <div className="branch" key={project.project + ':' + project.env + ':' + name}>
             <div className="grow"><strong>{projectTitle(project, ws.demo)} <small>· {project.env}</small></strong><code>{name}</code></div>
-            <span className={version && version !== entry.version ? 'stale' : version ? 'current' : 'muted'}>{version ? 'v' + version + (version !== entry.version ? ' · anterior' : ' · atual') : 'Sem uso'}</span>
-            {ws.demo ? <button className="mini" onClick={() => simulate(project)} disabled={busy || version === entry.version}>{version ? 'Reiniciar' : 'Simular'}</button>
-              : <button className="icon-button" title="Abrir projeto" aria-label={'Abrir projeto ' + project.project} onClick={() => openProject(project)}><Folder size={16}/></button>}
+            <span className={version && version !== entry.version ? 'stale' : version ? 'current' : 'muted'}>{version ? (version !== entry.version ? t('v{version} · anterior', {version}) : t('v{version} · atual', {version})) : t('Sem uso')}</span>
+            {ws.demo ? <button className="mini" onClick={() => simulate(project)} disabled={busy || version === entry.version}>{version ? t('Reiniciar') : t('Simular')}</button>
+              : <button className="icon-button" title={t('Abrir projeto')} aria-label={t('Abrir projeto {project}', {project:project.project})} onClick={() => openProject(project)}><Folder size={16}/></button>}
           </div>)}
         </div>}
-        {!links.length ? <p className="small">Vincule um projeto para usar esta chave em uma variável de ambiente.</p>
+        {!links.length ? <p className="small">{t('Vincule um projeto para usar esta chave em uma variável de ambiente.')}</p>
           : <small className={'row guidance' + (outdated ? ' stale' : '')}>{outdated ? <AlertCircle size={15}/> : <Check size={15}/>}
-            {outdated ? 'A última execução de um ou mais apps usou outra versão.' : 'Versões da última execução pelo VaultCenter.'}
+            {outdated ? t('A última execução de um ou mais apps usou outra versão.') : t('Versões da última execução pelo VaultCenter.')}
           </small>}
       </section>}
     </div>}

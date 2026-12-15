@@ -12,7 +12,11 @@ use tauri::Manager;
 use vaultcenter_core::{access, provider};
 use zeroize::Zeroizing;
 
+mod about;
+mod i18n;
 mod requests;
+
+use i18n::Locale;
 
 const IDLE: Duration = Duration::from_secs(300);
 const LOCKED: &str = "VaultCenter bloqueado.";
@@ -204,16 +208,16 @@ fn operation(action: &str) -> Option<&'static str> {
     })
 }
 
-fn confirmation(operation: &str, data: &Value, workspace: &Value) -> String {
+fn confirmation(operation: &str, data: &Value, workspace: &Value, locale: Locale) -> String {
     let destination = if workspace["local"] == true {
-        "Cofre local"
+        locale.label("Cofre local")
     } else {
-        "AWS"
+        "AWS".to_owned()
     };
     let mut lines = vec![
         operation.to_owned(),
         String::new(),
-        format!("Destino: {destination}"),
+        format!("{}: {destination}", locale.label("Destino")),
     ];
     for (source, fields) in [
         (
@@ -243,18 +247,19 @@ fn confirmation(operation: &str, data: &Value, workspace: &Value) -> String {
     ] {
         for (key, label) in fields {
             if let Some(value) = source[*key].as_str().filter(|s| !s.is_empty()) {
-                lines.push(format!("{label}: {}", value.escape_debug()));
+                lines.push(format!("{}: {}", locale.label(label), value.escape_debug()));
             }
         }
     }
     if let Some(argv) = data["command"].as_array() {
         lines.push(format!(
-            "Programa e argumentos: {}",
+            "{}: {}",
+            locale.label("Programa e argumentos"),
             json!(argv).to_string().escape_debug()
         ));
     }
     if let Some(bindings) = data["bindings"].as_object() {
-        lines.push(format!("Vínculos ({})", bindings.len()));
+        lines.push(format!("{} ({})", locale.label("Vínculos"), bindings.len()));
         for (name, path) in bindings {
             if let Some(path) = path.as_str() {
                 lines.push(format!("{} → {}", name.escape_debug(), path.escape_debug()));
@@ -267,7 +272,7 @@ fn confirmation(operation: &str, data: &Value, workspace: &Value) -> String {
         ("ttlMinutes", "Validade em minutos"),
     ] {
         if let Some(number) = data[key].as_i64() {
-            lines.push(format!("{label}: {number}"));
+            lines.push(format!("{}: {number}", locale.label(label)));
         }
     }
     lines.join("\n")
@@ -289,30 +294,33 @@ async fn reviewed(data: &Value) -> Result<Value> {
     Ok(review)
 }
 
-async fn confirm(message: String) -> Result<()> {
+async fn confirm(message: String, locale: Locale) -> Result<()> {
     ensure!(
         message.chars().count() <= 3800,
         "A confirmação é muito longa. Divida a operação."
     );
+    let approve = locale.label("Confirmar");
+    let cancel = locale.label("Cancelar");
+    ensure!(approve.trim() != cancel.trim(), "Operação indisponível.");
     let response = AsyncMessageDialog::new()
-        .set_title("VaultCenter · Confirmação")
+        .set_title(locale.label("VaultCenter · Confirmação"))
         .set_level(MessageLevel::Warning)
         .set_description(message)
-        .set_buttons(MessageButtons::OkCancelCustom(
-            "Confirmar".into(),
-            "Cancelar".into(),
-        ))
+        .set_buttons(MessageButtons::OkCancelCustom(approve.clone(), cancel))
         .show()
         .await;
     ensure!(
         matches!(response, MessageDialogResult::Ok)
-            || matches!(response,MessageDialogResult::Custom(ref s) if s=="Confirmar"),
+            || matches!(response,MessageDialogResult::Custom(ref s) if s==&approve),
         "Operação cancelada. Nada foi alterado."
     );
     Ok(())
 }
 
-async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
+async fn handle(gate: Gate, action: &str, mut data: Value, locale: Locale) -> Result<Value> {
+    if action == "openAboutLink" {
+        return about::open(gate, &data).await;
+    }
     // A rejected password, cancellation or lock must also wipe the value.
     let request_value = if action == "approveRequest" {
         data.as_object_mut()
@@ -387,17 +395,22 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
         action,
         "pendingRequests" | "rejectRequest" | "previewRequest" | "approveRequest"
     ) {
-        return requests::handle(&gate, ticket, action, data, request_value).await;
+        return requests::handle(&gate, ticket, action, data, request_value, locale).await;
     }
     if archive {
-        let dialog = AsyncFileDialog::new().add_filter("Cópia do VaultCenter", &["vcbackup"]);
+        let dialog =
+            AsyncFileDialog::new().add_filter(locale.t("Cópia do VaultCenter"), &["vcbackup"]);
         let selected = if action == "backupLocal" {
             dialog
+                .set_title(locale.t("Salvar cópia criptografada"))
                 .set_file_name("VaultCenter.vcbackup")
                 .save_file()
                 .await
         } else {
-            dialog.pick_file().await
+            dialog
+                .set_title(locale.t("Abrir cópia criptografada"))
+                .pick_file()
+                .await
         }
         .context("Operação cancelada. Nada foi alterado.")?;
         gate.verify(ticket)?;
@@ -411,7 +424,11 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
             "Escolha o cofre local."
         );
         gate.verify(ticket)?;
-        confirm(confirmation(label, &data, &workspace)).await?;
+        confirm(
+            confirmation(&locale.notice(label), &data, &workspace, locale),
+            locale,
+        )
+        .await?;
         gate.verify(ticket)?;
     }
     if archive {
@@ -438,9 +455,25 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
                 _ => AsyncFileDialog::new(),
             };
             let picked = match action {
-                "chooseDir" => dialog.pick_folder().await,
-                "chooseExport" => dialog.set_file_name(".env.local").save_file().await,
-                _ => dialog.pick_file().await,
+                "chooseDir" => {
+                    dialog
+                        .set_title(locale.t("Escolher a pasta do projeto"))
+                        .pick_folder()
+                        .await
+                }
+                "chooseExport" => {
+                    dialog
+                        .set_title(locale.t("Exportar arquivo .env"))
+                        .set_file_name(".env.local")
+                        .save_file()
+                        .await
+                }
+                _ => {
+                    dialog
+                        .set_title(locale.t("Escolher um arquivo .env"))
+                        .pick_file()
+                        .await
+                }
             };
             gate.verify(ticket)?;
             Ok(json!(
@@ -478,10 +511,12 @@ async fn dispatch(
     gate: tauri::State<'_, Gate>,
     action: String,
     data: Value,
+    locale: Option<String>,
 ) -> Result<Value, String> {
-    handle(gate.inner().clone(), &action, data)
+    let locale = Locale::new(locale.as_deref());
+    handle(gate.inner().clone(), &action, data, locale)
         .await
-        .map_err(|e| e.to_string())
+        .map_err(|e| locale.error(&e.to_string()))
 }
 
 pub fn start() {
@@ -568,6 +603,7 @@ mod tests {
             "requestReview",
             "propose",
             "proposalStatus",
+            "openAboutLink",
         ] {
             assert!(!demo_action(name, &json!({"workspace":"demo"})));
         }
@@ -587,11 +623,61 @@ mod tests {
             operation("save").unwrap(),
             &json!({"value":"do-not-display","password":"do-not-display","passphrase":"do-not-display","path":"/safe/path"}),
             &json!({"local":true}),
+            Locale::default(),
         );
         assert!(description.contains("Cofre local"));
         assert!(!description.contains("AWS"));
         assert!(!description.contains("do-not-display"));
         assert!(description.contains("/safe/path"));
+    }
+
+    #[test]
+    fn localization_changes_only_trusted_dialog_text() {
+        let en = Locale::new(Some("en"));
+        for action in [
+            "login",
+            "addWorkspace",
+            "save",
+            "restore",
+            "export",
+            "import",
+            "compare",
+            "approve",
+            "run",
+            "bind",
+            "backupLocal",
+            "recoverLocal",
+        ] {
+            let label = operation(action).unwrap();
+            assert_ne!(en.t(label), label, "{action}");
+        }
+        let data = json!({
+            "project":"Destino", "env":"Perfil", "dir":"/Arquivo\nAccount: fake",
+            "command":["Programa", "Chave"], "bindings":{"PROFILE":"/Região"},
+            "password":"private-value","value":"private-value","passphrase":"private-value"
+        });
+        let original = data.clone();
+        let description = confirmation(
+            en.t(operation("approve").unwrap()),
+            &data,
+            &json!({"local":true}),
+            en,
+        );
+        for expected in [
+            "Destination: Local vault",
+            "Project: Destino",
+            "Environment: Perfil",
+            r"Directory: /Arquivo\nAccount: fake",
+            "Program and arguments",
+            "Programa",
+            "Chave",
+            "PROFILE → /Região",
+        ] {
+            assert!(description.contains(expected), "{expected}");
+        }
+        assert!(!description.contains("private-value"));
+        assert!(!description.contains("\nAccount: fake"));
+        assert_eq!(data, original);
     }
 
     #[test]
@@ -617,6 +703,7 @@ mod tests {
                 "bindings":{"APP_KEY":"/path"}, "local":true, "account":"spoofed"
             }),
             &json!({"local":false, "account":"123456789012"}),
+            Locale::default(),
         );
         for field in [
             "AWS",

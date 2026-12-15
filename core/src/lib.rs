@@ -4,6 +4,7 @@ pub mod access;
 mod compare;
 mod dotenv;
 mod local;
+pub mod project_map;
 pub mod provider;
 mod requests;
 mod runtime;

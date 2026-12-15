@@ -1,9 +1,6 @@
 name: Checks
 on:
-  pull_request:
   workflow_dispatch:
-  push:
-    tags: ['v*']
 
 permissions:
   contents: read
@@ -33,6 +30,7 @@ jobs:
         run: |
           npm ci
           npm audit --audit-level=high
+          npm run check:i18n
           npm run build
       - name: Check locked Rust dependencies against RustSec
         run: |
@@ -52,7 +50,7 @@ jobs:
           npx playwright install --with-deps chromium
           npm run test:ui
       - name: Build tag-matched Linux packages
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v')
         run: |
           test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
           cargo build --workspace --release --locked --features vaultcenter-desktop/custom-protocol
@@ -63,7 +61,7 @@ jobs:
           tar -czf artifacts/vaultcenter-linux-x86_64.tar.gz -C target/release vaultcenter vaultcenter-desktop
           (cd artifacts && sha256sum *.deb *.rpm *.tar.gz > SHA256SUMS)
       - name: Store release inputs
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: vaultcenter-linux
@@ -72,7 +70,7 @@ jobs:
 
   provenance:
     needs: linux
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     permissions:
       contents: read

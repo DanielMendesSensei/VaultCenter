@@ -176,6 +176,12 @@ pub enum Action {
     Request { name: String },
     /// Inicia MCP stdio neste projeto. Sem comando fixo não oferece execução.
     Mcp {
+        /// Mapa privado absoluto de pastas e projetos locais (dev, sem tarefas).
+        #[arg(long, value_name = "ARQUIVO")]
+        project_map: Option<PathBuf>,
+        /// Abre um seletor local Linux a cada proposta, sem usar a pasta atual.
+        #[arg(long, requires = "project_map")]
+        choose_project: bool,
         /// Executável e argumentos exatos já aprovados. O agente não os recebe.
         #[arg(last = true, num_args = 1..)]
         command: Vec<String>,

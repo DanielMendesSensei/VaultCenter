@@ -1,17 +1,18 @@
+import { t } from './i18n'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Clock3, FileInput, Inbox, KeyRound, Link2, LockKeyhole, ShieldCheck } from 'lucide-react'
 import { destination, rpc, useTask, type EnvItem, type Scope, type Workspace } from './api'
 import { Actions, Empty, Field, Loader, Modal, Notice, readableDate, takePassword } from './ui'
 
-const kinds = {
-  generate: { title:'Gerar chave', icon:KeyRound },
-  save: { title:'Salvar chave', icon:LockKeyhole },
-  bind: { title:'Vincular chave', icon:Link2 },
-  import: { title:'Importar .env', icon:FileInput },
-}
+const kinds = () => ({
+  generate: { title:t('Gerar chave'), icon:KeyRound },
+  save: { title:t('Salvar chave'), icon:LockKeyhole },
+  bind: { title:t('Vincular chave'), icon:Link2 },
+  import: { title:t('Importar .env'), icon:FileInput },
+})
 type Pending = {
   id:string; workspace:string; project:string; env:string; dir:string; revision:string
-  created:number; expires:number; kind:keyof typeof kinds; name?:string; reference?:string; defaultPath?:string
+  created:number; expires:number; kind:keyof ReturnType<typeof kinds>; newProject?:boolean; name?:string; reference?:string; defaultPath?:string
 }
 type Preview = EnvItem & { defaultPath:string; matchPath:string | null; comparisonLimited?:boolean }
 
@@ -31,7 +32,7 @@ export function useRequestInbox(ws: Workspace, refreshId: number) {
       setItems(result.filter(item => item.workspace === ws.workspace && item.expires * 1000 > Date.now()))
       setError('')
     } catch (err) {
-      if (turn === seq.current) setError(err instanceof Error ? err.message : 'Não foi possível consultar os pedidos.')
+      if (turn === seq.current) setError(err instanceof Error ? err.message : t('Não foi possível consultar os pedidos.'))
     }
   }, [ws.workspace, ws.demo])
   useEffect(() => {
@@ -62,28 +63,28 @@ export function Requests({scope, inbox}: Props) {
   const [review, setReview] = useState<{item:Pending; reject:boolean}>()
   const { items, error, reload } = inbox
   return <>
-    <div className="heading"><h1>Pedidos da IA</h1>
-      <small>Revise cada pedido deste cofre. A IA só recebe os nomes e caminhos que você aprovar.</small>
+    <div className="heading"><h1>{t('Pedidos da IA')}</h1>
+      <small>{t('Revise cada pedido deste cofre. A IA só recebe os nomes e caminhos que você aprovar.')}</small>
     </div>
-    {error && <div className="between"><Notice kind="error">{error}</Notice><button onClick={reload}>Atualizar pedidos</button></div>}
-    {!items && !error && <Loader>Consultando pedidos…</Loader>}
-    {items && !items.length && !error && <Empty title="Nenhum pedido pendente" icon={Inbox}>
-      Quando a IA solicitar uma chave pelo MCP, o pedido aparecerá aqui para sua aprovação.
+    {error && <div className="between"><Notice kind="error">{error}</Notice><button onClick={reload}>{t('Atualizar pedidos')}</button></div>}
+    {!items && !error && <Loader>{t('Consultando pedidos…')}</Loader>}
+    {items && !items.length && !error && <Empty title={t('Nenhum pedido pendente')} icon={Inbox}>
+      {t('Quando a IA solicitar uma chave pelo MCP, o pedido aparecerá aqui para sua aprovação.')}
     </Empty>}
-    {!!items?.length && <section className="panel request-list" aria-label="Pedidos pendentes">
+    {!!items?.length && <section className="panel request-list" aria-label={t('Pedidos pendentes')}>
       {items.map(item => {
-        const { title, icon:Icon } = kinds[item.kind]
+        const { title, icon:Icon } = kinds()[item.kind]
         return <article key={item.id} className="row">
           <span className="symbol"><Icon size={19}/></span>
           <div className="grow">
             <h3>{title} {item.name && <code>{item.name}</code>}</h3>
             <div className="row compact wrap small">
               <strong>{item.project}</strong><span className="version">{item.env}</span>
-              <span className="row compact"><Clock3 size={13}/> Expira em {readableDate(item.expires, true)}</span>
+              <span className="row compact"><Clock3 size={13}/> {t('Expira em {date}', {date:readableDate(item.expires, true)})}</span>
             </div>
           </div>
-          <button className="ghost danger" disabled={!!error} onClick={() => setReview({item,reject:true})}>Recusar</button>
-          <button disabled={!!error || !scope.loaded} onClick={() => setReview({item,reject:false})}>Revisar</button>
+          <button className="ghost danger" disabled={!!error} onClick={() => setReview({item,reject:true})}>{t('Recusar')}</button>
+          <button disabled={!!error || !scope.loaded} onClick={() => setReview({item,reject:false})}>{t('Revisar')}</button>
         </article>
       })}
     </section>}
@@ -149,7 +150,7 @@ function Review({item, reject, scope, inbox, close}: Props & {item:Pending; reje
         await rpc('rejectRequest', {workspace,id})
         if (!inbox.resolve(id)) return
         close()
-        scope.notify('Pedido recusado. Nenhuma chave foi alterada.')
+        scope.notify(t('Pedido recusado. Nenhuma chave foi alterada.'))
         void inbox.reload()
         return
       }
@@ -169,52 +170,53 @@ function Review({item, reject, scope, inbox, close}: Props & {item:Pending; reje
         ...(importing ? {file} : {}), ...(kind === 'save' ? {value} : {})})
       if (!inbox.resolve(id)) return
       close()
-      await scope.refresh('Pedido aprovado. Vínculos atualizados em ' + item.project + ' · ' + item.env + '.')
+      await scope.refresh(t('Pedido aprovado. Vínculos atualizados em {project} · {env}.', {project:item.project, env:item.env}))
     })
   }
 
-  return <Modal title={reject ? 'Recusar pedido' : kinds[kind].title} close={close} busy={busy} wide={!reject}>
+  return <Modal title={reject ? t('Recusar pedido') : kinds()[kind].title} close={close} busy={busy} wide={!reject}>
     <form ref={formRef} className="stack request-form" onSubmit={submit} autoComplete="off">
       <div className="grant-scope inset">
         <div className="between wrap"><strong>{item.project} <span className="version">{item.env}</span></strong>
           <small>{destination(scope.ws)}</small></div>
         <code>{item.dir}</code>
-        <small>Pedido {id.slice(0,8)} · Expira em {readableDate(item.expires,true)}</small>
+        <small>{t('Pedido {id} · Expira em {date}', {id:id.slice(0,8), date:readableDate(item.expires,true)})}</small>
       </div>
-      {!active && !busy ? <Notice kind="warning">Este pedido expirou, mudou ou já foi atendido. Confira a lista atual.</Notice> :
-      reject ? <p>Recusar o pedido de <strong>{kinds[kind].title.toLowerCase()}</strong> {name && <code>{name}</code>} para este ambiente? A IA receberá a recusa.</p> :
+      {!active && !busy ? <Notice kind="warning">{t('Este pedido expirou, mudou ou já foi atendido. Confira a lista atual.')}</Notice> :
+      reject ? <p>{t('Recusar o pedido de {operation} para este ambiente? A IA receberá a recusa.', {operation:[kinds()[kind].title, name].filter(Boolean).join(' ')})}</p> :
       <>
-        {kind === 'generate' && <p>O VaultCenter vai gerar 32 bytes aleatórios e salvar a chave em formato hexadecimal.</p>}
-        {kind === 'save' && <p>Cole a credencial diretamente aqui. O valor fica fora da conversa com a IA.</p>}
-        {kind === 'bind' && !reference && <Field label="Chave existente">
+        {item.newProject && <Notice>{t('Ao aprovar, você cadastrará este novo projeto no cofre local com a pasta e o ambiente mostrados acima.')}</Notice>}
+        {kind === 'generate' && <p>{t('O VaultCenter vai gerar 32 bytes aleatórios e salvar a chave em formato hexadecimal.')}</p>}
+        {kind === 'save' && <p>{t('Cole a credencial diretamente aqui. O valor fica fora da conversa com a IA.')}</p>}
+        {kind === 'bind' && !reference && <Field label={t('Chave existente')}>
           <select className="mono" required disabled={busy} value={choice} onChange={e => {setChoice(e.target.value);setReviewed(false)}}>
-            <option value="">{scope.keys.length ? 'Escolha a chave a vincular' : 'Nenhuma chave disponível'}</option>
+            <option value="">{scope.keys.length ? t('Escolha a chave a vincular') : t('Nenhuma chave disponível')}</option>
             {scope.keys.map(k => <option key={k.path} value={k.path}>{k.path}</option>)}
           </select>
         </Field>}
-        {!importing && <div className="request-link"><code>{name}</code><span>→</span><code>{path || 'Selecione uma chave'}</code></div>}
+        {!importing && <div className="request-link"><code>{name}</code><span>→</span><code>{path || t('Selecione uma chave')}</code></div>}
         {path && !available && <Notice kind="warning">{kind === 'bind'
-          ? 'A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.'
-          : 'Esse caminho já contém uma chave. Para reutilizá-la, recuse este pedido e peça um vínculo à IA.'}</Notice>}
-        {kind === 'save' && available && <Field label="Valor da chave">
+          ? t('A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.')
+          : t('Esse caminho já contém uma chave. Para reutilizá-la, recuse este pedido e peça um vínculo à IA.')}</Notice>}
+        {kind === 'save' && available && <Field label={t('Valor da chave')}>
           <input type="password" required autoComplete="off" spellCheck={false} name="secret" disabled={busy}
             onChange={() => setReviewed(false)}/>
         </Field>}
         {importing && <>
-          {previewing && <p>Escolha um .env na pasta do projeto. {scope.ws.local
-            ? 'A prévia compara os valores com os do cofre local sem exibi-los.'
-            : 'A prévia identifica valores repetidos no arquivo sem consultar os valores na AWS.'}</p>}
+          {previewing && <p>{t('Escolha um .env na pasta do projeto.')} {scope.ws.local
+            ? t('A prévia compara os valores com os do cofre local sem exibi-los.')
+            : t('A prévia identifica valores repetidos no arquivo sem consultar os valores na AWS.')}</p>}
           {!file && navigator.platform.startsWith('Linux') &&
-            <small>Se o arquivo estiver oculto, pressione Ctrl + H na janela de seleção.</small>}
-          <div className="between"><code>{file || 'Nenhum arquivo selecionado'}</code>
-            <button type="button" disabled={busy} onClick={choose}><FileInput size={15}/>{file ? 'Trocar arquivo' : 'Escolher .env'}</button>
+            <small>{t('Se o arquivo estiver oculto, pressione Ctrl + H na janela de seleção.')}</small>}
+          <div className="between"><code>{file || t('Nenhum arquivo selecionado')}</code>
+            <button type="button" disabled={busy} onClick={choose}><FileInput size={15}/>{file ? t('Trocar arquivo') : t('Escolher .env')}</button>
           </div>
           {preview && <>
             {preview.some(row => row.comparisonLimited) &&
-              <Notice kind="warning">A comparação de valores incluiu apenas as primeiras 60 chaves do cofre local.</Notice>}
-            <div className="between"><strong>Selecionadas ({selected.size})</strong>
-              <button type="button" className="link" disabled={busy} onClick={resetPreview}>Refazer prévia</button></div>
-            {!preview.length && <p>Nenhuma variável reconhecida. Escolha outro arquivo.</p>}
+              <Notice kind="warning">{t('A comparação de valores incluiu apenas as primeiras 60 chaves do cofre local.')}</Notice>}
+            <div className="between"><strong>{t('Selecionadas ({count})', {count:selected.size})}</strong>
+              <button type="button" className="link" disabled={busy} onClick={resetPreview}>{t('Refazer prévia')}</button></div>
+            {!preview.length && <p>{t('Nenhuma variável reconhecida. Escolha outro arquivo.')}</p>}
             <div className="request-import">
               {preview.map(row => {
                 const source = row.duplicateOf && selected.get(row.duplicateOf)
@@ -225,16 +227,16 @@ function Review({item, reject, scope, inbox, close}: Props & {item:Pending; reje
                 return <div className="import-item" key={row.name}>
                   <label className="check">
                     <input type="checkbox" disabled={busy} checked={!!target} onChange={e => select(row.name, e.target.checked ? row.defaultPath : undefined)}/>
-                    <span><code>{row.name}</code>{row.sensitive && <small> · sensível</small>}
-                      {row.duplicateOf && <small> · mesmo valor de {row.duplicateOf}</small>}
-                      {bound ? <small> · mantém o vínculo atual</small> : row.matchPath && <small> · já existe no cofre</small>}</span>
+                    <span><code>{row.name}</code>{row.sensitive && <small> {t('· sensível')}</small>}
+                      {row.duplicateOf && <small> {t('· mesmo valor de {name}', {name:row.duplicateOf})}</small>}
+                      {bound ? <small> {t('· mantém o vínculo atual')}</small> : row.matchPath && <small> {t('· já existe no cofre')}</small>}</span>
                   </label>
-                  {target && !bound && (canReuse || canShare) && <select aria-label={'Destino de ' + row.name} className="mono" disabled={busy}
+                  {target && !bound && (canReuse || canShare) && <select aria-label={t('Destino de {name}', {name:row.name})} className="mono" disabled={busy}
                     value={target} onChange={e => select(row.name,e.target.value)}>
                     <option value={row.defaultPath}>{row.defaultPath}</option>
-                    {canReuse && <option value={row.matchPath!}>Reutilizar {row.matchPath}</option>}
+                    {canReuse && <option value={row.matchPath!}>{t('Reutilizar {path}', {path:row.matchPath!})}</option>}
                     {canShare &&
-                      <option value={source}>Compartilhar com {row.duplicateOf} · {source}</option>}
+                      <option value={source}>{t('Compartilhar com {name} · {path}', {name:row.duplicateOf!, path:source!})}</option>}
                   </select>}
                   {target && (bound || (!canReuse && !canShare) || target.length > 42) && <code>{target}</code>}
                 </div>
@@ -243,19 +245,19 @@ function Review({item, reject, scope, inbox, close}: Props & {item:Pending; reje
           </>}
         </>}
         {!previewing && <>
-          <Notice>A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.</Notice>
+          <Notice>{t('A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.')}</Notice>
           <label className="check"><input type="checkbox" checked={reviewed} disabled={!valid || busy}
-            onChange={e => setReviewed(e.target.checked)}/>Conferi o projeto, o ambiente e os vínculos.</label>
+            onChange={e => setReviewed(e.target.checked)}/>{t('Conferi o projeto, o ambiente e os vínculos.')}</label>
         </>}
-        {(!previewing || !!file) && <Field label="Senha local">
+        {(!previewing || !!file) && <Field label={t('Senha local')}>
           <input key={file + String(previewing)} name="password" type="password" autoComplete="off" required disabled={busy}/>
         </Field>}
       </>}
       {(error || inbox.error) && <Notice kind="error">{error || inbox.error}</Notice>}
       {active || busy ? <Actions busy={busy} close={close}
-        label={reject ? 'Recusar pedido' : previewing ? 'Ver prévia' : 'Aprovar pedido'}
+        label={reject ? t('Recusar pedido') : previewing ? t('Ver prévia') : t('Aprovar pedido')}
         disabled={reject ? !!inbox.error : blocked || !valid || (!previewing && !reviewed)}/> :
-        <div className="actions"><button type="button" onClick={close}>Voltar aos pedidos</button></div>}
+        <div className="actions"><button type="button" onClick={close}>{t('Voltar aos pedidos')}</button></div>}
     </form>
   </Modal>
 }
