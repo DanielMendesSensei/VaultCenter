@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Aprobar lote",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Revisé los proyectos, los archivos y los vínculos seleccionados.",
+  "Limpar seleção": "Borrar selección",
+  "Mostrar todas ({count})": "Mostrar todas ({count})",
+  "Não processado": "Sin procesar",
+  "Revisar lote": "Revisar lote",
+  "Selecionar sugestões": "Seleccionar sugerencias",
+  "Somente sugestões": "Solo sugerencias",
   "1 chave no cofre": "1 clave en la bóveda",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "La IA solo recibirá los nombres y las rutas que apruebes. Cambiar los vínculos revoca los permisos para ejecutar comandos en este entorno.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "La clave solicitada no está disponible en esta bóveda. Actualiza la lista antes de revisar la solicitud.",

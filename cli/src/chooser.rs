@@ -25,6 +25,10 @@ impl<'a> Chooser<'a> {
 }
 
 impl BoundProject for Chooser<'_> {
+    fn local_inbox(&self) -> bool {
+        true
+    }
+
     fn registered(&self) -> bool {
         false
     }

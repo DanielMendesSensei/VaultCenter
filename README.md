@@ -74,6 +74,12 @@ Experimente pedir “Gere uma `JWT_SECRET` para este projeto pelo VaultCenter e 
 
 A IA consulta o resultado por identificador. Só os nomes e as referências aprovadas entram no recibo. A prévia do arquivo permanece no app. A mudança de vínculos invalida as autorizações de comandos desse ambiente. Reinicie a sessão MCP para usar a nova revisão.
 
+### Revisar em lote pelo chat
+
+Na versão 0.5.0, peça “Solicite a importação do meu `.env` pelo VaultCenter, sem ler o arquivo”. Nos clientes com suporte ao [widget local para Codex, ChatGPT e Claude](docs/agents.md#widget-e-revisão-em-lote), clique em **Revisar neste computador**. Se o cartão não aparecer, abra **Cofre local → Pedidos da IA → Revisar lote**.
+
+Confira os arquivos e clique em **Selecionar sugestões**. Marque manualmente cada vínculo a uma chave existente. Antes de confirmar, confira o total de projetos e os destinos. O aplicativo pede a senha e a confirmação do sistema uma vez para até 20 projetos de desenvolvimento. O cartão acompanha o resultado sem exibir os valores. Os arquivos originais permanecem onde estavam.
+
 ## Onde ficam os dados
 
 - **Cofre local** guarda cada versão em `local.sqlite3`, com o valor criptografado por XChaCha20-Poly1305. A chave aleatória de 256 bits fica no chaveiro do sistema.

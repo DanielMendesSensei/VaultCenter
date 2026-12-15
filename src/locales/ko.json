@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "일괄 승인",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "프로젝트, 파일 및 선택한 연결을 확인했습니다.",
+  "Limpar seleção": "선택 해제",
+  "Mostrar todas ({count})": "모두 표시 ({count})",
+  "Não processado": "처리되지 않음",
+  "Revisar lote": "일괄 검토",
+  "Selecionar sugestões": "추천 항목 선택",
+  "Somente sugestões": "추천 항목만",
   "1 chave no cofre": "금고에 있는 1 키",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI는 승인한 이름과 경로만 받습니다. 링크를 변경하면 이 환경에 대한 명령 권한이 취소됩니다.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "요청한 키를 이 볼트에서 사용할 수 없습니다. 검토하기 전에 목록을 새로 고침합니다.",

@@ -133,7 +133,7 @@ fn chooser_has_no_implicit_scope_or_catalogue_access_without_a_local_selection()
             + &call(8, "vaultcenter_status", json!({}))
             + &call(9, "vaultcenter_request_access", json!({"name":"TOKEN"})),
     );
-    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 5);
+    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 7);
     for r in &replies[2..4] {
         assert_eq!(
             r["result"]["structuredContent"]["error"],
@@ -151,6 +151,60 @@ fn chooser_has_no_implicit_scope_or_catalogue_access_without_a_local_selection()
         .unwrap()
         .status
         .success());
+}
+
+#[cfg(unix)]
+#[test]
+fn review_widget_can_only_signal_a_pending_request_and_read_a_static_card() {
+    use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+    let s = Sandbox(tempdir().unwrap());
+    let root = s.0.path().canonicalize().unwrap();
+    let map = root.join("map.json");
+    fs::write(&map, json!([{"dir":root,"project":"editor"}]).to_string()).unwrap();
+    fs::set_permissions(&map, fs::Permissions::from_mode(0o600)).unwrap();
+    let exchange = |messages: String| {
+        Sandbox::exchange(
+            s.cmd()
+                .args(["mcp", "--project-map", map.to_str().unwrap()]),
+            init() + &messages,
+        )
+    };
+    let uri = "ui://vaultcenter/review.html";
+    let output = exchange(
+        line(json!({"jsonrpc":"2.0","id":2,"method":"resources/list"}))
+            + &line(json!({"jsonrpc":"2.0","id":3,"method":"resources/read","params":{"uri":uri}}))
+            + &call(4, "vaultcenter_import", json!({})),
+    );
+    assert_eq!(
+        output[0]["result"]["capabilities"]["resources"]["subscribe"],
+        false
+    );
+    assert_eq!(output[1]["result"]["resources"][0]["uri"], uri);
+    assert_eq!(
+        output[2]["result"]["contents"][0]["text"],
+        include_str!("../src/mcp/review.html")
+    );
+    let receipt = &output[3]["result"]["structuredContent"];
+    let args = json!({"id":receipt["id"]});
+    let data = root.join("data");
+    let signal = data.join("review.pending");
+    // Pretend the desktop is running: never launch a desktop in a CLI test.
+    let lease = fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(data.join("desktop.lease"))
+        .unwrap();
+    lease.try_lock().unwrap();
+    let check = exchange(call(5, "vaultcenter_review_status", args.clone()));
+    assert_eq!(check[1]["result"]["structuredContent"], *receipt);
+    assert!(!signal.exists());
+    let reviewed = exchange(call(6, "vaultcenter_review", args));
+    assert_eq!(reviewed[1]["result"]["isError"], false);
+    assert_eq!(reviewed[1]["result"]["structuredContent"], *receipt);
+    assert_eq!(fs::read_to_string(signal).unwrap(), receipt["id"]);
+    assert_eq!(s.json(&["projects"]), json!([]));
 }
 
 #[cfg(unix)]
@@ -208,7 +262,7 @@ fn mapped_mcp_pins_the_deepest_root_and_never_registers_a_project() {
             .as_array()
             .unwrap()
             .len(),
-        5
+        7
     );
     fs::write(&map, entries.to_string()).unwrap();
     // Neither a local project file nor protocol arguments may override scope.
@@ -229,7 +283,7 @@ fn mapped_mcp_pins_the_deepest_root_and_never_registers_a_project() {
             + &call(10, "vaultcenter_status", json!({}))
             + &call(11, "vaultcenter_request_access", json!({"name":"TOKEN"})),
     );
-    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 5);
+    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 7);
     for r in &replies[2..6] {
         assert_eq!(r["result"]["structuredContent"]["status"], "pending");
     }
@@ -245,6 +299,13 @@ fn mapped_mcp_pins_the_deepest_root_and_never_registers_a_project() {
         *receipt
     );
     assert_eq!(exchange(&top, status.clone())[1]["result"]["isError"], true);
+    let review = call(15, "vaultcenter_review", json!({"id":receipt["id"]}));
+    assert_eq!(exchange(&top, review)[1]["result"]["isError"], true);
+    let check = call(16, "vaultcenter_review_status", json!({"id":receipt["id"]}));
+    assert_eq!(
+        exchange(&nested, check)[1]["result"]["structuredContent"],
+        *receipt
+    );
     assert_ne!(
         exchange(&top, generate)[1]["result"]["structuredContent"]["id"],
         receipt["id"]
@@ -312,12 +373,12 @@ fn mcp_local_approval_inbox() {
         let runtime = tokio::runtime::Builder::new_current_thread()
             .build()
             .unwrap();
-        for project in ["editor", "other"] {
+        for (project, env) in [("editor", "dev"), ("other", "dev"), ("editor", "prod")] {
             runtime
                 .block_on(vaultcenter_core::dispatch(
                     "bind",
                     json!({
-                        "workspace":"local","project":project,"env":"dev","dir":dir,"bindings":{}
+                        "workspace":"local","project":project,"env":env,"dir":dir,"bindings":{}
                     }),
                 ))
                 .unwrap();
@@ -337,6 +398,13 @@ fn mcp_local_approval_inbox() {
 
     let local = |messages: String| s.scoped_mcp("local", "editor", &[], init() + &messages);
     let list = line(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}));
+    let production = Sandbox::exchange(
+        s.cmd()
+            .args(["-w", "local", "-p", "editor", "-e", "prod", "mcp"]),
+        init() + &list,
+    );
+    assert!(production[0]["result"]["capabilities"]["resources"].is_null());
+    assert!(!production[1].to_string().contains("vaultcenter_review"));
     let replies = local(
         list + &call(3, "vaultcenter_generate", json!({"name":"JWT_SECRET"}))
             + &call(4, "vaultcenter_save", json!({"name":"API_KEY"}))
@@ -351,7 +419,7 @@ fn mcp_local_approval_inbox() {
     );
     assert_eq!(replies.len(), 8);
     let tools = replies[1]["result"]["tools"].as_array().unwrap();
-    assert_eq!(tools.len(), 7);
+    assert_eq!(tools.len(), 9);
     for tool in tools {
         let schema = &tool["inputSchema"];
         assert_eq!(schema["additionalProperties"], false);
@@ -396,7 +464,7 @@ fn mcp_local_approval_inbox() {
                 + &status
                 + &call(10, "vaultcenter_run", json!({})),
         );
-        assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 7);
+        assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 9);
         assert_eq!(replies[2]["result"]["structuredContent"], *first);
         assert_eq!(replies[3]["error"]["code"], -32602);
         fs::write(&map, json!([{"dir":child,"project":"editor"}]).to_string()).unwrap();
@@ -736,6 +804,9 @@ fn mcp_capabilities_and_scope_cannot_be_overridden() {
     );
     assert_eq!(output.len(), 8);
     assert_eq!(output[0]["result"]["protocolVersion"], "2025-06-18");
+    assert!(output[0]["result"]["capabilities"]
+        .get("resources")
+        .is_none());
     assert_eq!(output[1]["result"]["tools"].as_array().unwrap().len(), 2);
     assert_eq!(
         output[2]["result"]["structuredContent"],

@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Approva gruppo",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Ho controllato i progetti, i file e le associazioni selezionate.",
+  "Limpar seleção": "Deseleziona tutto",
+  "Mostrar todas ({count})": "Mostra tutte ({count})",
+  "Não processado": "Non elaborato",
+  "Revisar lote": "Rivedi gruppo",
+  "Selecionar sugestões": "Seleziona suggerimenti",
+  "Somente sugestões": "Solo suggerimenti",
   "1 chave no cofre": "1 chiave nel vault",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "L’IA riceverà solo i nomi e i percorsi che approvi. Modificare i collegamenti revoca le autorizzazioni dei comandi di questo ambiente.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "La chiave richiesta non è disponibile in questo vault. Aggiorna l’elenco prima di esaminare la richiesta.",

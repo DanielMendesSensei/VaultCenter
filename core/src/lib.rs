@@ -7,6 +7,7 @@ mod local;
 pub mod project_map;
 pub mod provider;
 mod requests;
+pub mod review_signal;
 mod runtime;
 mod store;
 #[cfg(test)]
@@ -20,6 +21,8 @@ use std::{collections::BTreeMap, path::Path};
 use store::{Bindings, Project, Store, Versions};
 use zeroize::Zeroizing;
 
+#[cfg(target_os = "linux")]
+pub use local::apps;
 pub use store::data_dir;
 
 fn field<'a>(data: &'a Value, key: &str) -> Result<&'a str> {
@@ -461,7 +464,7 @@ async fn execute(
         }
         "run" => run(store, w, data).await,
         "propose" | "proposalStatus" | "pendingRequests" | "requestReview" | "rejectRequest"
-        | "previewRequest" | "approveRequest" => {
+        | "previewRequest" | "approveRequest" | "previewBatch" | "approveBatch" => {
             requests::handle(store, w, action, data, secret).await
         }
         "request" => {

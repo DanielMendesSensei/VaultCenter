@@ -1,0 +1,6 @@
+#!/bin/sh
+# A desktop host has no reliable project working directory. The local picker
+# pins one project per request and provides no way to run a command.
+set -eu
+case "$0" in /*) ;; *) exit 1 ;; esac
+exec "${0%/*}/vaultcenter" mcp --project-map "${HOME:?}/.config/vaultcenter/projects.json" --choose-project

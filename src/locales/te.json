@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "ఒకేసారి ఆమోదించండి",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ప్రాజెక్టులు, ఫైళ్లు, ఎంచుకున్న అనుసంధానాలను తనిఖీ చేశాను.",
+  "Limpar seleção": "ఎంపిక తొలగించండి",
+  "Mostrar todas ({count})": "అన్నీ చూపించండి ({count})",
+  "Não processado": "ప్రాసెస్ కాలేదు",
+  "Revisar lote": "సమూహాన్ని సమీక్షించండి",
+  "Selecionar sugestões": "సూచనలను ఎంచుకోండి",
+  "Somente sugestões": "సూచనలు మాత్రమే",
   "1 chave no cofre": "టోపీలో 1 కీ",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "మీరు ఆమోదించిన పేర్లు మరియు మార్గాలు మాత్రమే AI అందుకుంటుంది. లింక్లను మార్చడం ఈ వాతావరణం కోసం ఆదేశ అనుమతులను రద్దు చేస్తుంది.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "కోరిన కీ ఈ టోపీలో అందుబాటులో లేదు. సమీక్షకు ముందు జాబితాను సరిదిద్దండి.",

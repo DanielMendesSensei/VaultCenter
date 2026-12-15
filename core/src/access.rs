@@ -45,6 +45,17 @@ pub fn configured(file: &Path) -> Result<bool> {
     }
 }
 
+#[derive(Debug)]
+pub struct IncorrectPassword;
+
+impl std::fmt::Display for IncorrectPassword {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Senha incorreta. Aguarde um momento e tente novamente.")
+    }
+}
+
+impl std::error::Error for IncorrectPassword {}
+
 pub fn authenticate(file: &Path, password: &str, setup: bool) -> Result<()> {
     ensure!(password.len() <= 1024, "Senha longa demais.");
     if setup {
@@ -96,7 +107,7 @@ pub fn authenticate(file: &Path, password: &str, setup: bool) -> Result<()> {
     );
     Argon2::default()
         .verify_password(password.as_bytes(), &hash)
-        .map_err(|_| anyhow!("Senha incorreta. Aguarde um momento e tente novamente."))
+        .map_err(|_| IncorrectPassword.into())
 }
 
 pub fn validate_passphrase(phrase: &str, password: &str, backup: bool) -> Result<()> {

@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Idhinisha kwa pamoja",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Nimekagua miradi, faili na viungo vilivyochaguliwa.",
+  "Limpar seleção": "Futa uteuzi",
+  "Mostrar todas ({count})": "Onyesha zote ({count})",
+  "Não processado": "Haijachakatwa",
+  "Revisar lote": "Kagua kwa pamoja",
+  "Selecionar sugestões": "Chagua mapendekezo",
+  "Somente sugestões": "Mapendekezo pekee",
   "1 chave no cofre": "1 muhimu katika vault",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI kupokea tu majina na njia unakubali. Kubadilisha viungo revokes amri ruhusa kwa mazingira haya.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Kipaumbele aliomba haipatikani katika vault hii. Refresh orodha kabla ya tathmini.",

@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "ഒരുമിച്ച് അംഗീകരിക്കുക",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "പദ്ധതികളും ഫയലുകളും തിരഞ്ഞെടുത്ത ബന്ധങ്ങളും ഞാൻ പരിശോധിച്ചു.",
+  "Limpar seleção": "തിരഞ്ഞെടുപ്പ് മായ്ക്കുക",
+  "Mostrar todas ({count})": "എല്ലാം കാണിക്കുക ({count})",
+  "Não processado": "പ്രോസസ്സ് ചെയ്തിട്ടില്ല",
+  "Revisar lote": "കൂട്ടമായി പരിശോധിക്കുക",
+  "Selecionar sugestões": "നിർദ്ദേശങ്ങൾ തിരഞ്ഞെടുക്കുക",
+  "Somente sugestões": "നിർദ്ദേശങ്ങൾ മാത്രം",
   "1 chave no cofre": "സെൽഫിലെ 1 കീ",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "നിങ്ങൾ അംഗീകരിക്കുന്ന പേരുകളും പാതകളും മാത്രമേ AI-ന് ലഭിക്കൂ. ലിങ്കുകൾ മാറ്റുന്നത് ഈ പരിതസ്ഥിതിക്ക് കമാൻഡ് അനുമതികൾ പിൻവലിക്കുന്നു.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "ആവശ്യപ്പെട്ട താക്കോല് ഈ കവലയില് ലഭ്യമല്ല. അവലോകനം ചെയ്യുന്നതിന് മുമ്പ് പട്ടിക പുതുക്കുക.",

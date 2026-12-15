@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "એકસાથે મંજૂર કરો",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "મેં પ્રોજેક્ટ, ફાઇલો અને પસંદ કરેલી કડીઓ ચકાસી છે.",
+  "Limpar seleção": "પસંદગી સાફ કરો",
+  "Mostrar todas ({count})": "બધું બતાવો ({count})",
+  "Não processado": "પ્રક્રિયા થઈ નથી",
+  "Revisar lote": "જૂથની સમીક્ષા કરો",
+  "Selecionar sugestões": "સૂચનો પસંદ કરો",
+  "Somente sugestões": "માત્ર સૂચનો",
   "1 chave no cofre": "વાલ્વમાં 1 કી",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "એઆઈ ફક્ત તમારા મંજૂર કરેલા નામો અને પાથ પ્રાપ્ત કરશે. લિંક્સ બદલવાથી આ પર્યાવરણ માટે આદેશ પરવાનગીઓ રદ થાય છે.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "વિનંતી કરેલી ચાવી આ સખત ખંડમાં ઉપલબ્ધ નથી. સમીક્ષા કરતા પહેલા સૂચિને તાજું કરો.",

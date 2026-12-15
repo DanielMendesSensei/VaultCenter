@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Подтвердить пакет",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Я проверил проекты, файлы и выбранные привязки.",
+  "Limpar seleção": "Снять выделение",
+  "Mostrar todas ({count})": "Показать все ({count})",
+  "Não processado": "Не обработано",
+  "Revisar lote": "Проверить пакет",
+  "Selecionar sugestões": "Выбрать предложенные",
+  "Somente sugestões": "Только предложенные",
   "1 chave no cofre": "1 ключ в сейфе",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "ИИ будет получать только те имена и пути, которые вы утвердите. Изменение связей отзывает разрешения команд для этой среды.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Запрошенный ключ недоступен в этом хранилище. Обновить список перед просмотром.",

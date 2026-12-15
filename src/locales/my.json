@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "အစုလိုက် အတည်ပြုပါ",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ပရောဂျက်များ၊ ဖိုင်များနှင့် ရွေးထားသော လင့်ခ်များကို စစ်ဆေးပြီးပါပြီ။",
+  "Limpar seleção": "ရွေးချယ်မှုကို ရှင်းပါ",
+  "Mostrar todas ({count})": "အားလုံးပြပါ ({count})",
+  "Não processado": "မလုပ်ဆောင်ရသေးပါ",
+  "Revisar lote": "အစုလိုက် စစ်ဆေးပါ",
+  "Selecionar sugestões": "အကြံပြုချက်များ ရွေးပါ",
+  "Somente sugestões": "အကြံပြုချက်များသာ",
   "1 chave no cofre": "1 သော့ကို ထုပ်ပိုးထားတယ်။",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI ဟာ သင် ခွင့်ပြုတဲ့ အမည်တွေနဲ့ လမ်းကြောင်းတွေကိုပဲ လက်ခံရရှိမှာပါ။ Link တွေကို ပြောင်းလိုက်ရင် ဒီပတ်ဝန်းကျင်အတွက် command ခွင့်ပြုချက်တွေကို ပယ်ဖျက်ပါတယ်။",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "တောင်းဆိုထားတဲ့ သော့က ဒီဂိုဒေါင်ထဲမှာ မရှိဘူး။ စာရင်းကို ပြန်လည်သုံးသပ်မလုပ်ခင် ပြင်ဆင်ပါ။",

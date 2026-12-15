@@ -13,8 +13,10 @@ use vaultcenter_core::{access, provider};
 use zeroize::Zeroizing;
 
 mod about;
+mod batch;
 mod i18n;
 mod requests;
+mod wake;
 
 use i18n::Locale;
 
@@ -42,7 +44,7 @@ impl Session {
     fn authorize(&mut self, action: &str) -> Result<u64> {
         ensure!(self.open(), LOCKED);
         // The inbox refreshes in the background. No poll is user activity.
-        if action != "pendingRequests" {
+        if !matches!(action, "pendingRequests" | "previewBatch") {
             self.last = Some(Instant::now());
         }
         Ok(self.generation)
@@ -79,6 +81,7 @@ impl Session {
 struct Gate {
     state: Arc<Mutex<Session>>,
     clipboard: Arc<Mutex<Option<HeldCopy>>>,
+    review: Arc<Mutex<Option<(Instant, String)>>>,
 }
 struct HeldCopy {
     board: arboard::Clipboard,
@@ -169,6 +172,7 @@ fn reauthentication_required(action: &str) -> bool {
             | "recoverLocal"
             | "previewRequest"
             | "approveRequest"
+            | "approveBatch"
     )
 }
 
@@ -318,6 +322,9 @@ async fn confirm(message: String, locale: Locale) -> Result<()> {
 }
 
 async fn handle(gate: Gate, action: &str, mut data: Value, locale: Locale) -> Result<Value> {
+    if action == "takeReviewSignal" {
+        return wake::take(&gate);
+    }
     if action == "openAboutLink" {
         return about::open(gate, &data).await;
     }
@@ -390,6 +397,9 @@ async fn handle(gate: Gate, action: &str, mut data: Value, locale: Locale) -> Re
     }
     if action == "approve" {
         data = reviewed(&data).await?;
+    }
+    if matches!(action, "previewBatch" | "approveBatch") {
+        return batch::handle(&gate, ticket, action, data, locale).await;
     }
     if matches!(
         action,
@@ -522,6 +532,10 @@ async fn dispatch(
 pub fn start() {
     let app = tauri::Builder::default()
         .manage(Gate::default())
+        .setup(|app| {
+            wake::listen(app.handle().clone());
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![dispatch])
         .build(tauri::generate_context!())
         .expect("VaultCenter: erro na inicialização");
@@ -601,6 +615,8 @@ mod tests {
             "approveRequest",
             "previewRequest",
             "requestReview",
+            "previewBatch",
+            "approveBatch",
             "propose",
             "proposalStatus",
             "openAboutLink",
@@ -692,6 +708,7 @@ mod tests {
             "compare",
             "previewRequest",
             "approveRequest",
+            "approveBatch",
         ] {
             assert!(reauthentication_required(action));
         }

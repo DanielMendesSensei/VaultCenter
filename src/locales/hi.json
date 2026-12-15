@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "एक साथ मंज़ूरी दें",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "मैंने प्रोजेक्ट, फ़ाइलें और चुने हुए लिंक जाँच लिए हैं।",
+  "Limpar seleção": "चयन हटाएँ",
+  "Mostrar todas ({count})": "सभी दिखाएँ ({count})",
+  "Não processado": "प्रक्रिया नहीं हुई",
+  "Revisar lote": "समूह की समीक्षा करें",
+  "Selecionar sugestões": "सुझाव चुनें",
+  "Somente sugestões": "केवल सुझाव",
   "1 chave no cofre": "1 कुंजी भंडार में",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "इनके नाम और उनके द्वारा दिए गए मार्गों के बारे में भी जानकारी मिलती है। लिंक बदलने से इस वातावरण के लिए कमांड अनुमतियाँ रद्द हो जाती हैं.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "निवेदित कुंजी इस भंडार में उपलब्ध नहीं है. समीक्षा करने से पहले सूची ताज़ा करें.",

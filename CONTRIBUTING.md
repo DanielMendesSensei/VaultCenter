@@ -21,12 +21,15 @@ npm ci
 npm run build
 npx playwright install chromium
 npm run test:ui
+node cli/tests/widget.mjs
 cargo fmt --all --check
 cargo test --workspace --locked
 cargo clippy --workspace --all-targets --locked -- -D warnings
 ```
 
 Se já houver Chromium local, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do executável. Os testes Rust usam diretórios temporários e um servidor HTTP local para conferir o protocolo do SDK com valores artificiais. Os testes da interface cobrem os temas claro e escuro em duas dimensões. Nenhum teste automatizado precisa de uma conta AWS.
+
+O teste do cartão usa Chromium sem rede, recibos fictícios, um iframe MCP Apps e uma simulação da ponte da OpenAI. Verifique a integração no cliente de destino antes de afirmar que aquele cliente exibe o cartão.
 
 Para testar a janela nativa com um catálogo descartável em Linux ou macOS, execute `VAULTCENTER_HOME="$(mktemp -d)" npm run desktop` e entre na demonstração. A mudança de pasta isola o catálogo e a senha local. O chaveiro e os perfis do usuário continuam disponíveis.
 

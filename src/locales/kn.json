@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "ಒಟ್ಟಿಗೆ ಅನುಮೋದಿಸಿ",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ನಾನು ಯೋಜನೆಗಳು, ಫೈಲ್‌ಗಳು ಮತ್ತು ಆಯ್ದ ಲಿಂಕ್‌ಗಳನ್ನು ಪರಿಶೀಲಿಸಿದ್ದೇನೆ.",
+  "Limpar seleção": "ಆಯ್ಕೆ ತೆರವುಗೊಳಿಸಿ",
+  "Mostrar todas ({count})": "ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ ({count})",
+  "Não processado": "ಪ್ರಕ್ರಿಯೆಯಾಗಿಲ್ಲ",
+  "Revisar lote": "ಗುಂಪನ್ನು ಪರಿಶೀಲಿಸಿ",
+  "Selecionar sugestões": "ಸಲಹೆಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+  "Somente sugestões": "ಸಲಹೆಗಳು ಮಾತ್ರ",
   "1 chave no cofre": "ವೋಲ್ಟ್ನ 1 ಕೀ",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "ನೀವು ಅನುಮೋದಿಸಿದ ಹೆಸರುಗಳು ಮತ್ತು ಮಾರ್ಗಗಳನ್ನು ಮಾತ್ರ AI ಸ್ವೀಕರಿಸುತ್ತದೆ. ಲಿಂಕ್ಗಳನ್ನು ಬದಲಾಯಿಸುವುದರಿಂದ ಈ ಪರಿಸರದ ಆಜ್ಞೆಯ ಅನುಮತಿಗಳನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತದೆ.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "ಈ ಖಜಾನೆಯಲ್ಲಿ ಕೇಳಿದ ಕೀಲಿ ಲಭ್ಯವಿಲ್ಲ. ಪರಿಶೀಲಿಸುವ ಮೊದಲು ಪಟ್ಟಿಯನ್ನು ನವೀಕರಿಸಿ.",

@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "อนุมัติทั้งชุด",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ฉันตรวจสอบโปรเจกต์ ไฟล์ และการเชื่อมโยงที่เลือกแล้ว",
+  "Limpar seleção": "ล้างการเลือก",
+  "Mostrar todas ({count})": "แสดงทั้งหมด ({count})",
+  "Não processado": "ยังไม่ได้ประมวลผล",
+  "Revisar lote": "ตรวจสอบทั้งชุด",
+  "Selecionar sugestões": "เลือกรายการแนะนำ",
+  "Somente sugestões": "เฉพาะรายการแนะนำ",
   "1 chave no cofre": "กุญแจ 1 ตัวในเซฟ",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "เอไอจะได้รับเพียงชื่อและเส้นทางที่คุณอนุมัติ การเปลี่ยนแปลงการเชื่อมโยงจะทำให้คำสั่งถูกยกเลิกสิทธิ์สำหรับสภาพแวดล้อมนี้",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "กุญแจที่ร้องขอ ไม่มีอยู่ในเซฟนี้ ปรับปรุงรายการก่อนตรวจสอบ",

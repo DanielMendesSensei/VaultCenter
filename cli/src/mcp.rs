@@ -1,6 +1,7 @@
 //! MCP over stdio. The owner pins the project and execution scope. Proposals
 //! may suggest references but only the desktop can approve a mutation.
 mod requests;
+mod widget;
 pub use requests::Request;
 use serde_json::{json, Value};
 use std::io::{self, BufRead, Read, Write};
@@ -9,6 +10,8 @@ const MAX_LINE: usize = 64 * 1024;
 const CURRENT: &str = "2025-11-25";
 
 pub trait BoundProject {
+    /// Determined by the configured backend, never by an AWS path prefix.
+    fn local_inbox(&self) -> bool;
     /// A draft only offers the inbox. An unmapped session offers neither.
     fn registered(&self) -> bool;
     /// Shared clients must not receive paths from an owner-only project picker.
@@ -88,6 +91,9 @@ fn tools(can_run: bool, project: &impl BoundProject) -> Value {
             "annotations":{"readOnlyHint":false,"destructiveHint":true,"idempotentHint":false,"openWorldHint":true}
         }));
     }
+    if project.local_inbox() && project.request_prefix().is_some() {
+        widget::register(&mut available);
+    }
     json!({"tools":available})
 }
 
@@ -138,6 +144,17 @@ fn call(id: &Value, params: &Value, can_run: bool, project: &mut impl BoundProje
             let ok = project.request(name);
             tool_result(id, json!({"recorded":ok,"granted":false}), !ok)
         }
+        Some(tool @ ("vaultcenter_review" | "vaultcenter_review_status"))
+            if project.local_inbox() =>
+        {
+            widget::review(
+                id,
+                tool,
+                args,
+                project,
+                vaultcenter_core::review_signal::notify,
+            )
+        }
         Some(tool) => {
             let Some(request) = project
                 .request_prefix()
@@ -149,6 +166,12 @@ fn call(id: &Value, params: &Value, can_run: bool, project: &mut impl BoundProje
                 request.receipt(&raw, project.request_prefix()?, project.share_bindings())
             });
             match receipt {
+                Some(value)
+                    if project.local_inbox()
+                        && matches!(tool, "vaultcenter_import" | "vaultcenter_bind") =>
+                {
+                    widget::result(id, value)
+                }
                 Some(value) => tool_result(id, value, false),
                 None => tool_result(id, json!({"ok":false,"error":"request_unavailable"}), true),
             }
@@ -186,11 +209,15 @@ fn dispatch(
                 _ => CURRENT,
             };
             *state = State::Initializing;
+            let mut capabilities = json!({"tools":{"listChanged":false}});
+            if project.local_inbox() {
+                capabilities["resources"] = json!({"subscribe":false,"listChanged":false});
+            }
             response(
                 id,
                 json!({
                     "protocolVersion":version,
-                    "capabilities":{"tools":{"listChanged":false}},
+                    "capabilities":capabilities,
                     "serverInfo":{"name":"vaultcenter","version":env!("CARGO_PKG_VERSION")}
                 }),
             )
@@ -199,6 +226,11 @@ fn dispatch(
         _ if *state != State::Ready => error(id, -32002, "Inicialização incompleta."),
         "tools/list" => response(id, tools(can_run, project)),
         "tools/call" => call(id, &msg["params"], can_run, project),
+        "resources/list" | "resources/templates/list" | "resources/read"
+            if project.local_inbox() =>
+        {
+            widget::resource(id, method, &msg["params"])
+        }
         _ => error(id, -32601, "Método desconhecido."),
     })
 }

@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Approve all together",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "I don check di projects, files and links wey I choose.",
+  "Limpar seleção": "Clear wetin I choose",
+  "Mostrar todas ({count})": "Show all ({count})",
+  "Não processado": "E never process",
+  "Revisar lote": "Check group",
+  "Selecionar sugestões": "Choose suggestions",
+  "Somente sugestões": "Only suggestions",
   "1 chave no cofre": "1 key dey inside di vault",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI go receive only di names and paths wey you approve. If you change di links, di permissions to run commands for dis environment go cancel.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Di key wey you request no dey available for dis vault. Refresh di list before you check am.",

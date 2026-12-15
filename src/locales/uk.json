@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Затвердити пакет",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Проєкти, файли й вибрані прив’язки перевірено.",
+  "Limpar seleção": "Очистити вибір",
+  "Mostrar todas ({count})": "Показати всі ({count})",
+  "Não processado": "Не оброблено",
+  "Revisar lote": "Перевірити пакет",
+  "Selecionar sugestões": "Вибрати запропоновані",
+  "Somente sugestões": "Лише запропоновані",
   "1 chave no cofre": "1 ключ у сховищі",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "ШІ буде отримувати лише ті назви і шляхи, які ви схвалили. Зміна посилань призведе до анульування прав доступу команди для цього середовища.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Запитаний ключ не доступний у цьому сховищі. Перезавантажити список перед переглядом.",

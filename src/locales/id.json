@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Setujui sekaligus",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Saya telah memeriksa proyek, berkas, dan tautan yang dipilih.",
+  "Limpar seleção": "Hapus pilihan",
+  "Mostrar todas ({count})": "Tampilkan semua ({count})",
+  "Não processado": "Belum diproses",
+  "Revisar lote": "Tinjau sekaligus",
+  "Selecionar sugestões": "Pilih saran",
+  "Somente sugestões": "Hanya saran",
   "1 chave no cofre": "1 kunci di peti",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI hanya akan menerima nama dan jalur yang kau setujui. Mengubah tautan akan menghapus izin perintah untuk lingkungan ini.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Kunci yang diminta tidak tersedia dalam peti ini. Segarkan daftar sebelum meninjau.",

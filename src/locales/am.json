@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "በአንድ ላይ አጽድቅ",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ፕሮጀክቶቹን፣ ፋይሎቹንና የተመረጡ ማገናኛዎችን አረጋግጫለሁ።",
+  "Limpar seleção": "ምርጫውን አጽዳ",
+  "Mostrar todas ({count})": "ሁሉንም አሳይ ({count})",
+  "Não processado": "አልተከናወነም",
+  "Revisar lote": "በአንድ ላይ ገምግም",
+  "Selecionar sugestões": "ጥቆማዎችን ምረጥ",
+  "Somente sugestões": "ጥቆማዎች ብቻ",
   "1 chave no cofre": "1 ቁልፍ በሳጥኑ ውስጥ",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI የሚቀበሉት እርስዎ ያፀድቁትን ስሞች እና መንገዶች ብቻ ነው። አገናኞችን መለወጥ ለዚህ አካባቢ የቁጥጥር ፍቃዶችን ይሰርዛል።",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "የተጠየቀው ቁልፍ በዚህ ሳጥን ውስጥ አይገኝም። ከግምገማ በፊት ዝርዝሩን አዘምን።",

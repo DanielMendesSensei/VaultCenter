@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "ଏକାଠି ଅନୁମୋଦନ କରନ୍ତୁ",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "ମୁଁ ପ୍ରକଳ୍ପ, ଫାଇଲ ଓ ବଛାଯାଇଥିବା ସଂଯୋଗଗୁଡ଼ିକୁ ଯାଞ୍ଚ କରିଛି।",
+  "Limpar seleção": "ଚୟନ ହଟାନ୍ତୁ",
+  "Mostrar todas ({count})": "ସବୁ ଦେଖାନ୍ତୁ ({count})",
+  "Não processado": "ପ୍ରକ୍ରିୟା ହୋଇନାହିଁ",
+  "Revisar lote": "ଗୋଷ୍ଠୀ ସମୀକ୍ଷା କରନ୍ତୁ",
+  "Selecionar sugestões": "ପରାମର୍ଶ ବାଛନ୍ତୁ",
+  "Somente sugestões": "କେବଳ ପରାମର୍ଶ",
   "1 chave no cofre": "କୋଲଭରେ ଥିବା 1 ଚାବି",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "ଏଆଇ କେବଳ ଆପଣଙ୍କ ଦ୍ୱାରା ଅନୁମୋଦିତ ନାମ ଏବଂ ପଥ ପାଇବ । ଲିଙ୍କ୍ ପରିବର୍ତ୍ତନ କରିବା ଦ୍ୱାରା ଏହି ପରିବେଶ ପାଇଁ କମାଣ୍ଡ ଅନୁମତି ପ୍ରତ୍ୟାହାର ହୁଏ ।",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "ଏହି ଭଣ୍ଡାରରେ ଆବଶ୍ୟକୀୟ ଚାବି ଉପଲବ୍ଧ ନାହିଁ । ସମୀକ୍ଷା କରିବା ପୂର୍ବରୁ ତାଲିକାକୁ ସତେଜ କରନ୍ତୁ ।",

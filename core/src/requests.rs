@@ -15,6 +15,9 @@ use zeroize::Zeroizing;
 const INVALID: &str = "Pedido inválido. Revise a operação e o destino.";
 const MAX_COMPARE: usize = 60;
 
+#[path = "batch.rs"]
+mod batch;
+
 #[cfg(test)]
 mod tests;
 
@@ -226,7 +229,6 @@ async fn approve(
     provider: &Provider,
 ) -> Result<Value> {
     let bindings = selection(w, p, req, data, &secret)?;
-    let path = bindings.values().next().context(INVALID)?;
     let values = if req.kind == "import" {
         Some(transfer::selected(
             &preview_scope(req),
@@ -237,9 +239,49 @@ async fn approve(
     } else {
         None
     };
+    commit(
+        store,
+        w,
+        req,
+        provider,
+        Prepared {
+            bindings,
+            values,
+            secret,
+            binding_version: None,
+        },
+    )
+    .await
+}
+
+/// Both the native batch and the individual review consume a pinned preview
+/// before claiming the request. A batch stages every selection first.
+struct Prepared {
+    bindings: Bindings,
+    values: Option<dotenv::Values>,
+    secret: Zeroizing<String>,
+    binding_version: Option<i64>,
+}
+
+async fn commit(
+    store: &mut Store,
+    w: &Workspace,
+    req: &Request,
+    provider: &Provider,
+    prepared: Prepared,
+) -> Result<Value> {
+    let Prepared {
+        bindings,
+        values,
+        secret,
+        binding_version,
+    } = prepared;
+    let path = bindings.values().next().context(INVALID)?;
     if req.kind == "bind" {
         ensure!(
-            provider.list().await?.iter().any(|key| key.path == *path),
+            provider.list().await?.iter().any(|key| {
+                key.path == *path && binding_version.is_none_or(|version| version == key.version)
+            }),
             "A chave não está disponível neste cofre. Revise o destino."
         );
     }
@@ -254,7 +296,7 @@ async fn approve(
                 // destinations for selected variables may be newly created.
                 let fresh: std::collections::BTreeSet<_> = bindings
                     .keys()
-                    .map(|name| new_path(w, &p.project, &p.env, name))
+                    .map(|name| new_path(w, &req.project, &req.env, name))
                     .collect();
                 reserved.extend(
                     bindings
@@ -337,6 +379,7 @@ pub(super) async fn handle(
     ensure!(!w.demo, "Use um cofre real para pedidos da IA.");
     let slug = &w.workspace;
     match action {
+        "previewBatch" | "approveBatch" => batch::handle(store, w, action, data).await,
         "propose" => propose(store, w, data),
         "proposalStatus" => {
             only(data, &["workspace", "project", "env", "id"])?;

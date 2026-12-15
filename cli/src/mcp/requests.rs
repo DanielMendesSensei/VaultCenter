@@ -3,7 +3,8 @@
 use serde_json::{json, Map, Value};
 use vaultcenter_core::provider::authorized;
 
-const UUID_PATTERN: &str = "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$";
+pub(super) const UUID_PATTERN: &str =
+    "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$";
 
 pub(super) fn tools(share_bindings: bool) -> [Value; 5] {
     let status_description = if share_bindings {
