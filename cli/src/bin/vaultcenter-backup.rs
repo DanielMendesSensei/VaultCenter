@@ -83,6 +83,10 @@ mod linux {
     pub fn run() -> Result<()> {
         let args: Vec<_> = env::args().skip(1).collect();
         match args.as_slice() {
+            [action] if action == "--version" || action == "-V" => {
+                println!("vaultcenter-backup {}", env!("CARGO_PKG_VERSION"));
+                Ok(())
+            }
             [action, target, source] if action == "enable" => enable(target, source),
             [action, target, output] if action == "export" => {
                 let count = portable::export(target, Path::new(output))?;

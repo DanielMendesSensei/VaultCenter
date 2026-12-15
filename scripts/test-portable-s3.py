@@ -135,4 +135,4 @@ tty(vault, ["--json", "recover", str(p.LATEST)], setup + [("Frase de recupera√ß√
 result = json.loads(subprocess.check_output([vault, "--json", "list"], stderr=subprocess.DEVNULL))
 assert {r["path"]: r["version"] for r in result} == {one: 2, two: 1}
 print("PASS: isolated real keyring, wrong-password retries, initial backup, addition, rotation,")
-print("account guard, network retry, checksums, versioning, deduplication, revocation, new phrase, missing receipt and recovery on 0.5.0.")
+print("account guard, network retry, checksums, versioning, deduplication, revocation, new phrase, missing receipt and recovery.")

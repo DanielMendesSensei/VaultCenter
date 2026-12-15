@@ -70,7 +70,7 @@ O VaultCenter 0.5.0 inclui um [MCP App](https://modelcontextprotocol.io/extensio
 - **ChatGPT Desktop e Codex** com suporte a [plugins locais](https://developers.openai.com/plugins/deploy/desktop-only) podem usar o pacote privado abaixo. Ele pede o projeto pelo Zenity a cada solicitação. Crie primeiro o mapa em `~/.config/vaultcenter/projects.json` com permissão `0600`. Compile os dois executáveis conforme o [guia de compilação](../README.md#compilar). No Linux, use um diretório novo, fora do repositório.
 
 ```sh
-market="$HOME/.local/share/vaultcenter-plugins-0.5.0"
+market="$HOME/.local/share/vaultcenter-plugins-0.6.0"
 bash scripts/package-widget.sh "$market"
 codex plugin marketplace add "$market"
 codex plugin add vaultcenter@vaultcenter-local
