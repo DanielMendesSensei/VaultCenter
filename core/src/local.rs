@@ -5,6 +5,7 @@ pub mod apps;
 mod backup;
 #[cfg(target_os = "linux")]
 pub mod portable;
+pub mod rotation;
 #[cfg(test)]
 mod tests;
 
@@ -283,6 +284,10 @@ impl Vault {
     }
 
     pub(crate) fn put(&self, path: &str, value: &str, expected: i64) -> Result<i64> {
+        ensure!(
+            !rotation::reserved(path),
+            "Esta chave é gerenciada pelo terminal."
+        );
         let mut db = self.conn()?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let current: i64 = tx.query_row(
@@ -329,6 +334,10 @@ impl Vault {
                 ensure!(
                     !must_exist.contains(path),
                     "Uma referência já vinculada está ausente. Revise o cofre antes de prosseguir."
+                );
+                ensure!(
+                    !rotation::reserved(path),
+                    "Esta chave é gerenciada pelo terminal."
                 );
                 self.insert(&tx, path, 1, now, value.as_bytes())?;
                 created += 1;

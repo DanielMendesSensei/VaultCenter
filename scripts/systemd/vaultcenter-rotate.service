@@ -1,0 +1,11 @@
+[Unit]
+Description=VaultCenter • Processar rotações autorizadas
+ConditionPathExists=%h/.local/share/vaultcenter/local.sqlite3
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/vaultcenter-rotate tick --notify
+NoNewPrivileges=yes
+UMask=0077
+LimitCORE=0
+TimeoutStartSec=5min

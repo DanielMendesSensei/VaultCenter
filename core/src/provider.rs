@@ -85,7 +85,7 @@ fn profile_valid(s: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"_.@+=-".contains(&b))
 }
 
-fn validate(profile: &str, region: &str) -> Result<()> {
+pub(crate) fn validate(profile: &str, region: &str) -> Result<()> {
     ensure!(profile_valid(profile), "Perfil AWS inválido.");
     ensure!(
         regex::Regex::new(r"^[a-z]{2}(-[a-z]+){1,3}-[0-9]{1,2}$")

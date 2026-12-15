@@ -10,6 +10,10 @@ fn main() -> anyhow::Result<()> {
     use vaultcenter_core::{access, apps};
     use zeroize::Zeroizing;
     let a: Vec<String> = env::args().skip(1).collect();
+    if a.as_slice() == ["--version"] {
+        println!("vaultcenter-app {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     let password = || -> anyhow::Result<Zeroizing<String>> {
         ensure!(
             io::stdin().is_terminal() && io::stdout().is_terminal() && io::stderr().is_terminal(),

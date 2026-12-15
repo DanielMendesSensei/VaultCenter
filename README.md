@@ -6,6 +6,12 @@
 
 O VaultCenter é um aplicativo desktop em Rust e Tauri para organizar segredos de desenvolvimento. **O cofre local funciona offline e usa o chaveiro do sistema.** A conexão à AWS é opcional. Importe um `.env`, vincule a mesma chave a vários projetos e acompanhe qual versão cada um usou.
 
+## Rotação e credenciais temporárias
+
+Em **Cofre local → Chaves → Rotação e alertas**, configure lembretes de vencimento, veja o histórico e confira os aplicativos afetados. A [rotação automática](docs/rotation.md) exige ativação por chave. A versão 0.7.0 pode gerar segredos internos compatíveis e gerenciar referências novas de contas de serviço da OpenAI. Chaves pessoais e credenciais importadas de provedores externos ficam com lembretes.
+
+O [iniciador de sessões temporárias AWS](docs/temporary.md) entrega uma sessão com prazo limitado a um programa aprovado no terminal. A IA não recebe os valores nem pode configurar a rotação. Veja [as opções de cada provedor](docs/providers.md).
+
 ## Backup automático no S3
 
 No Linux, o [serviço opcional de backup](docs/portable-s3.md) salva uma nova cópia criptografada quando você cria ou altera uma chave. Você escolhe o bucket da sua conta e autoriza uma série no terminal. A frase de recuperação permanece com você. O serviço fica desligado até a configuração explícita e não depende de uma sessão com um agente de IA.
@@ -108,12 +114,15 @@ Para compilar a interface e preparar os pacotes Linux x86-64, execute na raiz do
 
 ```sh
 npm run build
+export RUSTFLAGS="--remap-path-prefix=$HOME=/build"
+export CFLAGS="-ffile-prefix-map=$HOME=/build"
+export CXXFLAGS="$CFLAGS"
 cargo build --workspace --release --locked --features vaultcenter-desktop/custom-protocol
 out="$(mktemp -d)"
 bash scripts/package-linux.sh "$out"
 ```
 
-Os executáveis `vaultcenter-desktop`, `vaultcenter`, `vaultcenter-app` e `vaultcenter-backup` ficam em `target/release`. A pasta `$out` recebe os quatro pacotes e o arquivo de checksums. O desktop foi testado no Fedora 44 x86-64. Windows e macOS ainda não foram validados. Veja como [conferir a procedência dos pacotes](SECURITY.md#distribuição).
+Os executáveis `vaultcenter-desktop`, `vaultcenter`, `vaultcenter-app`, `vaultcenter-backup`, `vaultcenter-rotate` e `vaultcenter-session` ficam em `target/release`. A pasta `$out` recebe os quatro pacotes e o arquivo de checksums. O desktop foi testado no Fedora 44 x86-64. Windows e macOS ainda não foram validados. Veja como [conferir a procedência dos pacotes](SECURITY.md#distribuição).
 
 ## Contribuir
 

@@ -580,6 +580,9 @@ pub fn run(id: &str, args: &[String]) -> Result<i32> {
         if status.success() && s.names.is_empty() {
             store.launched(&p, &versions)?;
         }
+        if s.names.is_empty() {
+            store.checked_use(&p, &versions, status.success())?;
+        }
         Ok(status.code().unwrap_or(1))
     } else {
         Store::record_in(&tx, "local", "appDispatch", id, true)?;

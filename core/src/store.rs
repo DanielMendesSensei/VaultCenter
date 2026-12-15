@@ -200,6 +200,9 @@ impl Store {
                 id TEXT PRIMARY KEY,
                 revision TEXT NOT NULL REFERENCES projects(revision) ON DELETE CASCADE,
                 sealed BLOB NOT NULL);
+             CREATE TABLE IF NOT EXISTS rotation_checks(
+                revision TEXT PRIMARY KEY REFERENCES projects(revision) ON DELETE CASCADE,
+                versions TEXT NOT NULL);
              CREATE TABLE IF NOT EXISTS events (
                 id INTEGER PRIMARY KEY, workspace TEXT NOT NULL, time INTEGER NOT NULL,
                 action TEXT NOT NULL, target TEXT NOT NULL, ok INTEGER NOT NULL);
@@ -423,6 +426,7 @@ impl Store {
         check_revision: bool,
     ) -> Result<Project> {
         let old = Self::read_project(tx, slug, &p.project, &p.env)?;
+        let _guard = crate::rotation::write_guard(tx, &[p, old.as_ref().unwrap_or(p)])?;
         if check_revision {
             ensure!(old.as_ref().map(|v| v.revision.as_str()).unwrap_or_default() == p.revision,
                 "O projeto mudou durante a importação. Revise os parâmetros criados e repita a prévia.");
@@ -572,7 +576,40 @@ impl Store {
         Ok(child)
     }
 
+    /// A launch is not a successful workload check. A failed run invalidates
+    /// a matching receipt. Never attribute a late result to a newer binding.
+    pub(crate) fn checked_use(
+        &self,
+        p: &Project,
+        versions: &Versions,
+        success: bool,
+    ) -> Result<()> {
+        if !p
+            .bindings
+            .values()
+            .any(|path| crate::rotation::reserved(path))
+        {
+            return Ok(());
+        }
+        let _guard = crate::rotation::write_guard(&self.conn, &[p])?;
+        let snapshot = serde_json::to_string(versions)?;
+        if success {
+            self.conn.execute(
+                "INSERT OR REPLACE INTO rotation_checks(revision,versions)
+                SELECT revision,?2 FROM projects WHERE revision=?1 AND versions=?2",
+                params![p.revision, snapshot],
+            )?;
+        } else {
+            self.conn.execute(
+                "DELETE FROM rotation_checks WHERE revision=?1 AND versions=?2",
+                params![p.revision, snapshot],
+            )?;
+        }
+        Ok(())
+    }
+
     pub fn launched(&self, p: &Project, versions: &Versions) -> Result<()> {
+        let _guard = crate::rotation::write_guard(&self.conn, &[p])?;
         self.conn.execute(
             "UPDATE projects SET versions=?1 WHERE revision=?2",
             params![serde_json::to_string(versions)?, p.revision],

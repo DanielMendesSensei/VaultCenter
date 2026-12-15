@@ -44,7 +44,7 @@ impl Session {
     fn authorize(&mut self, action: &str) -> Result<u64> {
         ensure!(self.open(), LOCKED);
         // The inbox refreshes in the background. No poll is user activity.
-        if !matches!(action, "pendingRequests" | "previewBatch") {
+        if !matches!(action, "pendingRequests" | "previewBatch" | "rotationList") {
             self.last = Some(Instant::now());
         }
         Ok(self.generation)
@@ -173,6 +173,8 @@ fn reauthentication_required(action: &str) -> bool {
             | "previewRequest"
             | "approveRequest"
             | "approveBatch"
+            | "rotationPolicy"
+            | "rotationRun"
     )
 }
 
@@ -199,6 +201,8 @@ fn operation(action: &str) -> Option<&'static str> {
         "login" => "Abrir a autenticação AWS no navegador",
         "addWorkspace" => "Cadastrar o perfil AWS nesta instalação",
         "save" => "Gravar uma versão criptografada da chave",
+        "rotationPolicy" => "Alterar a política de rotação desta chave",
+        "rotationRun" => "Gerar e verificar uma nova versão do segredo interno agora",
         "restore" => "Recuperar o valor anterior em uma nova versão",
         "export" => "Exportar os valores em texto simples. Outros programas com acesso ao arquivo poderão ler as chaves.",
         "import" => "Importar as variáveis selecionadas",
@@ -261,6 +265,44 @@ fn confirmation(operation: &str, data: &Value, workspace: &Value, locale: Locale
             locale.label("Programa e argumentos"),
             json!(argv).to_string().escape_debug()
         ));
+    }
+    if data.get("intervalDays").is_some() {
+        let policy = match (data["enabled"].as_bool(), data["mode"].as_str()) {
+            (Some(false), _) => "Desativar",
+            (Some(true), Some("generate")) => "Trocar automaticamente mesmo com a janela bloqueada. Reinicie os programas vinculados.",
+            _ => "Somente lembrete",
+        };
+        lines.push(locale.notice(policy));
+        if data["enabled"] == true && data["mode"] == "generate" {
+            if let Some(consumers) = data["consumers"].as_array() {
+                lines.push(format!(
+                    "{} ({})",
+                    locale.label("Vínculos"),
+                    consumers.len()
+                ));
+                for item in consumers {
+                    if let (Some(project), Some(env), Some(name)) =
+                        (item[0].as_str(), item[1].as_str(), item[3].as_str())
+                    {
+                        lines.push(format!(
+                            "{} · {} → {}",
+                            project.escape_debug(),
+                            env.escape_debug(),
+                            name.escape_debug()
+                        ));
+                    }
+                }
+            }
+        }
+        for (key, label) in [
+            ("intervalDays", "Intervalo em dias"),
+            ("warnDays", "Aviso em dias"),
+            ("expiresAt", "Vencimento (Unix)"),
+        ] {
+            if let Some(n) = data[key].as_i64() {
+                lines.push(format!("{}: {n}", locale.label(label)));
+            }
+        }
     }
     if let Some(bindings) = data["bindings"].as_object() {
         lines.push(format!("{} ({})", locale.label("Vínculos"), bindings.len()));
@@ -504,7 +546,8 @@ async fn handle(gate: Gate, action: &str, mut data: Value, locale: Locale) -> Re
         }
         "workspaces" | "addWorkspace" | "list" | "save" | "history" | "restore" | "projects"
         | "bind" | "preview" | "import" | "doctor" | "export" | "approve" | "revoke" | "run"
-        | "audit" | "compare" | "backupLocal" | "recoverLocal" => {
+        | "audit" | "compare" | "backupLocal" | "recoverLocal" | "rotationList"
+        | "rotationPolicy" | "rotationRun" => {
             if action == "run" {
                 data["quiet"] = json!(true);
             }
@@ -534,6 +577,12 @@ pub fn start() {
         .manage(Gate::default())
         .setup(|app| {
             wake::listen(app.handle().clone());
+            tauri::async_runtime::spawn(async {
+                loop {
+                    let _ = vaultcenter_core::rotation::tick().await;
+                    tokio::time::sleep(Duration::from_secs(900)).await;
+                }
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![dispatch])
@@ -584,6 +633,7 @@ mod tests {
             assert!(session.authorize("pendingRequests").is_err());
             session.last = Some(before);
             let ticket = session.authorize("pendingRequests").unwrap();
+            assert_eq!(session.authorize("rotationList").unwrap(), ticket);
             assert_eq!(session.last, Some(before));
             ticket
         };
@@ -617,6 +667,9 @@ mod tests {
             "requestReview",
             "previewBatch",
             "approveBatch",
+            "rotationList",
+            "rotationPolicy",
+            "rotationRun",
             "propose",
             "proposalStatus",
             "openAboutLink",
@@ -654,6 +707,8 @@ mod tests {
             "login",
             "addWorkspace",
             "save",
+            "rotationPolicy",
+            "rotationRun",
             "restore",
             "export",
             "import",
@@ -699,6 +754,8 @@ mod tests {
     #[test]
     fn approvals_show_a_complete_rust_review_and_sensitive_actions_reauthenticate() {
         for action in [
+            "rotationPolicy",
+            "rotationRun",
             "export",
             "copy",
             "reveal",
