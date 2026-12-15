@@ -36,6 +36,10 @@ VAULTCENTER_HOME="$HOME/.local/share/vaultcenter-recovery" vaultcenter-desktop
 
 A senha do VaultCenter, o arquivo do banco ou uma cópia sem a frase não bastam para recuperar os valores. Não publique o backup mesmo criptografado.
 
+## Cópias automáticas no Linux
+
+O [serviço opcional para S3](portable-s3.md) gera cópias recuperáveis pela mesma frase da série. A ativação exige uma cópia recente, a senha local e uma autorização independente no terminal. O serviço precisa ser instalado e configurado separadamente.
+
 ## Atualizar da versão 0.1
 
 O app conserva os cadastros de contas, os projetos, as referências e a senha. O cofre local começa vazio. Se `local` já era o nome de uma conta AWS, o aplicativo escolhe o próximo nome livre, como `local-2`. Na CLI, omitir `-w` sempre escolhe o cofre do dispositivo. Os caminhos locais começam com `/local/`.
@@ -46,4 +50,4 @@ A primeira abertura do catálogo remove aprovações antigas de comandos reais e
 
 Os valores no SQLite usam XChaCha20-Poly1305 com chave de 256 bits e nonce aleatório de 192 bits por gravação. A autenticação associa cada valor à identidade da instalação, ao caminho, à versão e à data. Nomes, versões e datas ficam visíveis no banco local. A verificação protege os registros lidos, sem impedir que alguém com controle do disco apague um arquivo ou recoloque uma versão anterior de todo o banco.
 
-O backup de até 64 MiB começa com `VCBACK01`, salt aleatório de 16 bytes e nonce de 24 bytes. O perfil Argon2id v19 usa 64 MiB, três iterações, uma via e saída de 32 bytes. O conteúdo inteiro é autenticado por XChaCha20-Poly1305. A aplicação abre o arquivo em memória e não grava um arquivo temporário de texto simples.
+O backup de até 64 MiB começa com `VCBACK01`, salt de 16 bytes e nonce de 24 bytes. O salt é sorteado a cada backup manual e uma vez por série automática. Cada arquivo recebe um nonce aleatório novo. O perfil Argon2id v19 usa 64 MiB, três iterações, uma via e saída de 32 bytes. O conteúdo inteiro é autenticado por XChaCha20-Poly1305. A aplicação abre o arquivo em memória e não grava um arquivo temporário de texto simples.

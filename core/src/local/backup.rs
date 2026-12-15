@@ -16,14 +16,14 @@ const TOO_BIG: &str = "O backup excede o limite de 64 MiB.";
 const HEADER: usize = 8 + 16 + 24;
 const TAG: usize = 16;
 
-fn cipher(phrase: &str, salt: &[u8]) -> Result<XChaCha20Poly1305> {
+pub(super) fn derive(phrase: &str, salt: &[u8]) -> Result<Key> {
     crate::access::validate_passphrase(phrase, "", false)?;
     let params = Params::new(65536, 3, 1, Some(32)).map_err(|_| anyhow!(INVALID))?;
     let mut key = Zeroizing::new([0u8; 32]);
     Argon2::new(Algorithm::Argon2id, Version::V0x13, params)
         .hash_password_into(phrase.as_bytes(), salt, key.as_mut())
         .map_err(|_| anyhow!("Não foi possível proteger a cópia."))?;
-    Ok(XChaCha20Poly1305::new(key.as_ref().into()))
+    Ok(key)
 }
 
 fn take<'a>(input: &mut &'a [u8], len: usize) -> Result<&'a [u8]> {
@@ -40,19 +40,23 @@ fn number(input: &mut &[u8]) -> Result<i64> {
 
 impl Vault {
     pub(crate) fn backup(&self, file: &Path, phrase: &str) -> Result<usize> {
+        let salt = random::<16>()?;
+        self.write_backup(file, &salt, derive(phrase, &salt)?.as_slice())
+    }
+
+    pub(super) fn write_backup(&self, file: &Path, salt: &[u8; 16], key: &[u8]) -> Result<usize> {
         ensure!(
             file.is_absolute() && !file.try_exists()?,
             "Escolha um novo arquivo para o backup. Nenhum arquivo será substituído."
         );
-        let salt = random::<16>()?;
         let nonce = random::<24>()?;
-        let cipher = cipher(phrase, &salt)?;
+        let cipher = XChaCha20Poly1305::new_from_slice(key).map_err(|_| anyhow!(INVALID))?;
         let (mut clear, count) = self.snapshot()?;
         let tag = cipher
             .encrypt_in_place_detached(XNonce::from_slice(&nonce), MAGIC, clear.as_mut_slice())
             .map_err(|_| anyhow!("Não foi possível criptografar o backup."))?;
         let mut out = tempfile::NamedTempFile::new_in(file.parent().context("Pasta inválida.")?)?;
-        for part in [MAGIC.as_slice(), &salt, &nonce, &clear, &tag] {
+        for part in [MAGIC.as_slice(), salt, &nonce, &clear, &tag] {
             out.write_all(part)?;
         }
         out.as_file().sync_all()?;
@@ -61,7 +65,7 @@ impl Vault {
         Ok(count)
     }
 
-    fn snapshot(&self) -> Result<(Zeroizing<Vec<u8>>, usize)> {
+    pub(super) fn snapshot(&self) -> Result<(Zeroizing<Vec<u8>>, usize)> {
         let mut db = self.conn()?;
         let tx = db.transaction()?;
         // Reserve the exact size to avoid reallocating a buffer of plaintext.
@@ -107,6 +111,14 @@ impl Vault {
     }
 
     pub(crate) fn recover(&self, file: &Path, phrase: &str) -> Result<usize> {
+        Self::inspect_backup(file, phrase, |payload| self.restore_snapshot(payload))
+    }
+
+    pub(super) fn inspect_backup<T>(
+        file: &Path,
+        phrase: &str,
+        inspect: impl FnOnce(&[u8]) -> Result<T>,
+    ) -> Result<T> {
         ensure!(
             file.is_absolute() && fs::symlink_metadata(file)?.is_file(),
             "Selecione um backup regular, sem links."
@@ -129,7 +141,8 @@ impl Vault {
         );
         let (header, body) = bytes.split_at_mut(HEADER);
         let (payload, tag) = body.split_at_mut(body.len() - TAG);
-        let cipher = cipher(phrase, &header[8..24])?;
+        let key = derive(phrase, &header[8..24])?;
+        let cipher = XChaCha20Poly1305::new(key.as_ref().into());
         cipher
             .decrypt_in_place_detached(
                 XNonce::from_slice(&header[24..]),
@@ -138,7 +151,7 @@ impl Vault {
                 (&*tag).into(),
             )
             .map_err(|_| anyhow!(INVALID))?;
-        self.restore_snapshot(payload)
+        inspect(payload)
     }
 
     fn restore_snapshot(&self, mut data: &[u8]) -> Result<usize> {

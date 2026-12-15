@@ -43,7 +43,7 @@ pub struct Store {
     pub(crate) conn: Connection,
 }
 
-pub fn data_dir() -> Result<PathBuf> {
+fn data_dir_path() -> Result<PathBuf> {
     let dir = match std::env::var_os("VAULTCENTER_HOME") {
         Some(p) => PathBuf::from(p),
         None => directories::ProjectDirs::from("", "", "VaultCenter")
@@ -52,6 +52,19 @@ pub fn data_dir() -> Result<PathBuf> {
             .to_owned(),
     };
     ensure!(dir.is_absolute(), "VAULTCENTER_HOME precisa ser absoluto.");
+    Ok(dir)
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) fn existing_data_dir() -> Result<PathBuf> {
+    let dir = data_dir_path()?;
+    check_directory(&dir)?;
+    ensure!(dir.canonicalize()? == dir, "Pasta de dados inválida.");
+    Ok(dir)
+}
+
+pub fn data_dir() -> Result<PathBuf> {
+    let dir = data_dir_path()?;
     let mut builder = fs::DirBuilder::new();
     builder.recursive(true);
     #[cfg(unix)]
@@ -66,7 +79,7 @@ pub fn data_dir() -> Result<PathBuf> {
     Ok(dir)
 }
 
-fn check_directory(dir: &Path) -> Result<()> {
+pub(crate) fn check_directory(dir: &Path) -> Result<()> {
     let md = fs::symlink_metadata(dir)?;
     ensure!(md.is_dir(), "A pasta do VaultCenter não pode ser um link.");
     #[cfg(unix)]
@@ -98,6 +111,15 @@ pub(crate) fn check_file(md: &fs::Metadata) -> Result<()> {
 /// Validate restored databases and SQLite's recovery files before SQLite can
 /// read them. Never silently chmod a third party's file, link or backup.
 pub(crate) fn private_connection(dir: &Path, name: &str) -> Result<Connection> {
+    checked_connection(dir, name, true)
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) fn existing_connection(dir: &Path, name: &str) -> Result<Connection> {
+    checked_connection(dir, name, false)
+}
+
+fn checked_connection(dir: &Path, name: &str, create: bool) -> Result<Connection> {
     ensure!(
         Path::new(name).file_name() == Some(name.as_ref()),
         "Nome de banco inválido."
@@ -124,16 +146,22 @@ pub(crate) fn private_connection(dir: &Path, name: &str) -> Result<Connection> {
             .mode(0o600)
             .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
     }
-    let md = match options.open(&path) {
-        Ok(file) => file.metadata()?,
-        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => fs::symlink_metadata(&path)?,
-        Err(e) => return Err(e).context("Não consegui abrir o banco local."),
+    let md = if create {
+        match options.open(&path) {
+            Ok(file) => file.metadata()?,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => fs::symlink_metadata(&path)?,
+            Err(e) => return Err(e).context("Não consegui abrir o banco local."),
+        }
+    } else {
+        fs::symlink_metadata(&path)?
     };
     check_file(&md)?;
-    let conn = Connection::open_with_flags(
-        &path,
-        OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
-    )?;
+    let mode = if create {
+        OpenFlags::SQLITE_OPEN_READ_WRITE
+    } else {
+        OpenFlags::SQLITE_OPEN_READ_ONLY
+    };
+    let conn = Connection::open_with_flags(&path, mode | OpenFlags::SQLITE_OPEN_NOFOLLOW)?;
     let current = fs::symlink_metadata(&path)?;
     check_file(&current)?;
     #[cfg(unix)]

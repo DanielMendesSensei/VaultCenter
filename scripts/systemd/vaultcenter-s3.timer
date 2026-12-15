@@ -1,0 +1,11 @@
+[Unit]
+Description=VaultCenter - retomar backups pendentes após login ou falha de rede
+
+[Timer]
+OnStartupSec=75s
+OnUnitInactiveSec=5min
+AccuracySec=15s
+Unit=vaultcenter-s3.service
+
+[Install]
+WantedBy=timers.target

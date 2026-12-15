@@ -1,0 +1,11 @@
+[Unit]
+Description=VaultCenter - detectar alterações no cofre local
+
+[Path]
+PathModified=%h/.local/share/vaultcenter/local.sqlite3
+PathChanged=%h/.local/share/vaultcenter/portable-backup.grant
+PathChanged=%h/.local/share/vaultcenter/local.sqlite3-wal
+Unit=vaultcenter-s3.service
+
+[Install]
+WantedBy=default.target
