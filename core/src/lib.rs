@@ -1,7 +1,9 @@
 //! Public entry points for the desktop, CLI and metadata-only integrations.
 //! Secret material is returned only by the explicit privileged read API.
+pub mod access;
 mod compare;
 mod dotenv;
+mod local;
 pub mod provider;
 mod runtime;
 mod store;
@@ -80,6 +82,8 @@ fn proposed_workspace(data: &Value) -> Result<Workspace> {
             account: "000000000000".into(),
             prefix: "/demo/".into(),
             demo: true,
+            local: false,
+            kms_key_id: None,
         });
     }
     let account = field(data, "account")?;
@@ -107,9 +111,20 @@ fn proposed_workspace(data: &Value) -> Result<Workspace> {
         requested == "/" || (valid_path(prefix) && !requested.contains("//")),
         "Defina um prefixo absoluto para a conta."
     );
+    let kms_key_id = match data.get("kmsKeyId") {
+        None | Some(Value::Null) => None,
+        Some(Value::String(key)) if key.is_empty() => None,
+        Some(Value::String(key)) => {
+            provider::validate_kms(key, region, account)?;
+            Some(key.clone())
+        }
+        _ => bail!("Chave KMS inválida."),
+    };
     Ok(Workspace {
         workspace: slug,
         demo,
+        local: false,
+        kms_key_id,
         account: account.into(),
         region: region.into(),
         profile: profile.into(),
@@ -154,6 +169,12 @@ fn project(store: &Store, w: &Workspace, data: &Value) -> Result<Project> {
         identifier(data, "env")?,
     )?;
     check_bindings(w, &p.bindings)?;
+    if let Some(revision) = data.get("revision") {
+        ensure!(
+            revision.as_str() == Some(p.revision.as_str()),
+            "O projeto mudou. Atualize e revise os vínculos."
+        );
+    }
     Ok(p)
 }
 
@@ -220,13 +241,21 @@ async fn resolve_values(
 }
 
 async fn import(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
-    ensure!(!w.demo, "Conecte uma conta AWS para importar um arquivo.");
+    ensure!(!w.demo, "Use um cofre real para importar um arquivo.");
     let mut p = proposed_project(w, data)?;
     let selected = transfer::selected(&w.workspace, field(data, "file")?, &p.dir, &p.bindings)?;
     let count = p.bindings.len();
     store.plan_import(&w.workspace, &mut p)?;
     check_bindings(w, &p.bindings)?;
     let provider = Provider::new(w).await?;
+    if w.local {
+        let total = provider.import_local(&selected)?;
+        store.bind(&w.workspace, &p, true).context(
+            "Chaves gravadas no cofre local. Revise os vínculos antes de repetir a importação.",
+        )?;
+        store.record(&w.workspace, "importLocal", &p.project, true)?;
+        return Ok(json!({"imported": count, "created": total}));
+    }
     let meta = provider.list().await?;
     let mut new = Vec::new();
     // Check all conflicting paths before the first write. AWS does not
@@ -254,13 +283,58 @@ async fn import(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value>
     Ok(json!({"imported": count, "created": total}))
 }
 
+fn review_command(store: &mut Store, w: &Workspace, data: &Value, approve: bool) -> Result<Value> {
+    let p = project(store, w, data)?;
+    ensure!(
+        field(data, "revision")? == p.revision,
+        "Atualize a revisão do projeto."
+    );
+    let cmd = argv(data)?;
+    let ttl = match data.get("ttlMinutes") {
+        None => 60,
+        Some(_) => number(data, "ttlMinutes", 1)?,
+    };
+    ensure!(ttl <= 1440, "A autorização pode durar até 1440 minutos.");
+    let target = runtime::prepare(&p, &cmd, w.demo)?.target;
+    let mut review = json!({
+        "workspace":w.workspace, "project":p.project, "env":p.env,
+        "revision":p.revision, "dir":p.dir, "bindings":p.bindings,
+        "command":cmd, "ttlMinutes":ttl, "executable":target.executable,
+        "digest":target.digest, "directoryId":target.directory_id,
+    });
+    let response = if approve {
+        Some(field(data, "reviewId")?)
+    } else {
+        None
+    };
+    let ticket = runtime::review_ticket(&review, response)?;
+    review["reviewId"] = json!(ticket);
+    if !approve {
+        return Ok(review);
+    }
+    ensure!(
+        *data == review,
+        "A autorização mudou. Revise o programa, a pasta e os vínculos novamente."
+    );
+    let expires = store.approve(&w.workspace, &p, &cmd, &target, ttl)?;
+    Ok(json!({"ok":true, "expires":expires}))
+}
+
 async fn run(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
     let p = project(store, w, data)?;
     let cmd = argv(data)?;
-    let executable = store.approved(&p, &cmd)?;
+    let grant = store.approved(&w.workspace, &p, &cmd)?;
+    let channel = if data["agent"] == true {
+        runtime::Channel::Agent
+    } else if data["quiet"] == false {
+        runtime::Channel::Foreground
+    } else {
+        runtime::Channel::Quiet
+    };
+    channel.validate(&p)?;
     ensure!(
-        runtime::resolve(&p, &cmd, w.demo)? == executable,
-        "O programa mudou desde a aprovação. Revise o comando."
+        runtime::prepare(&p, &cmd, w.demo)?.target == grant.target,
+        "O programa ou a pasta mudou desde a aprovação. Revise o comando."
     );
     let provider = Provider::new(w).await?;
     let versions = versions_for(&p, provider.list().await?);
@@ -269,23 +343,23 @@ async fn run(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
         "Faltam parâmetros para iniciar o projeto."
     );
     if w.demo {
+        store.launch(&w.workspace, &p, &cmd, &grant, || Ok(()))?;
         store.launched(&p, &versions)?;
         return Ok(json!({"code":0}));
     }
     let values = resolve_values(&provider, &p, &versions).await?;
     // Account authentication can pause this operation while a grant changes.
+    let prepared = runtime::prepare(&p, &cmd, false)?;
     ensure!(
-        store.approved(&p, &cmd)? == executable,
-        "A aprovação mudou. Revise a autorização."
+        prepared.target == grant.target,
+        "O programa ou a pasta mudou. Revise a autorização."
     );
-    let quiet = data.get("quiet").and_then(Value::as_bool).unwrap_or(true);
-    let mut child = runtime::spawn(&p, &cmd, &executable, &values, quiet)?;
+    let mut child = store.launch(&w.workspace, &p, &cmd, &grant, || {
+        runtime::spawn(&p, &cmd, prepared, &values, channel)
+    })?;
     drop(values);
     store.launched(&p, &versions)?;
-    let status = child
-        .wait()
-        .await
-        .context("Falha ao aguardar o processo.")?;
+    let status = channel.wait(&mut child).await?;
     Ok(json!({"code":status.code().unwrap_or(1)}))
 }
 
@@ -338,14 +412,14 @@ async fn execute(
             Ok(json!(store.bind(slug, &p, false)?))
         }
         "preview" => {
-            ensure!(!w.demo, "Conecte uma conta AWS para ler arquivos.");
+            ensure!(!w.demo, "Use um cofre real para ler arquivos.");
             transfer::preview(slug, field(data, "file")?)
         }
         "import" => import(store, w, data).await,
         "doctor" | "export" => {
             ensure!(
                 !w.demo || action == "doctor",
-                "Conecte uma conta AWS para exportar dados."
+                "Use um cofre real para exportar dados."
             );
             let p = project(store, w, data)?;
             let provider = Provider::new(w).await?;
@@ -361,15 +435,11 @@ async fn execute(
             transfer::export(&p, field(data, "file")?, &values)?;
             Ok(json!({"count":values.len()}))
         }
-        "approve" | "revoke" => {
+        "review" | "approve" => review_command(store, w, data, action == "approve"),
+        "revoke" => {
             let p = project(store, w, data)?;
             let cmd = argv(data)?;
-            if action == "approve" {
-                let executable = runtime::resolve(&p, &cmd, w.demo)?;
-                store.approve(&p, &cmd, &executable)?;
-            } else {
-                store.revoke(&p, &cmd)?;
-            }
+            store.revoke(&p, &cmd)?;
             Ok(json!({"ok":true}))
         }
         "run" => run(store, w, data).await,
@@ -390,7 +460,7 @@ async fn execute(
 // payload, command output, secret, file contents or a provider error.
 fn audit_target(action: &str, w: &Workspace, data: &Value) -> Option<String> {
     match action {
-        "addWorkspace" | "compare" => Some(w.workspace.clone()),
+        "addWorkspace" | "compare" | "backupLocal" | "recoverLocal" => Some(w.workspace.clone()),
         "history" | "save" | "restore" => {
             let path = field(data, "path").ok()?;
             check_path(w, path).ok()?;
@@ -413,22 +483,78 @@ pub async fn dispatch(action: &str, data: Value) -> Result<Value> {
     dispatch_at(&data_dir()?, action, data).await
 }
 
+// 0.1 permitted any AWS alias, including "local". Never reinterpret a
+// configured account or turn an offline default into an implicit AWS call.
+fn ensure_local(store: &mut Store) -> Result<Vec<Workspace>> {
+    let mut spaces = store.workspaces()?;
+    if !spaces.iter().any(|s| s.local) {
+        let mut slug = "local".to_owned();
+        for n in 2.. {
+            if !spaces.iter().any(|s| s.workspace == slug) {
+                break;
+            }
+            slug = format!("local-{n}");
+        }
+        let w = Workspace::offline(slug);
+        store.add(&w)?;
+        spaces.push(w);
+    }
+    spaces.sort_by_key(|s| !s.local);
+    ensure!(
+        spaces.iter().filter(|s| s.local).count() == 1
+            && spaces[0] == Workspace::offline(spaces[0].workspace.clone()),
+        "Catálogo local inconsistente."
+    );
+    Ok(spaces)
+}
+
 async fn dispatch_at(home: &Path, action: &str, mut data: Value) -> Result<Value> {
     let secret = Zeroizing::new(match data.get_mut("value").map(Value::take) {
         Some(Value::String(value)) => value,
         _ => String::new(),
     });
+    let phrase = Zeroizing::new(match data.get_mut("passphrase").map(Value::take) {
+        Some(Value::String(value)) => value,
+        _ => String::new(),
+    });
     let mut store = Store::open(home)?;
+    let spaces = ensure_local(&mut store)?;
     if action == "workspaces" {
-        return Ok(json!(store.workspaces()?));
+        return Ok(json!(spaces));
     }
     let w = if action == "addWorkspace" {
+        ensure!(
+            data["workspace"] != spaces[0].workspace && data["local"] != true,
+            "Esse nome pertence ao cofre local."
+        );
         proposed_workspace(&data)?
     } else {
         store.workspace(identifier(&data, "workspace")?)?
     };
     let target = audit_target(action, &w, &data);
-    let outcome = execute(&mut store, &w, action, &data, secret).await;
+    let outcome = if matches!(action, "backupLocal" | "recoverLocal") {
+        ensure!(
+            w.local,
+            "A recuperação e o backup são exclusivos do cofre local."
+        );
+        let file = std::path::PathBuf::from(field(&data, "file")?);
+        let dir = home.to_owned();
+        let backup = action == "backupLocal";
+        tokio::task::spawn_blocking(move || {
+            access::validate_passphrase(&phrase, "", false)?;
+            let vault = local::Vault::open(&dir)?;
+            let count = if backup {
+                vault.backup(&file, &phrase)?
+            } else {
+                vault.recover(&file, &phrase)?
+            };
+            Ok(json!({"count":count}))
+        })
+        .await
+        .context("A operação no cofre foi interrompida.")?
+    } else {
+        execute(&mut store, &w, action, &data, secret).await
+    };
     if let Some(target) = target {
         let ok = outcome
             .as_ref()

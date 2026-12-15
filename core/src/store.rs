@@ -1,8 +1,8 @@
 //! This catalogue only stores references, approvals, and non-secret events.
 //! A revision fences delayed results: a running task may outlive a rebind.
-use crate::provider::Workspace;
+use crate::{provider::Workspace, runtime::Target};
 use anyhow::{bail, ensure, Context, Result};
-use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
+use rusqlite::{params, Connection, OpenFlags, OptionalExtension, TransactionBehavior};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{
@@ -24,8 +24,16 @@ pub struct Project {
     pub bindings: Bindings,
     pub versions: Versions,
     pub commands: Vec<Vec<String>>,
-    #[serde(skip)]
+    #[serde(rename = "grantExpiries")]
+    pub grant_expiries: Vec<i64>,
     pub revision: String,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub struct Grant {
+    pub target: Target,
+    // Reapproval during an in-flight request must not resurrect its old grant.
+    id: String,
 }
 
 pub struct Store {
@@ -51,60 +59,156 @@ pub fn data_dir() -> Result<PathBuf> {
     builder
         .create(&dir)
         .context("Não foi possível criar a pasta privada.")?;
-    let md = fs::symlink_metadata(&dir)?;
+    check_directory(&dir)?;
+    Ok(dir)
+}
+
+fn check_directory(dir: &Path) -> Result<()> {
+    let md = fs::symlink_metadata(dir)?;
     ensure!(md.is_dir(), "A pasta do VaultCenter não pode ser um link.");
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;
         // SAFETY: geteuid takes no arguments and cannot fail.
         ensure!(
-            md.uid() == unsafe { libc::geteuid() } && md.mode() & 0o022 == 0,
-            "Pasta de dados insegura. Use uma pasta própria sem escrita por terceiros."
+            md.uid() == unsafe { libc::geteuid() } && md.mode() & 0o077 == 0,
+            "Pasta de dados insegura. Confira o proprietário e restrinja a pasta a 0700."
         );
     }
-    Ok(dir)
+    Ok(())
+}
+
+fn check_file(md: &fs::Metadata) -> Result<()> {
+    ensure!(md.is_file(), "Arquivo privado inválido. Não use links.");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        // SAFETY: geteuid takes no arguments and cannot fail.
+        ensure!(
+            md.uid() == unsafe { libc::geteuid() } && md.mode() & 0o077 == 0 && md.nlink() == 1,
+            "Arquivo inseguro. Use uma cópia própria, sem links e com permissão 0600."
+        );
+    }
+    Ok(())
+}
+
+/// Validate restored databases and SQLite's recovery files before SQLite can
+/// read them. Never silently chmod a third party's file, link or backup.
+pub(crate) fn private_connection(dir: &Path, name: &str) -> Result<Connection> {
+    ensure!(
+        Path::new(name).file_name() == Some(name.as_ref()),
+        "Nome de banco inválido."
+    );
+    check_directory(dir)?;
+    let dir = dir.canonicalize()?;
+    check_directory(&dir)?;
+    for suffix in ["", "-journal", "-wal", "-shm"] {
+        match fs::symlink_metadata(dir.join(format!("{name}{suffix}"))) {
+            Ok(md) => check_file(&md)?,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => (),
+            Err(e) => return Err(e.into()),
+        }
+    }
+    let path = dir.join(name);
+    let mut options = fs::OpenOptions::new();
+    // Only create an absent file. Opening and then closing a second handle
+    // to a live SQLite file can release this process's POSIX record locks.
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        options
+            .mode(0o600)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
+    }
+    let md = match options.open(&path) {
+        Ok(file) => file.metadata()?,
+        Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => fs::symlink_metadata(&path)?,
+        Err(e) => return Err(e).context("Não consegui abrir o banco local."),
+    };
+    check_file(&md)?;
+    let conn = Connection::open_with_flags(
+        &path,
+        OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NOFOLLOW,
+    )?;
+    let current = fs::symlink_metadata(&path)?;
+    check_file(&current)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        ensure!(
+            current.dev() == md.dev() && current.ino() == md.ino(),
+            "Banco alterado durante a abertura."
+        );
+    }
+    conn.busy_timeout(Duration::from_secs(5))?;
+    conn.execute_batch(
+        "PRAGMA foreign_keys = ON; PRAGMA trusted_schema = OFF; PRAGMA secure_delete = ON;",
+    )?;
+    Ok(conn)
 }
 
 impl Store {
     pub fn open(dir: &Path) -> Result<Self> {
-        let path = dir.join("vaultcenter.sqlite3");
-        let mut options = fs::OpenOptions::new();
-        options.read(true).write(true).create(true).truncate(false);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt;
-            options
-                .mode(0o600)
-                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);
-        }
-        if let Ok(meta) = fs::symlink_metadata(&path) {
-            ensure!(meta.is_file(), "Arquivo de catálogo inválido.");
-        }
-        let file = options
-            .open(&path)
-            .context("Não consegui abrir o catálogo local.")?;
-        ensure!(file.metadata()?.is_file(), "Arquivo de catálogo inválido.");
-        let conn = Connection::open(path)?;
-        conn.busy_timeout(Duration::from_secs(5))?;
+        let mut conn = private_connection(dir, "vaultcenter.sqlite3")?;
         conn.execute_batch(
-            "PRAGMA foreign_keys = ON;
-             PRAGMA trusted_schema = OFF;
-             CREATE TABLE IF NOT EXISTS workspaces (
+            "CREATE TABLE IF NOT EXISTS workspaces (
                 slug TEXT PRIMARY KEY, config TEXT NOT NULL);
              CREATE TABLE IF NOT EXISTS projects (
                 workspace TEXT NOT NULL REFERENCES workspaces(slug),
                 project TEXT NOT NULL, env TEXT NOT NULL, dir TEXT NOT NULL,
                 bindings TEXT NOT NULL, versions TEXT NOT NULL, revision TEXT NOT NULL UNIQUE,
                 PRIMARY KEY(workspace, project, env));
-             CREATE TABLE IF NOT EXISTS grants (
+             CREATE TABLE IF NOT EXISTS scoped_grants (
                 revision TEXT NOT NULL REFERENCES projects(revision) ON DELETE CASCADE,
                 argv TEXT NOT NULL, executable TEXT NOT NULL,
+                digest TEXT NOT NULL, directory_id TEXT NOT NULL, scope TEXT NOT NULL,
+                expires INTEGER NOT NULL, grant_id TEXT NOT NULL,
                 PRIMARY KEY(revision, argv));
              CREATE TABLE IF NOT EXISTS events (
                 id INTEGER PRIMARY KEY, workspace TEXT NOT NULL, time INTEGER NOT NULL,
                 action TEXT NOT NULL, target TEXT NOT NULL, ok INTEGER NOT NULL);
              CREATE INDEX IF NOT EXISTS events_workspace ON events(workspace, id);",
         )?;
+        // 0.1 approvals had neither a fingerprint nor a deadline. Never
+        // reauthorize a program on the user's behalf during an upgrade.
+        if conn.query_row("PRAGMA user_version", [], |r| r.get::<_, i64>(0))? == 0 {
+            let tx = conn.transaction_with_behavior(TransactionBehavior::Immediate)?;
+            // Preserve only simulation grants that were still active. An
+            // explicitly revoked demo grant must not come back on upgrade.
+            if tx.query_row(
+                "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='grants')",
+                [],
+                |r| r.get::<_, bool>(0),
+            )? {
+                for id in ["capas", "transcritor"] {
+                    if let Some(p) = Self::read_project(&tx, "demo", id, "dev")? {
+                        let simulated = tx.query_row(
+                            "SELECT EXISTS(SELECT 1 FROM grants WHERE revision=?1 AND argv=?2 AND executable='simular')",
+                            params![p.revision,r#"["simular"]"#], |r| r.get::<_,bool>(0))?;
+                        if simulated {
+                            Self::insert_grant(
+                                &tx,
+                                "demo",
+                                &p,
+                                &["simular".into()],
+                                &Target::demo(),
+                                1440,
+                            )?;
+                        }
+                    }
+                }
+            }
+            tx.execute_batch(
+                "DROP TABLE IF EXISTS grants;
+                 DELETE FROM events WHERE id IN (
+                    SELECT id FROM (SELECT id, row_number() OVER (
+                      PARTITION BY workspace ORDER BY id DESC
+                    ) AS position FROM events) WHERE position > 200);
+                 PRAGMA user_version = 1;",
+            )?;
+            tx.commit()?;
+        }
         Ok(Self { conn })
     }
 
@@ -173,10 +277,9 @@ impl Store {
                         rev
                     ],
                 )?;
-                tx.execute(
-                    "INSERT INTO grants VALUES (?1,?2,'simular')",
-                    params![rev, r#"["simular"]"#],
-                )?;
+                let p = Self::read_project(&tx, "demo", id, "dev")?
+                    .context("Projeto de demonstração indisponível.")?;
+                Self::insert_grant(&tx, "demo", &p, &["simular".into()], &Target::demo(), 1440)?;
             }
         }
         tx.commit()?;
@@ -197,11 +300,13 @@ impl Store {
         let Some((dir, bindings, versions, revision)) = row else {
             return Ok(None);
         };
-        let mut stmt = conn.prepare("SELECT argv FROM grants WHERE revision=? ORDER BY argv")?;
+        let mut stmt = conn.prepare("SELECT argv, expires FROM scoped_grants WHERE revision=? AND expires > unixepoch() ORDER BY argv")?;
         let mut rows = stmt.query([&revision])?;
         let mut commands = Vec::new();
+        let mut grant_expiries = Vec::new();
         while let Some(row) = rows.next()? {
             commands.push(serde_json::from_str(&row.get::<_, String>(0)?)?);
+            grant_expiries.push(row.get(1)?);
         }
         Ok(Some(Project {
             project: project.to_owned(),
@@ -209,6 +314,7 @@ impl Store {
             dir,
             revision,
             commands,
+            grant_expiries,
             bindings: serde_json::from_str(&bindings)?,
             versions: serde_json::from_str(&versions)?,
         }))
@@ -290,31 +396,124 @@ impl Store {
         self.project(slug, &p.project, &p.env)
     }
 
-    pub fn approve(&self, p: &Project, cmd: &[String], executable: &str) -> Result<()> {
-        self.conn.execute(
-            "INSERT OR REPLACE INTO grants VALUES (?1,?2,?3)",
-            params![p.revision, serde_json::to_string(cmd)?, executable],
-        )?;
-        Ok(())
+    fn scope(slug: &str, p: &Project) -> Result<String> {
+        Ok(serde_json::to_string(&(
+            slug,
+            &p.project,
+            &p.env,
+            &p.dir,
+            &p.bindings,
+        ))?)
+    }
+
+    fn insert_grant(
+        conn: &Connection,
+        slug: &str,
+        p: &Project,
+        cmd: &[String],
+        target: &Target,
+        ttl: i64,
+    ) -> Result<i64> {
+        ensure!(
+            (1..=1440).contains(&ttl),
+            "A autorização deve durar de 1 a 1440 minutos."
+        );
+        Ok(conn.query_row(
+            "INSERT OR REPLACE INTO scoped_grants
+             (revision,argv,executable,digest,directory_id,scope,expires,grant_id)
+             VALUES (?1,?2,?3,?4,?5,?6,unixepoch()+60*?7,?8) RETURNING expires",
+            params![
+                p.revision,
+                serde_json::to_string(cmd)?,
+                target.executable,
+                target.digest,
+                target.directory_id,
+                Self::scope(slug, p)?,
+                ttl,
+                Uuid::new_v4().to_string()
+            ],
+            |row| row.get(0),
+        )?)
+    }
+
+    pub fn approve(
+        &mut self,
+        slug: &str,
+        p: &Project,
+        cmd: &[String],
+        target: &Target,
+        ttl: i64,
+    ) -> Result<i64> {
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let current = Self::read_project(&tx, slug, &p.project, &p.env)?
+            .context("Projeto não cadastrado.")?;
+        ensure!(
+            p.revision == current.revision && Self::scope(slug, p)? == Self::scope(slug, &current)?,
+            "O projeto mudou. Revise a autorização."
+        );
+        let expires = Self::insert_grant(&tx, slug, p, cmd, target, ttl)?;
+        tx.commit()?;
+        Ok(expires)
     }
 
     pub fn revoke(&self, p: &Project, cmd: &[String]) -> Result<()> {
         self.conn.execute(
-            "DELETE FROM grants WHERE revision=?1 AND argv=?2",
+            "DELETE FROM scoped_grants WHERE revision=?1 AND argv=?2",
             params![p.revision, serde_json::to_string(cmd)?],
         )?;
         Ok(())
     }
 
-    pub fn approved(&self, p: &Project, cmd: &[String]) -> Result<String> {
-        self.conn
-            .query_row(
-                "SELECT executable FROM grants WHERE revision=?1 AND argv=?2",
-                params![p.revision, serde_json::to_string(cmd)?],
-                |r| r.get(0),
-            )
-            .optional()?
-            .context("Comando sem aprovação para este projeto e ambiente.")
+    fn grant(conn: &Connection, slug: &str, p: &Project, cmd: &[String]) -> Result<Grant> {
+        conn.query_row(
+            "SELECT executable,digest,directory_id,grant_id FROM scoped_grants
+                 WHERE revision=?1 AND argv=?2 AND scope=?3 AND expires > unixepoch()",
+            params![
+                p.revision,
+                serde_json::to_string(cmd)?,
+                Self::scope(slug, p)?
+            ],
+            |r| {
+                Ok(Grant {
+                    target: Target {
+                        executable: r.get(0)?,
+                        digest: r.get(1)?,
+                        directory_id: r.get(2)?,
+                    },
+                    id: r.get(3)?,
+                })
+            },
+        )
+        .optional()?
+        .context("Comando sem aprovação válida para este projeto e ambiente.")
+    }
+
+    pub fn approved(&self, slug: &str, p: &Project, cmd: &[String]) -> Result<Grant> {
+        Self::grant(&self.conn, slug, p, cmd)
+    }
+
+    /// Serialize the final grant check and spawn against revocation/rebinding.
+    /// Network requests, executable hashing and the child wait stay outside.
+    pub fn launch<T>(
+        &mut self,
+        slug: &str,
+        p: &Project,
+        cmd: &[String],
+        grant: &Grant,
+        spawn: impl FnOnce() -> Result<T>,
+    ) -> Result<T> {
+        let tx = self
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        ensure!(
+            Self::grant(&tx, slug, p, cmd)? == *grant,
+            "A aprovação mudou. Revise a autorização."
+        );
+        let child = spawn()?;
+        tx.commit()?;
+        Ok(child)
     }
 
     pub fn launched(&self, p: &Project, versions: &Versions) -> Result<()> {
@@ -326,10 +525,18 @@ impl Store {
     }
 
     pub fn record(&self, slug: &str, action: &str, target: &str, ok: bool) -> Result<()> {
-        self.conn.execute(
+        let tx = self.conn.unchecked_transaction()?;
+        tx.execute(
             "INSERT INTO events(workspace,time,action,target,ok) VALUES (?1,unixepoch(),?2,?3,?4)",
             params![slug, action, target, ok],
         )?;
+        tx.execute(
+            "DELETE FROM events WHERE workspace=?1 AND id <=
+                (SELECT id FROM events WHERE workspace=?1 ORDER BY id DESC LIMIT 1 OFFSET 200)",
+            [slug],
+        )?;
+        tx.execute("DELETE FROM scoped_grants WHERE expires <= unixepoch()", [])?;
+        tx.commit()?;
         Ok(())
     }
 

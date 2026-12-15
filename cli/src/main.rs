@@ -14,7 +14,7 @@ use std::{
     process::ExitCode,
 };
 use tokio::runtime::Runtime;
-use vaultcenter_core::dispatch;
+use vaultcenter_core::{access, dispatch};
 use zeroize::Zeroizing;
 
 fn main() -> ExitCode {
@@ -103,20 +103,136 @@ impl Scope {
     }
 }
 
+async fn default_workspace(action: &Action, requested: Option<String>) -> Result<Option<String>> {
+    if matches!(action, Action::Connect { .. }) {
+        ensure!(requested.is_some(), "Escolha o nome do espaço AWS com -w.");
+    }
+    if requested.is_some()
+        || matches!(
+            action,
+            Action::Demo
+                | Action::Profiles
+                | Action::Login { .. }
+                | Action::Identify { .. }
+                | Action::Workspaces
+                | Action::Scan
+        )
+    {
+        return Ok(requested);
+    }
+    // A legacy account may already be named "local". Never infer the backend
+    // from a string if no workspace was explicitly selected.
+    let spaces = dispatch("workspaces", json!({})).await?;
+    Ok(Some(local_slug(&spaces)?.to_owned()))
+}
+
+fn local_slug(spaces: &Value) -> Result<&str> {
+    spaces
+        .as_array()
+        .and_then(|items| items.iter().find(|v| v["local"] == true))
+        .and_then(|w| w["workspace"].as_str())
+        .context("Cofre local indisponível.")
+}
+
+fn needs_auth(action: &Action, workspace: Option<&str>) -> bool {
+    match action {
+        // The explicit AWS commands are not demo operations, even with -w demo.
+        Action::Profiles | Action::Login { .. } | Action::Identify { .. } | Action::Connect { .. }
+        | Action::Backup { .. } | Action::Recover { .. } => true,
+        Action::Demo | Action::Scan | Action::Workspaces | Action::List
+        | Action::History { .. } | Action::Projects | Action::Doctor
+        | Action::Request { .. } | Action::Audit | Action::Mcp { .. }
+        // Invocation requires a separate reviewed, expiring grant in Rust.
+        | Action::Run(_) => false,
+        _ => workspace != Some("demo"),
+    }
+}
+
+fn hidden(prompt: &str) -> Result<Zeroizing<String>> {
+    // rpassword uses the controlling terminal, never stdin. A secret value
+    // piped into 'save --stdin' must not be mistaken for a password.
+    ensure!(
+        io::stderr().is_terminal(),
+        "Esta ação exige um terminal interativo ou o aplicativo do VaultCenter."
+    );
+    Ok(Zeroizing::new(rpassword::prompt_password(prompt).context(
+        "Não foi possível abrir um terminal seguro para a senha.",
+    )?))
+}
+
+fn authenticate() -> Result<Zeroizing<String>> {
+    let file = access::password_file()?;
+    let setup = !access::configured(&file)?;
+    let password = hidden(if setup {
+        "Crie sua senha do VaultCenter (mínimo de 12 caracteres): "
+    } else {
+        "Senha do VaultCenter: "
+    })?;
+    if setup {
+        let confirmation = hidden("Confirme a senha do VaultCenter: ")?;
+        ensure!(password == confirmation, "As senhas não coincidem.");
+    }
+    access::authenticate(&file, &password, setup)?;
+    Ok(password)
+}
+
+async fn archive(scope: &Scope, file: &Path, backup: bool, password: &str) -> Result<Value> {
+    let workspace = scope.workspace()?;
+    let spaces = dispatch("workspaces", json!({})).await?;
+    ensure!(
+        spaces.as_array().is_some_and(|items| items
+            .iter()
+            .any(|v| v["workspace"] == workspace && v["local"] == true)),
+        "Escolha o cofre local para a cópia criptografada."
+    );
+    let mut phrase = hidden(if backup {
+        "Crie uma frase de recuperação distinta (mínimo de 16 caracteres): "
+    } else {
+        "Frase de recuperação da cópia: "
+    })?;
+    access::validate_passphrase(&phrase, password, backup)?;
+    if backup {
+        let confirmation = hidden("Confirme a frase de recuperação: ")?;
+        ensure!(
+            phrase == confirmation,
+            "As frases de recuperação não coincidem."
+        );
+    }
+    let mut data = json!({"workspace":workspace,"file":absolute(file)?});
+    data["passphrase"] = Value::String(std::mem::take(&mut *phrase));
+    dispatch(
+        if backup {
+            "backupLocal"
+        } else {
+            "recoverLocal"
+        },
+        data,
+    )
+    .await
+}
+
 fn run(args: Cli) -> Result<u8> {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .worker_threads(2)
         .enable_all()
         .build()?;
     let scope = Scope {
-        workspace: args.workspace,
+        workspace: rt.block_on(default_workspace(&args.action, args.workspace))?,
         project: args.project,
         env: args.env,
     };
     if let Action::Mcp { command } = args.action {
         // Fail closed on missing/unknown scope, before reading any client data.
-        rt.block_on(scope.registered())?;
-        let bound = Session { rt, scope, command };
+        let revision = rt.block_on(scope.registered())?["revision"]
+            .as_str()
+            .context("Revisão do projeto indisponível.")?
+            .to_owned();
+        let bound = Session {
+            rt,
+            scope,
+            command,
+            revision,
+        };
         mcp::serve(
             io::stdin().lock(),
             io::stdout().lock(),
@@ -127,7 +243,24 @@ fn run(args: Cli) -> Result<u8> {
     }
     let status = matches!(args.action, Action::Doctor);
     let foreground = matches!(args.action, Action::Run(_));
-    let result = rt.block_on(execute(&scope, args.action))?;
+    let password = needs_auth(&args.action, scope.workspace.as_deref())
+        .then(authenticate)
+        .transpose()?;
+    let result = match &args.action {
+        Action::Backup { file } | Action::Recover { file } => {
+            let password = password.as_ref().context("Autenticação necessária.")?;
+            rt.block_on(archive(
+                &scope,
+                file,
+                matches!(args.action, Action::Backup { .. }),
+                password,
+            ))?
+        }
+        _ => {
+            drop(password);
+            rt.block_on(execute(&scope, args.action))?
+        }
+    };
     if foreground {
         return Ok(result["code"]
             .as_i64()
@@ -196,17 +329,17 @@ fn read_value(stdin: bool) -> Result<Zeroizing<String>> {
     Ok(value)
 }
 
-fn authorize_interactively(scope: &Scope, row: &Value, command: &[String]) -> Result<()> {
+fn authorize_interactively(review: &Value) -> Result<()> {
     ensure!(
         io::stdin().is_terminal() && io::stderr().is_terminal(),
         "A aprovação exige um terminal interativo ou o aplicativo."
     );
-    eprintln!("Revise o programa e seus scripts. Eles terão acesso às variáveis, inclusive nos processos filhos.");
-    let mut details = scope.payload()?;
-    details["dir"] = row["dir"].clone();
-    details["bindings"] = row["bindings"].clone();
-    details["command"] = json!(command);
-    eprintln!("{}", serde_json::to_string_pretty(&details)?);
+    eprintln!("O programa, seus scripts e processos filhos receberão as variáveis listadas. O terminal e agentes poderão repetir a tarefa até o vencimento, mesmo com a janela bloqueada.");
+    let mut displayed = review.clone();
+    if let Some(fields) = displayed.as_object_mut() {
+        fields.remove("reviewId");
+    }
+    eprintln!("{}", serde_json::to_string_pretty(&displayed)?);
     eprint!("Digite AUTORIZAR para permitir esta tarefa: ");
     io::stderr().flush()?;
     let mut answer = String::new();
@@ -229,10 +362,10 @@ async fn execute(scope: &Scope, action: Action) -> Result<Value> {
             Ok(json!({"profile":profile,"region":region,"account":account}))
         }
         Action::Workspaces => dispatch("workspaces", json!({})).await,
-        Action::Connect { profile, account, region, prefix } => {
+        Action::Connect { profile, account, region, prefix, kms_key_id } => {
             dispatch(
                 "addWorkspace",
-                json!({"workspace":workspace()?,"demo":false,"profile":profile,"account":account,"region":region,"prefix":prefix}),
+                json!({"workspace":workspace()?,"demo":false,"profile":profile,"account":account,"region":region,"prefix":prefix,"kmsKeyId":kms_key_id}),
             )
             .await
         }
@@ -327,38 +460,57 @@ async fn execute(scope: &Scope, action: Action) -> Result<Value> {
         Action::Export { file, confirm } => {
             ensure!(confirm, "Confirme a exportação com --confirm.");
             let mut data = scope.payload()?;
+            data["revision"] = scope.registered().await?["revision"].clone();
             data["file"] = json!(absolute(&file)?);
             dispatch("export", data).await
         }
-        Action::Approve(task) => {
+        Action::Backup { .. } | Action::Recover { .. } => bail!("Use o fluxo de cópia autenticada."),
+        Action::Approve { task, ttl_minutes } => {
             let row = scope.registered().await?;
-            authorize_interactively(scope, &row, &task.command)?;
-            ensure!(scope.registered().await? == row, "O projeto mudou. Confira os dados outra vez.");
             let mut data = scope.payload()?;
             data["command"] = json!(task.command);
-            dispatch("approve", data).await
+            data["ttlMinutes"] = json!(ttl_minutes);
+            data["revision"] = row["revision"].clone();
+            let review = dispatch("review", data).await?;
+            authorize_interactively(&review)?;
+            dispatch("approve", review).await
         }
         Action::Revoke(task) => {
             let mut data = scope.payload()?;
             data["command"] = json!(task.command);
             dispatch("revoke", data).await
         }
-        Action::Run(task) => invoke(scope, &task.command, false).await,
-        Action::Request { name } => request(scope, &name).await,
+        Action::Run(task) => {
+            let interactive = io::stdin().is_terminal() && io::stdout().is_terminal() && io::stderr().is_terminal();
+            invoke(scope, &task.command, !interactive, None).await
+        }
+        Action::Request { name } => request(scope, &name, None).await,
         Action::Audit => dispatch("audit", json!({"workspace":workspace()?})).await,
         Action::Mcp { .. } => bail!("Use o transporte stdio."),
     }
 }
 
-async fn invoke(scope: &Scope, command: &[String], quiet: bool) -> Result<Value> {
+async fn invoke(
+    scope: &Scope,
+    command: &[String],
+    agent: bool,
+    revision: Option<&str>,
+) -> Result<Value> {
     let mut data = scope.payload()?;
     data["command"] = json!(command);
-    data["quiet"] = json!(quiet);
+    data["quiet"] = json!(agent);
+    data["agent"] = json!(agent);
+    if let Some(revision) = revision {
+        data["revision"] = json!(revision);
+    }
     dispatch("run", data).await
 }
 
-async fn request(scope: &Scope, name: &str) -> Result<Value> {
+async fn request(scope: &Scope, name: &str, revision: Option<&str>) -> Result<Value> {
     let mut data = scope.payload()?;
+    if let Some(revision) = revision {
+        data["revision"] = json!(revision);
+    }
     data["name"] = json!(name);
     dispatch("request", data).await
 }
@@ -367,14 +519,20 @@ struct Session {
     rt: Runtime,
     scope: Scope,
     command: Vec<String>,
+    revision: String,
 }
 
 impl mcp::BoundProject for Session {
     fn check(&mut self) -> Option<mcp::Report> {
         self.rt.block_on(async {
             let row = self.scope.registered().await.ok()?;
+            if row["revision"] != self.revision {
+                return None;
+            }
             let bindings = row["bindings"].as_object()?;
-            let status = dispatch("doctor", self.scope.payload().ok()?).await.ok()?;
+            let mut data = self.scope.payload().ok()?;
+            data["revision"] = json!(self.revision);
+            let status = dispatch("doctor", data).await.ok()?;
             let missing = serde_json::from_value::<Vec<String>>(status["missing"].clone()).ok()?;
             let outdated =
                 serde_json::from_value::<Vec<String>>(status["outdated"].clone()).ok()?;
@@ -397,14 +555,34 @@ impl mcp::BoundProject for Session {
     fn run(&mut self) -> Option<bool> {
         let result = self
             .rt
-            .block_on(invoke(&self.scope, &self.command, true))
+            .block_on(invoke(
+                &self.scope,
+                &self.command,
+                true,
+                Some(&self.revision),
+            ))
             .ok()?;
         Some(result["code"].as_i64()? == 0)
     }
 
     fn request(&mut self, name: &str) -> bool {
         self.rt
-            .block_on(request(&self.scope, name))
+            .block_on(request(&self.scope, name, Some(&self.revision)))
             .is_ok_and(|v| v["ok"] == true)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_never_selects_a_legacy_aws_alias_named_local() {
+        let rows = json!([
+            {"workspace":"local","profile":"legacy"},
+            {"workspace":"local-2","local":true}
+        ]);
+        assert_eq!(local_slug(&rows).unwrap(), "local-2");
+        assert!(local_slug(&json!([{"workspace":"local"}])).is_err());
     }
 }

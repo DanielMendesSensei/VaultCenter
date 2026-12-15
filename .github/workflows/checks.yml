@@ -2,6 +2,8 @@ name: Checks
 on:
   pull_request:
   workflow_dispatch:
+  push:
+    tags: ['v*']
 
 permissions:
   contents: read
@@ -9,34 +11,81 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     env:
       CARGO_BUILD_JOBS: 2
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
       - name: Install desktop requirements
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev libxdo-dev libssl-dev build-essential
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev libxdo-dev libssl-dev build-essential libdbus-1-dev dbus-daemon gnome-keyring python3-pexpect rpm
           rustup update stable --no-self-update
           rustup default stable
           rustup component add rustfmt clippy
       - name: Build interface
         run: |
           npm ci
+          npm audit --audit-level=high
           npm run build
+      - name: Check locked Rust dependencies against RustSec
+        run: |
+          curl -fsSL https://github.com/rustsec/rustsec/releases/download/cargo-audit/v0.23.0/cargo-audit-x86_64-unknown-linux-gnu-v0.23.0.tgz -o "$RUNNER_TEMP/audit.tgz"
+          echo "b77993532b253fcbf550996d7716465ec3d734d4e74e7f87bfb65a19add0fb59  $RUNNER_TEMP/audit.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/audit.tgz" --no-same-owner --strip-components=1 -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/cargo-audit" audit
       - name: Check Rust workspace
         run: |
           cargo fmt --all --check
           cargo test --workspace --locked
           cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo build --locked -p vaultcenter
+          bash scripts/test-keyring.sh target/debug/vaultcenter
       - name: Test user interface
         run: |
           npx playwright install --with-deps chromium
           npm run test:ui
+      - name: Build tag-matched Linux packages
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+          cargo build --workspace --release --locked --features vaultcenter-desktop/custom-protocol
+          bash scripts/test-keyring.sh target/release/vaultcenter
+          npm run tauri -- bundle --ci --no-binary-patching --bundles rpm,deb
+          mkdir artifacts
+          cp target/release/bundle/deb/*.deb target/release/bundle/rpm/*.rpm artifacts/
+          tar -czf artifacts/vaultcenter-linux-x86_64.tar.gz -C target/release vaultcenter vaultcenter-desktop
+          (cd artifacts && sha256sum *.deb *.rpm *.tar.gz > SHA256SUMS)
+      - name: Store release inputs
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vaultcenter-linux
+          path: artifacts/
+          if-no-files-found: error
+
+  provenance:
+    needs: linux
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: vaultcenter-linux
+          path: artifacts
+      - name: Verify checksums before signing
+        run: cd artifacts && sha256sum --check SHA256SUMS
+      - name: Sign provenance with the GitHub Actions workflow identity
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a # v3
+        with:
+          subject-path: 'artifacts/*'

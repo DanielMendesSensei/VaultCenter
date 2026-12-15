@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { AlertCircle, Check, Clock3, Copy, Eye, Folder, History, KeyRound, Link2, LockKeyhole, Plus, RefreshCw, RotateCcw, Search, ShieldCheck } from 'lucide-react'
-import { basePath, bindingsFor, keyTitle, projectTitle, rpc, type Key, type Project, type Scope, useTask } from './api'
-import { Actions, Empty, Field, Loader, Modal, Notice, readableDate } from './ui'
+import { AlertCircle, Check, Clock3, Copy, Eye, FileInput, Folder, History, KeyRound, Link2, LockKeyhole, Plus, RefreshCw, RotateCcw, Search, ShieldCheck } from 'lucide-react'
+import { basePath, bindingsFor, destination, keyTitle, projectTitle, rpc, type Key, type Project, type Scope, useTask } from './api'
+import { Actions, Empty, Field, Loader, Modal, Notice, PasswordField, readableDate, takePassword } from './ui'
 import { ProjectForm } from './projects'
 
 type FormProps = { scope: Scope; close: () => void }
@@ -18,10 +18,11 @@ function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select
     void run(async () => {
       const dest = path.trim()
       if (!dest.startsWith(basePath(ws.prefix)) || dest.endsWith('/')) throw new Error('Escolha um nome dentro da pasta ' + basePath(ws.prefix) + '.')
-      const result = await rpc<{version:number}>('save', {
+      const request = rpc<{version:number}>('save', {
         workspace: ws.workspace, path: dest, value: ws.demo ? 'demo' : input?.value, expectedVersion: entry?.version ?? 0,
       })
       if (input) input.value = ''
+      const result = await request
       select(dest)
       close()
       await refresh((ws.demo ? 'Simulação salva' : 'Chave salva') + ' na versão ' + result.version + '.')
@@ -29,14 +30,14 @@ function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select
   }
   return <Modal title={entry ? 'Trocar chave' : 'Nova chave'} close={close} busy={busy}>
     <form className="stack" autoComplete="off" onSubmit={submit}>
-      <Field label="Caminho no Parameter Store" hint={ws.demo ? 'Somente dados fictícios nesta demonstração.' : ws.workspace + ' · ' + ws.region + ' · conta final ' + ws.account.slice(-4)}>
+      <Field label={ws.local || ws.demo ? 'Caminho no cofre' : 'Caminho no Parameter Store'} hint={ws.demo ? 'Somente dados fictícios nesta demonstração.' : ws.local ? 'Escolha um nome, por exemplo /local/shared/openai.' : destination(ws)}>
         <input data-focus={!entry ? true : undefined} className="mono" required value={path} readOnly={Boolean(entry)} disabled={busy}
           onChange={e => setPath(e.target.value)} spellCheck={false}/>
       </Field>
-      {!ws.demo && <Field label={entry ? 'Novo valor' : 'Valor da chave'} hint="O valor será criptografado na AWS como SecureString.">
+      {!ws.demo && <Field label={entry ? 'Novo valor' : 'Valor da chave'} hint={ws.local ? 'O valor será criptografado neste dispositivo com a proteção do chaveiro do sistema.' : 'O valor será criptografado na AWS como SecureString.'}>
         <input data-focus={entry ? true : undefined} name="secret" type="password" autoComplete="new-password" required disabled={busy} spellCheck={false}/>
       </Field>}
-      {entry && <Notice kind="warning">A versão {entry.version} será substituída. {consumers} vínculo(s) podem precisar de uma nova execução. O histórico permite restaurar versões disponíveis na AWS.</Notice>}
+      {entry && <Notice kind="warning">Uma nova versão será criada. {consumers} vínculo(s) podem precisar de uma nova execução. A troca no cofre não revoga a chave anterior no provedor.</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
       <Actions busy={busy} close={close} label={ws.demo ? 'Criar exemplo' : entry ? 'Salvar nova versão' : 'Criar chave'}/>
     </form>
@@ -55,15 +56,13 @@ function Access({ scope, close, entry, copy }: KeyProps & { copy: boolean }) {
   }, [value])
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const input = event.currentTarget.elements.namedItem('password') as HTMLInputElement
+    const form = event.currentTarget
     void run(async () => {
-      const request = rpc<{ value: string }>(copy ? 'copy' : 'reveal', {
-        workspace: scope.ws.workspace, path: entry.path, password: input.value,
+      const result = await rpc<{ value: string }>(copy ? 'copy' : 'reveal', {
+        workspace: scope.ws.workspace, path: entry.path, password: takePassword(form),
       })
-      input.value = ''
-      const result = await request
       if (copy) {
-        scope.notify('Chave copiada. Limpeza da área de transferência em 30 segundos.')
+        scope.notify('Chave copiada. O VaultCenter tentará apagar a cópia em 30 segundos.')
         close()
       } else if (document.hasFocus()) {
         setValue(result.value)
@@ -79,10 +78,10 @@ function Access({ scope, close, entry, copy }: KeyProps & { copy: boolean }) {
       <button onClick={close} className="primary">Ocultar e fechar</button>
     </div> : <form className="stack" autoComplete="off" onSubmit={submit}>
       <p>Confirme sua senha local para acessar <code>{entry.path}</code>.</p>
-      <Field label="Senha local"><input data-focus name="password" type="password" autoComplete="off" required disabled={busy}/></Field>
-      {copy && <Notice>A cópia será limpa após 30 segundos. O histórico de outros gerenciadores de área de transferência pode manter uma cópia.</Notice>}
+      <PasswordField busy={busy}/>
+      {copy && <Notice>O VaultCenter tentará limpar a área de transferência após 30 segundos. Outros gerenciadores podem reter a chave no histórico.</Notice>}
       {error && <Notice kind="error">{error}</Notice>}
-      <Actions busy={busy} close={close} label={copy ? 'Copiar por 30 s' : 'Revelar por 15 s'}/>
+      <Actions busy={busy} close={close} label={copy ? 'Copiar chave' : 'Revelar por 15 s'}/>
     </form>}
   </Modal>
 }
@@ -125,8 +124,9 @@ function Versions({ scope, entry, close }: KeyProps) {
   </Modal>
 }
 
-export function KeyView({ scope, openProject, focusPath, clearFocus }: {
+export function KeyView({ scope, openProject, focusPath, clearFocus, recover, importEnv }: {
   scope: Scope; openProject: (project: Project) => void; focusPath: string; clearFocus: () => void
+  recover: () => void; importEnv: () => void
 }) {
   const { ws, keys, projects, refresh, loaded } = scope
   const [search, setSearch] = useState('')
@@ -166,12 +166,19 @@ export function KeyView({ scope, openProject, focusPath, clearFocus }: {
   return <>
     <div className="heading between">
       <div><h1>Chaves</h1><small>{loaded ? keys.length === 1 ? '1 chave no cofre' : keys.length + ' chaves no cofre' : 'Consultando o cofre…'}</small></div>
-      <button className="primary" disabled={busy || !loaded} onClick={() => setModal('new')}><Plus size={16}/>{ws.demo ? 'Nova chave de exemplo' : 'Nova chave'}</button>
+      {!!keys.length && <button className="primary" disabled={busy || !loaded} onClick={() => setModal('new')}><Plus size={16}/>{ws.demo ? 'Nova chave de exemplo' : 'Nova chave'}</button>}
     </div>
     {error && <Notice kind="error">{error}</Notice>}
     {!loaded ? <div className="empty"><Loader>Buscando metadados das chaves…</Loader></div>
-      : !keys.length ? <Empty icon={KeyRound} title="Seu cofre está vazio" action={<button onClick={() => setModal('new')}><Plus size={15}/> Criar chave</button>}>
-        Crie uma chave ou importe um arquivo .env. Só aparecem os parâmetros SecureString da pasta configurada.
+      : !keys.length ? <Empty icon={KeyRound} title="Seu cofre está vazio" action={<>
+        <div className="row wrap">
+          <button className="primary" onClick={() => setModal('new')}><Plus size={15}/> Criar chave</button>
+          {!ws.demo && <button onClick={importEnv}><FileInput size={15}/> Importar arquivo .env</button>}
+        </div>
+        {ws.local && <button className="link" onClick={recover}><RotateCcw size={14}/> Recuperar backup</button>}
+      </>}>
+        {ws.local ? 'As chaves ficam criptografadas neste computador. Use a mesma chave em vários projetos sem duplicar o valor.' :
+          ws.demo ? 'Crie um exemplo para experimentar.' : 'Só aparecem os parâmetros SecureString da pasta configurada.'}
       </Empty> :
     <div className="split">
       <section className="inventory" aria-label="Chaves do cofre">
@@ -202,7 +209,7 @@ export function KeyView({ scope, openProject, focusPath, clearFocus }: {
           <button className="ghost" onClick={() => setModal('versions')}><History size={15}/> Histórico</button>
         </div>
         <div className="between row wrap updated">
-          <small className="row compact"><ShieldCheck size={14}/>{ws.demo ? 'Valor simulado' : 'SecureString'}</small>
+          <small className="row compact"><ShieldCheck size={14}/>{ws.demo ? 'Valor simulado' : ws.local ? 'Criptografada neste dispositivo' : 'SecureString'}</small>
           <small className="row compact"><Clock3 size={13}/>{readableDate(entry.updated, true)}</small>
         </div>
         {entry.updated > 0 && Date.now()/1000 - entry.updated > 90 * 86400 && <Notice kind="warning">Última alteração em {readableDate(entry.updated)}. Sugerimos revisar após 90 dias. A validade depende do provedor.</Notice>}

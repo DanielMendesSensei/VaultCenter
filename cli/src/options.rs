@@ -6,10 +6,10 @@ use std::path::PathBuf;
     name = "vaultcenter",
     version,
     about = "Segredos por conta e projeto, sem valores na linha de comando.",
-    after_help = "Comece com 'vaultcenter demo' e 'vaultcenter -w demo -p transcritor -e dev doctor'."
+    after_help = "Use 'vaultcenter list' para o cofre local ou 'vaultcenter demo' para experimentar com dados fictícios. Operações protegidas pedem sua senha no terminal."
 )]
 pub struct Cli {
-    /// Perfil local do VaultCenter. Nunca escolhemos uma conta por padrão.
+    /// Espaço do VaultCenter. O padrão é o cofre local. Para a AWS, escolha -w.
     #[arg(short, long, global = true)]
     pub workspace: Option<String>,
     /// Projeto cadastrado no VaultCenter.
@@ -78,6 +78,9 @@ pub enum Action {
         region: String,
         #[arg(long)]
         prefix: String,
+        /// Opcional. Informe o ARN completo para exigir esta chave KMS no espaço.
+        #[arg(long)]
+        kms_key_id: Option<String>,
     },
     /// Lista somente metadados dos parâmetros.
     List,
@@ -121,7 +124,7 @@ pub enum Action {
         #[arg(long)]
         replace: bool,
     },
-    /// Remove o vínculo local sem apagar o segredo da AWS.
+    /// Remove o vínculo local sem apagar o segredo.
     Unbind {
         #[arg(required = true)]
         names: Vec<String>,
@@ -151,11 +154,21 @@ pub enum Action {
         #[arg(long, required = true)]
         confirm: bool,
     },
-    /// Autoriza um comando local após confirmação no terminal.
-    Approve(Task),
+    /// Cria uma cópia criptografada de todas as versões do cofre local.
+    Backup { file: PathBuf },
+    /// Restaura uma cópia criptografada em um cofre local vazio.
+    Recover { file: PathBuf },
+    /// Autoriza um comando exato por tempo limitado após revisão no terminal.
+    Approve {
+        /// Validade em minutos. A autorização funciona mesmo com a janela bloqueada.
+        #[arg(long, default_value_t = 60, value_parser = clap::value_parser!(u16).range(1..=1440))]
+        ttl_minutes: u16,
+        #[command(flatten)]
+        task: Task,
+    },
     /// Revoga a autorização de um comando exato.
     Revoke(Task),
-    /// Executa uma tarefa aprovada, com as variáveis do ambiente vinculado.
+    /// Executa uma tarefa aprovada. Sem terminal interativo, limita o ambiente e descarta a saída.
     Run(Task),
     /// Mostra os eventos locais sem revelar valores.
     Audit,
@@ -194,6 +207,32 @@ mod tests {
         };
         assert_eq!(task.command, ["tool", "--env", "other", "test alpha"]);
         assert_eq!(run.env, "dev");
+        for ttl in ["0", "1441"] {
+            assert!(Cli::try_parse_from([
+                "vaultcenter",
+                "approve",
+                "--ttl-minutes",
+                ttl,
+                "--",
+                "tool"
+            ])
+            .is_err());
+        }
+        let approval = Cli::try_parse_from(["vaultcenter", "approve", "--", "tool"]).unwrap();
+        assert!(matches!(
+            approval.action,
+            Action::Approve {
+                ttl_minutes: 60,
+                ..
+            }
+        ));
+        assert!(
+            Cli::try_parse_from(["vaultcenter", "backup", "copy", "--passphrase", "dummy"])
+                .is_err()
+        );
+        assert!(
+            Cli::try_parse_from(["vaultcenter", "recover", "copy", "--password", "dummy"]).is_err()
+        );
         assert!(Cli::try_parse_from(["vaultcenter", "import", "--apply"]).is_err());
         assert!(Cli::try_parse_from(["vaultcenter", "export", ".env"]).is_err());
         assert!(Cli::try_parse_from(["vaultcenter", "compare", "-w", "demo"]).is_err());

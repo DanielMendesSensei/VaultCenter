@@ -3,6 +3,8 @@ import { useRef, useState } from 'react'
 
 export type Workspace = {
   workspace: string
+  local?: boolean
+  kmsKeyId?: string
   profile: string
   region: string
   account: string
@@ -13,6 +15,8 @@ export type Session = { locked: boolean; configured: boolean }
 export type Key = { path: string; version: number; updated: number }
 export type Project = {
   project: string
+  revision: string
+  grantExpiries: number[]
   dir: string
   env: string
   bindings: Record<string, string>
@@ -86,7 +90,16 @@ export function basePath(prefix: string) {
 }
 
 export function account(ws: Workspace) {
-  return ws.demo ? 'Demonstração' : 'AWS •••• ' + ws.account.slice(-4)
+  return ws.demo ? 'Demonstração' : ws.local ? 'Neste dispositivo' : 'AWS •••• ' + ws.account.slice(-4)
+}
+
+export function spaceTitle(ws: Workspace) {
+  return ws.demo ? 'Demonstração' : ws.local ? 'Cofre local' : ws.workspace
+}
+
+export function destination(ws: Workspace) {
+  return ws.local ? 'Cofre local neste dispositivo' : ws.demo ? 'Demonstração' :
+    ws.workspace + ' · ' + ws.region + ' · conta final ' + ws.account.slice(-4)
 }
 
 export function bindingsFor(projects: Project[], path: string) {

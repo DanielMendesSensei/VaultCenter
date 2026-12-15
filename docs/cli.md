@@ -1,6 +1,20 @@
 # VaultCenter no terminal
 
-O binário `vaultcenter` usa o mesmo catálogo local e os mesmos vínculos do aplicativo. O bloqueio da janela protege a interface desktop. A CLI depende das permissões do usuário do sistema e da sessão AWS. Proteja a conta local, os perfis e a pasta de dados.
+O binário `vaultcenter` usa o mesmo catálogo, senha e vínculos do desktop. Sem `-w`, o destino é o cofre local. Para operações protegidas, a senha é lida pelo terminal sem eco. O primeiro uso protegido permite configurar a senha. Metadados e a execução de tarefas com autorização vigente continuam disponíveis com a janela bloqueada.
+
+## Cofre local
+
+Execute na pasta do projeto. A cópia inclui todas as versões das chaves locais. Escolha um arquivo novo fora do projeto.
+
+```sh
+vaultcenter save /local/shared/model
+vaultcenter -p editor init
+vaultcenter -p editor bind MODEL_KEY=/local/shared/model
+vaultcenter -p editor doctor
+vaultcenter backup "$HOME/VaultCenter.vcbackup"
+```
+
+Em uma instalação com o cofre vazio, use `vaultcenter recover "$HOME/VaultCenter.vcbackup"`. Consulte o [guia de recuperação](local.md) antes de trocar de computador.
 
 ## Teste sem conta AWS
 
@@ -16,7 +30,7 @@ vaultcenter -w demo -p transcritor -e dev run -- simular
 
 O perfil `demo` guarda somente versões e dados fictícios. O comando `simular` atualiza a versão consumida sem iniciar um processo. A demonstração ignora a entrada de `save` e recusa a leitura e a exportação de arquivos de segredos.
 
-Cada comando aceita `--help`. Use `--json` para uma linha de JSON por resultado. O ambiente padrão é `dev`. Escolha explicitamente o espaço com `-w` e o projeto com `-p`. O diretório atual nunca determina uma conta por conta própria.
+Cada comando aceita `--help`. Use `--json` para uma linha de JSON por resultado. O ambiente padrão é `dev`. Selecione contas AWS e a demonstração explicitamente com `-w` e o projeto com `-p`. O diretório atual nunca determina uma conta por conta própria.
 
 ## Conectar uma conta
 
@@ -79,14 +93,14 @@ vaultcenter -w equipe -p editor import .env.local --map DB_PASSWORD=/equipe/dev/
 Revise o executável, o diretório, os scripts e as dependências. Use um caminho absoluto quando possível. Aprovar um gerenciador de pacotes também dá acesso ao código que ele iniciar. Os argumentos fazem parte do cadastro local e nunca devem conter segredos.
 
 ```sh
-vaultcenter -w equipe -p editor approve -- /opt/tools/editor check
+vaultcenter -w equipe -p editor approve --ttl-minutes 30 -- /opt/tools/editor check
 vaultcenter -w equipe -p editor run -- /opt/tools/editor check
 vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
 ```
 
-A aprovação pede confirmação no terminal interativo. A chamada precisa repetir o comando e os argumentos exatos depois de `--`. O processo é iniciado na pasta cadastrada e recebe as variáveis vinculadas e um conjunto restrito de variáveis do sistema. Ele e seus filhos podem ler esses valores. A aprovação por caminho não verifica a integridade de cada versão do binário ou dos scripts.
+A aprovação pede a senha e uma confirmação no terminal. Vale por 60 minutos por padrão, de 1 a 1440 minutos. A chamada precisa repetir o comando e os argumentos exatos depois de `--`. O núcleo confere a revisão, a pasta, os vínculos e o SHA-256 do executável. Scripts carregados por um interpretador e dependências continuam sob sua responsabilidade.
 
-Na CLI, a entrada e a saída do processo são as do terminal. Escolha tarefas que não imprimam as variáveis. O comando `run` devolve o código de saída do programa quando ele está entre 0 e 255. Para agentes, use o [servidor MCP](agents.md), que descarta a saída do processo.
+Quando os três fluxos estão conectados a um terminal interativo, o programa recebe esse terminal. Se algum fluxo estiver redirecionado, vale o modo restrito dos [agentes](agents.md), sem entrada ou saída e com limite de cinco minutos. O comando `run` devolve o código de saída do programa quando ele está entre 0 e 255.
 
 ## Trocar a chave e encontrar os consumidores
 

@@ -1,5 +1,5 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { ArrowRight, Check, CirclePlay, Cloud, FileKey2, Folder, KeyRound, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { ArrowRight, Check, CirclePlay, Cloud, HardDrive, Folder, KeyRound, LockKeyhole, RefreshCw, ShieldCheck } from 'lucide-react'
 import { basePath, idPattern, rpc, useTask, type Workspace } from './api'
 import { Brand, Field, Loader, Notice, ThemeToggle } from './ui'
 
@@ -7,10 +7,10 @@ export type ThemeProps = { dark: boolean; toggle: () => void }
 
 function Sample() {
   return <aside className="sample" aria-label="Exemplo de chave compartilhada">
-    <div className="sample-top"><span className="row compact"><Cloud size={16}/> Parameter Store</span><small>Exemplo</small></div>
+    <div className="sample-top"><span className="row compact"><HardDrive size={16}/> Cofre local</span><small>Exemplo</small></div>
     <div className="sample-body">
       <div className="row"><span className="symbol"><KeyRound size={23}/></span>
-        <div className="grow"><h2 className="row compact">OpenAI <span className="version">v1</span></h2><code>/demo/shared/openai</code></div>
+        <div className="grow"><h2 className="row compact">OpenAI <span className="version">v1</span></h2><code>/local/shared/openai</code></div>
       </div>
       <div className="tree">
         {['Transcritor', 'Gerador de capas'].map((title, i) => <div className="branch" key={title}>
@@ -38,7 +38,7 @@ export function Gate({ mode, submit, demo, error, busy, theme, retry }: {
       setValidation('As senhas não coincidem. Confira a confirmação.')
       return
     }
-    if (setup && Array.from(password).length < 12) {
+    if (setup && Array.from(password.trim()).length < 12) {
       setValidation('Use pelo menos 12 caracteres na senha local.')
       return
     }
@@ -55,7 +55,7 @@ export function Gate({ mode, submit, demo, error, busy, theme, retry }: {
           : <>
             <div>
               <h1>{setup ? 'Crie sua senha local' : 'Desbloqueie seu cofre'}</h1>
-              <p>{setup ? 'Esta senha protege o app neste dispositivo. Depois, conecte um perfil da AWS para acessar suas chaves.' : 'Use a senha local para voltar às suas contas e projetos.'}</p>
+              <p>{setup ? 'Seu cofre funciona offline. O chaveiro do sistema protege a chave de criptografia e a senha controla o acesso pelo VaultCenter. A AWS é opcional.' : 'Use sua senha do VaultCenter para acessar as chaves e os projetos deste dispositivo.'}</p>
             </div>
             <form className="stack" onSubmit={onSubmit} autoComplete="off">
               <Field label="Senha local">
@@ -71,13 +71,13 @@ export function Gate({ mode, submit, demo, error, busy, theme, retry }: {
       </section>
       <Sample/>
     </div>
-    <small className="row compact"><ShieldCheck size={15}/> O bloqueio local se ativa após cinco minutos de inatividade.</small>
+    <small className="row compact"><ShieldCheck size={15}/> A janela bloqueia após cinco minutos sem uso. As autorizações já concedidas continuam até expirar ou serem revogadas.</small>
   </main>
 }
 
-type ConnectProps = { close?: () => void; done: (ws: Workspace) => Promise<void>; children?: ReactNode; current?: Workspace; onBusy?: (busy:boolean) => void }
+type ConnectProps = { close: () => void; done: (ws: Workspace) => Promise<void>; current?: Workspace; onBusy?: (busy:boolean) => void }
 
-export function Connect({ close, done, children, current, onBusy }: ConnectProps) {
+export function Connect({ close, done, current, onBusy }: ConnectProps) {
   const { run, busy, error, setError } = useTask()
   const [profiles, setProfiles] = useState<string[] | null>(null)
   const [profile, setProfile] = useState(current?.profile || '')
@@ -86,6 +86,7 @@ export function Connect({ close, done, children, current, onBusy }: ConnectProps
   const [account, setAccount] = useState('')
   const [name, setName] = useState('')
   const [prefix, setPrefix] = useState('')
+  const [kmsKeyId, setKmsKeyId] = useState('')
   const [loginOffered, setLoginOffered] = useState(Boolean(current))
   useEffect(() => { onBusy?.(busy); return () => onBusy?.(false) }, [busy, onBusy])
 
@@ -119,9 +120,14 @@ export function Connect({ close, done, children, current, onBusy }: ConnectProps
     event.preventDefault()
     if (!account) return identify(false)
     void run(async () => {
-      if (name === 'demo') throw new Error('Escolha outro nome. O identificador demo é reservado.')
+      if (name === 'demo' || name === 'local') throw new Error('Escolha outro nome. Os identificadores demo e local são reservados.')
       if (!prefix.trim().startsWith('/') || prefix.includes('//')) throw new Error('Use um caminho absoluto iniciado por uma barra, sem segmentos vazios.')
-      const ws = await rpc<Workspace>('addWorkspace', { workspace: name, profile, region: region.trim(), account, prefix: basePath(prefix.trim()) === '/' ? '/' : prefix.trim().replace(/\/+$/, ''), demo: false })
+      const key = kmsKeyId.trim()
+      if (key) {
+        const arn = /^arn:[a-z0-9-]+:kms:([a-z0-9-]+):(\d{12}):key\/(?:[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|mrk-[a-f0-9]{32})$/.exec(key)
+        if (!arn || arn[1] !== region.trim() || arn[2] !== account) throw new Error('Use o ARN completo de uma chave KMS desta conta e região.')
+      }
+      const ws = await rpc<Workspace>('addWorkspace', { workspace: name, profile, region: region.trim(), account, prefix: basePath(prefix.trim()) === '/' ? '/' : prefix.trim().replace(/\/+$/, ''), demo: false, ...(key ? {kmsKeyId:key} : {}) })
       await done(ws)
     })
   }
@@ -129,7 +135,7 @@ export function Connect({ close, done, children, current, onBusy }: ConnectProps
   return <form className="stack" onSubmit={onSubmit}>
     {current ? <p>Renove a sessão de <strong>{current.profile}</strong> em <code>{current.region}</code>. A conta validada precisa terminar em {current.account.slice(-4)}.</p>
       : !account ? <>
-        <p>Escolha um perfil da AWS CLI deste computador. O VaultCenter confere a conta antes de acessar o Parameter Store.</p>
+        <p>Escolha um perfil da AWS CLI com acesso restrito ao ambiente. As chaves locais permanecem neste dispositivo.</p>
         <Field label="Perfil da AWS">
           <div className="row">
             <select value={profile} onChange={e => { setProfile(e.target.value); setError(''); setLoginOffered(false) }} disabled={busy || !profiles?.length} required>
@@ -143,11 +149,14 @@ export function Connect({ close, done, children, current, onBusy }: ConnectProps
         <Field label="Região"><input aria-label="Região" required disabled={busy} value={region} onChange={e => setRegion(e.target.value)} pattern="[a-z0-9]+(-[a-z0-9]+)+-[0-9]+" spellCheck={false}/></Field>
       </> : <>
         <Notice kind="success">Conta AWS <strong>{account}</strong> verificada pelo perfil <strong>{profile}</strong> em {region}.</Notice>
-        <Field label="Nome local do cofre" hint="Use até 64 letras sem acento, números, pontos, hífens ou sublinhados.">
+        <Field label="Nome do cofre AWS" hint="Use até 64 letras sem acento, números, pontos, hífens ou sublinhados.">
           <input value={name} onChange={e => setName(e.target.value)} required pattern={idPattern} disabled={busy}/>
         </Field>
         <Field label="Pasta de parâmetros" hint="Use /personal ou /projeto para limitar a consulta. A raiz / inclui todos os caminhos permitidos para esse perfil.">
           <input value={prefix} placeholder="/projeto/dev" onChange={e => setPrefix(e.target.value)} className="mono" required disabled={busy} spellCheck={false}/>
+        </Field>
+        <Field label="ARN da chave KMS (opcional)" hint="Se sua equipe exige uma chave própria, informe o ARN completo para o VaultCenter exigir essa chave.">
+          <input value={kmsKeyId} placeholder="arn:aws:kms:…:key/…" onChange={e => setKmsKeyId(e.target.value)} className="mono" disabled={busy} spellCheck={false}/>
         </Field>
       </>}
     {error && <Notice kind="error">{error}</Notice>}
@@ -161,30 +170,9 @@ export function Connect({ close, done, children, current, onBusy }: ConnectProps
       {busy && <small>Se o navegador pedir autorização, confira a conta antes de continuar.</small>}
     </div>}
     <div className="actions">
-      {close && <button type="button" disabled={busy} onClick={close}>Cancelar</button>}
+      <button type="button" disabled={busy} onClick={close}>Cancelar</button>
       {account && <button type="button" disabled={busy} onClick={() => {setAccount(''); setError('') }}>Voltar</button>}
       <button className="primary" disabled={!canIdentify || busy}>{busy ? <Loader>Aguarde</Loader> : account ? 'Conectar cofre' : 'Verificar conta'}</button>
     </div>
-    {children}
   </form>
-}
-
-export function FirstAccount({ demo, connect, lock, theme, error, busy }: {
-  demo: () => void; connect: (ws: Workspace) => Promise<void>; lock: () => void; theme: ThemeProps; error: string; busy: boolean
-}) {
-  const [connecting, setConnecting] = useState(false)
-  return <main className="entrance">
-    <div className="between"><Brand/><div className="row"><ThemeToggle {...theme}/><button onClick={lock}><LockKeyhole size={15}/> Bloquear</button></div></div>
-    <div className="entry-grid">
-      <section className="entry-main">
-        <h1>Conecte sua conta</h1>
-        <Connect done={connect} onBusy={setConnecting}>
-          <button type="button" onClick={demo} disabled={busy || connecting}><FileKey2 size={16}/> Abrir demonstração</button>
-          {error && <Notice kind="error">{error}</Notice>}
-        </Connect>
-      </section>
-      <Sample/>
-    </div>
-    <small className="row"><ShieldCheck size={15}/> As credenciais temporárias da AWS continuam no seu computador.</small>
-  </main>
 }

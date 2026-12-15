@@ -2,7 +2,7 @@
 use serde_json::{json, Value};
 use std::{
     fs,
-    io::Write,
+    io::{BufRead, BufReader, Write},
     process::{Command, Output, Stdio},
 };
 use tempfile::{tempdir, TempDir};
@@ -92,7 +92,9 @@ fn call(id: i32, name: &str, args: Value) -> String {
 fn demo_provider_binds_and_rotates_without_aws() {
     let s = Sandbox::new();
     let p = "/demo/shared/openai";
-    assert_eq!(s.json(&["workspaces"])[0]["workspace"], "demo");
+    let spaces = s.json(&["workspaces"]);
+    assert_eq!(spaces[0]["local"], true);
+    assert_eq!(spaces[1]["workspace"], "demo");
     assert_eq!(
         s.json(&["-w", "demo", "projects"])
             .as_array()
@@ -148,6 +150,79 @@ fn demo_provider_binds_and_rotates_without_aws() {
         .status
         .success());
     assert!(!s.invoke(&["-p", "capas", "doctor"]).status.success());
+}
+
+#[test]
+fn local_is_default_and_sensitive_operations_cannot_take_passwords_from_pipes() {
+    let s = Sandbox::new();
+    assert_eq!(s.json(&["projects"]), json!([]));
+    assert_eq!(s.json(&["workspaces"])[0]["local"], true);
+    for args in [
+        &["-p", "sample", "init"][..],
+        &["save", "/local/key", "--stdin"],
+        &["compare", "--confirm"],
+        &["backup", "file.vcbackup"],
+        &["recover", "file.vcbackup"],
+        &["-w", "demo", "backup", "file.vcbackup"],
+        &["-w", "demo", "profiles"],
+        &[
+            "-w",
+            "demo",
+            "identify",
+            "--profile",
+            "dummy",
+            "--region",
+            "us-east-1",
+        ],
+        &[
+            "-w",
+            "demo",
+            "connect",
+            "--profile",
+            "dummy",
+            "--region",
+            "us-east-1",
+            "--prefix",
+            "/test/",
+            "--account",
+            "000000000000",
+        ],
+        &["-p", "sample", "export", ".env", "--confirm"],
+        &["-p", "sample", "approve", "--", "program"],
+        &[
+            "-w",
+            "demo",
+            "login",
+            "--profile",
+            "dummy",
+            "--region",
+            "us-east-1",
+        ],
+    ] {
+        let out = s.invoke(args);
+        assert!(!out.status.success(), "{args:?}");
+        assert!(out.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&out.stderr).contains("terminal interativo"));
+    }
+    let unknown = s.invoke(&["-w", "missing", "projects"]);
+    assert!(!unknown.status.success());
+    assert!(unknown.stdout.is_empty());
+    let connect = s.invoke(&[
+        "connect",
+        "--profile",
+        "dummy",
+        "--region",
+        "us-east-1",
+        "--prefix",
+        "/test/",
+        "--account",
+        "000000000000",
+    ]);
+    assert!(!connect.status.success());
+    assert!(String::from_utf8_lossy(&connect.stderr).contains("com -w"));
+    assert!(!s.0.path().join("data/desktop.phc").exists());
+    assert!(!s.0.path().join("file.vcbackup").exists());
+    assert!(!s.0.path().join(".env").exists());
 }
 
 #[test]
@@ -293,6 +368,45 @@ fn mcp_capabilities_and_scope_cannot_be_overridden() {
     );
     let audit = s.json(&["-w", "demo", "audit"]);
     assert!(audit.to_string().contains("NEW_KEY"));
+}
+
+#[test]
+fn open_mcp_session_cannot_follow_rebound_projects() {
+    let s = Sandbox::new();
+    let mut child = s
+        .cmd()
+        .args(["-w", "demo", "-p", "transcritor", "mcp", "--", "simular"])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = child.stdin.take().unwrap();
+    let mut replies = BufReader::new(child.stdout.take().unwrap()).lines();
+    input.write_all(init().as_bytes()).unwrap();
+    let first = replies.next().unwrap().unwrap();
+    assert!(first.contains("serverInfo"));
+    s.json(&[
+        "-w",
+        "demo",
+        "-p",
+        "transcritor",
+        "bind",
+        "REBOUND=/demo/shared/storage",
+    ]);
+    for message in [
+        call(2, "vaultcenter_status", json!({})),
+        call(3, "vaultcenter_request_access", json!({"name":"OTHER"})),
+        call(4, "vaultcenter_run", json!({})),
+    ] {
+        input.write_all(message.as_bytes()).unwrap();
+        let line = replies.next().unwrap().unwrap();
+        assert!(!line.contains("REBOUND"));
+        let reply: Value = serde_json::from_str(&line).unwrap();
+        assert_eq!(reply["result"]["isError"], true);
+    }
+    drop(input);
+    assert!(child.wait().unwrap().success());
 }
 
 #[test]

@@ -1,7 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { ClipboardCheck, Download, FileInput, Folder, FolderOpen, GitCompareArrows, Link2, Minus, Pencil, Play, Plus, ShieldCheck, ShieldOff, Terminal, Trash2 } from 'lucide-react'
-import { basePath, envPattern, idPattern, projectId, projectTitle, rpc, type EnvItem, type Project, type Scope, useTask } from './api'
-import { Actions, Empty, Field, Loader, Modal, Notice } from './ui'
+import { basePath, destination, envPattern, idPattern, projectId, projectTitle, rpc, type EnvItem, type Project, type Scope, useTask } from './api'
+import { Actions, Empty, Field, Loader, Modal, Notice, PasswordField, readableDate, takePassword } from './ui'
 
 type ProjectProps = { scope: Scope; close: () => void; project?: Project }
 type Mapping = { name: string; path: string }
@@ -58,8 +58,8 @@ export function ProjectForm({ scope, close, project: initial, keyPath }: Project
     void run(async () => {
       if (!target && projects.some(p => p.project === project && p.env === env)) throw new Error('Esse projeto e ambiente já existem. Selecione o cadastro existente para editar os vínculos.')
       if (new Set(rows.map(row => row.name)).size !== rows.length) throw new Error('Cada variável deve aparecer apenas uma vez por ambiente.')
-      await rpc('bind', { workspace:ws.workspace, project, env, dir:ws.demo ? '/demo/' + project : dir, bindings:Object.fromEntries(rows.map(r => [r.name, r.path])) })
-      if (ws.demo) await rpc('approve', {workspace:'demo',project,env,command:['simular']})
+      const saved = await rpc<Project>('bind', { workspace:ws.workspace, project, env, dir:ws.demo ? '/demo/' + project : dir, bindings:Object.fromEntries(rows.map(r => [r.name, r.path])) })
+      if (ws.demo) await rpc('approve', {workspace:'demo',project,env,command:['simular'],revision:saved.revision,dir:saved.dir,bindings:saved.bindings,ttlMinutes:60})
       close()
       await refresh('Vínculos de ' + project + ' salvos para ' + env + '.')
     })
@@ -159,7 +159,7 @@ export function ImportForm({ scope, project: p, close }: ProjectProps) {
         </div>
       </> : <>
         <div><strong>{project} · {env}</strong><p><code>{file}</code></p></div>
-        <Notice>Destino {ws.workspace} · {ws.region} · conta final {ws.account.slice(-4)}. Apenas as variáveis marcadas serão gravadas. Uma chave existente só será vinculada se o valor coincidir.</Notice>
+        <Notice>{destination(ws)}. Apenas as variáveis marcadas serão gravadas. Uma chave existente só será vinculada se o valor coincidir.</Notice>
         {!items.length && <p>Nenhuma variável reconhecida. Revise o arquivo e tente novamente.</p>}
         <datalist id="targets">{keys.map(k => <option key={k.path} value={k.path}/>)}</datalist>
         {items.map(item => {
@@ -191,22 +191,32 @@ function CommandForm({ project: p, scope, close }: Required<ProjectProps>) {
   const [program, setProgram] = useState('')
   const [args, setArgs] = useState<string[]>([])
   const [reviewed, setReviewed] = useState(false)
+  const [ttlMinutes, setTtlMinutes] = useState(60)
   const command = [program.trim(), ...args]
-  function submit(e: FormEvent) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    const form = e.currentTarget
     void run(async () => {
       if (!reviewed) return
-      await rpc('approve', { workspace: scope.ws.workspace, project:p.project, env:p.env, command })
+      await rpc('approve', {
+        workspace:scope.ws.workspace, project:p.project, env:p.env, command, ttlMinutes,
+        revision:p.revision, dir:p.dir, bindings:p.bindings, password:takePassword(form)
+      })
       close()
-      await scope.refresh('Comando autorizado para este ambiente.')
+      await scope.refresh('Comando autorizado por ' + ttlMinutes + ' min.')
     })
   }
-  return <Modal title="Autorizar comando" close={close} busy={busy}>
-    <form className="stack" onSubmit={submit}>
-      <p>Somente esta combinação de executável e argumentos receberá as variáveis de <strong>{p.project} · {p.env}</strong>.</p>
-      <Field label="Executável" hint="Use apenas tarefas de confiança. Nunca coloque senhas ou tokens nos argumentos.">
-        <input data-focus className="mono" value={program} required placeholder="pnpm" onChange={e => { setProgram(e.target.value); setReviewed(false) }}/>
-      </Field>
+  return <Modal title="Autorizar comando" close={close} busy={busy} wide>
+    <form className="stack grant-form" onSubmit={submit} autoComplete="off">
+      <p><strong>{p.project} · {p.env}</strong> · {destination(scope.ws)}</p>
+      <div className="pair">
+        <Field label="Executável">
+          <input data-focus className="mono" value={program} required placeholder="pnpm" onChange={e => { setProgram(e.target.value); setReviewed(false) }}/>
+        </Field>
+        <Field label="Validade em minutos (1 a 1.440)">
+          <input type="number" min={1} max={1440} step={1} required value={ttlMinutes || ''} onChange={e => {setTtlMinutes(Number(e.target.value));setReviewed(false)}}/>
+        </Field>
+      </div>
       {args.map((arg,i) => <div className="row" key={i}>
         <input className="mono" aria-label={'Argumento ' + (i+1)} value={arg} required placeholder="dev" onChange={e => {
           setArgs(args.map((a,j) => j===i ? e.target.value : a))
@@ -214,11 +224,50 @@ function CommandForm({ project: p, scope, close }: Required<ProjectProps>) {
         }}/>
         <button type="button" className="icon-button" aria-label="Remover argumento" onClick={() => { setArgs(args.filter((_,j) => j !== i)); setReviewed(false) }}><Minus size={16}/></button>
       </div>)}
-      <button type="button" onClick={() => { setArgs([...args, '']); setReviewed(false) }}><Plus size={15}/> Adicionar argumento</button>
-      <Notice kind="warning">O programa e seus processos filhos podem ler e transmitir os valores. Verifique também scripts, dependências e alterações do projeto antes de executar.</Notice>
-      <label className="check"><input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)}/>Confio neste programa e no código da pasta {p.dir}.</label>
+      <div className="between wrap">
+        <button type="button" className="mini" onClick={() => { setArgs([...args, '']); setReviewed(false) }}><Plus size={15}/> Adicionar argumento</button>
+        <small>Nunca coloque segredos nos argumentos.</small>
+      </div>
+      <div className="inset grant-scope">
+        <strong className="small">Variáveis autorizadas</strong>
+        {Object.entries(p.bindings).map(([name,path]) => <code key={name}>{name} → {path}</code>)}
+        {!Object.keys(p.bindings).length && <small>Nenhuma variável vinculada.</small>}
+      </div>
+      <Notice kind="warning">Mesmo com a janela bloqueada, o terminal e os agentes poderão executar este comando até a autorização expirar ou ser revogada. O programa e os processos filhos podem transmitir os valores.</Notice>
+      <div className="pair grant-auth">
+        <label className="check"><input type="checkbox" checked={reviewed} onChange={e => setReviewed(e.target.checked)}/>Confio neste programa e no código da pasta {p.dir}.</label>
+        <PasswordField busy={busy}/>
+      </div>
       {error && <Notice kind="error">{error}</Notice>}
       <Actions busy={busy} disabled={!program.trim() || !reviewed} label="Autorizar" close={close}/>
+    </form>
+  </Modal>
+}
+
+function ExportForm({project:p,scope,close}: Required<ProjectProps>) {
+  const { busy, run, error } = useTask()
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    void run(async () => {
+      const password = takePassword(form)
+      const file = await rpc<string | null>('chooseExport', {dir:p.dir})
+      if (!file) return
+      const {count} = await rpc<{count:number}>('export', {
+        workspace:scope.ws.workspace, project:p.project, env:p.env, revision:p.revision,
+        dir:p.dir, bindings:p.bindings, file, password
+      })
+      close()
+      scope.notify(count + ' variável(is) exportada(s) em texto simples. Mantenha o arquivo fora do Git.')
+    })
+  }
+  return <Modal title="Exportar .env" close={close} busy={busy}>
+    <form className="stack" autoComplete="off" onSubmit={submit}>
+      <p><strong>{p.project} · {p.env}</strong> · {destination(scope.ws)}</p>
+      <Notice kind="warning">O novo arquivo vai conter as chaves em texto simples. Qualquer programa com acesso ao arquivo poderá ler os valores. Mantenha-o fora do Git e de pastas sincronizadas.</Notice>
+      <PasswordField busy={busy}/>
+      {error && <Notice kind="error">{error}</Notice>}
+      <Actions busy={busy} close={close} label="Escolher destino"/>
     </form>
   </Modal>
 }
@@ -228,12 +277,16 @@ function Compare({scope,close}: ProjectProps) {
   const [groups,setGroups] = useState<string[][]>()
   const { ws, projects } = scope
   const count = new Set(projects.flatMap(p => Object.values(p.bindings))).size
-  function check() {
-    void run(async () => setGroups((await rpc<{groups:string[][]}>('compare',{workspace:ws.workspace})).groups))
+  function check(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    void run(async () => setGroups((await rpc<{groups:string[][]}>('compare',{
+      workspace:ws.workspace, ...(!ws.demo ? {password:takePassword(form)} : {})
+    })).groups))
   }
   return <Modal title="Comparar chaves" close={close} busy={busy}>
-    <div className="stack">
-      <p>{ws.demo ? 'Simulação com dados fictícios.' : 'Espaço ' + ws.workspace + ' · conta final ' + ws.account.slice(-4) + '.'} A comparação lê até 60 chaves vinculadas em memória e exibe apenas os caminhos com valores idênticos. Nenhuma chave será alterada.</p>
+    <form className="stack" onSubmit={check} autoComplete="off">
+      <p>{ws.demo ? 'Simulação com dados fictícios.' : destination(ws) + '.'} A comparação lê até 60 chaves vinculadas em memória e exibe apenas os caminhos com valores idênticos. Nenhuma chave será alterada.</p>
       {count < 2 ? <Notice>Há menos de dois caminhos distintos vinculados neste cofre. Os projetos que já usam a mesma chave contam uma única vez.</Notice>
         : count > 60 ? <Notice kind="warning">Há {count} caminhos vinculados. A comparação aceita até 60 por cofre.</Notice>
         : groups === undefined ? <small>{count} caminhos distintos para comparar</small>
@@ -247,21 +300,30 @@ function Compare({scope,close}: ProjectProps) {
             <p>Se os projetos puderem compartilhar a chave, use “Editar” em cada projeto e escolha o mesmo caminho. As chaves antigas serão preservadas.</p>
           </>}
       {error && <Notice kind="error">{error}</Notice>}
-      <div className="actions"><button onClick={close} disabled={busy}>Fechar</button>
-        {!groups && count >= 2 && count <= 60 && <button className="primary" onClick={check} disabled={busy}>{busy ? <Loader>Comparando</Loader> : ws.demo ? 'Simular comparação' : 'Comparar agora'}</button>}
+      {!ws.demo && !groups && count >= 2 && count <= 60 && <PasswordField busy={busy}/>}
+      <div className="actions"><button type="button" onClick={close} disabled={busy}>Fechar</button>
+        {!groups && count >= 2 && count <= 60 && <button className="primary" type="submit" disabled={busy}>{busy ? <Loader>Comparando</Loader> : ws.demo ? 'Simular comparação' : 'Comparar agora'}</button>}
       </div>
-    </div>
+    </form>
   </Modal>
 }
 
 export function Projects({ scope, focus, openKey }: {scope: Scope; focus: string; openKey: (path: string) => void}) {
   const { projects, ws, keys, refresh, loaded } = scope
   const [selected, setSelected] = useState(focus)
-  const [modal, setModal] = useState<'new'|'edit'|'approve'|'import'|'compare'>()
+  const [modal, setModal] = useState<'new'|'edit'|'approve'|'import'|'compare'|'export'>()
   const [check, setCheck] = useState<{ok:boolean;missing:string[];outdated:string[]}>()
   const { busy, error, run, setError } = useTask()
   const p = projects.find(x => projectId(x) === selected) || projects[0]
-  const key = { workspace:ws.workspace, project:p?.project, env:p?.env }
+  const key = { workspace:ws.workspace, project:p?.project, env:p?.env, revision:p?.revision }
+  const [now,setNow] = useState(() => Date.now())
+  useEffect(() => {
+    if (!p || ws.demo) return
+    const next = Math.min(...p.grantExpiries.map(expiry => expiry * 1000).filter(t => t > now))
+    if (!Number.isFinite(next)) return
+    const timer = window.setTimeout(() => setNow(Date.now()), Math.max(0,next - Date.now() + 10))
+    return () => clearTimeout(timer)
+  }, [p, now, ws.demo])
   function close() { setModal(undefined); setCheck(undefined) }
   function doctor() {
     void run(async () => {
@@ -275,14 +337,6 @@ export function Projects({ scope, focus, openKey }: {scope: Scope; focus: string
       setCheck(undefined)
       await refresh(action === 'revoke' ? 'Autorização revogada.' : code === 0 ? 'Execução concluída.' : 'O processo terminou com código ' + code + '.')
       if (action === 'run' && code !== 0) setError('O comando terminou com código ' + code + '. Confira o programa localmente.')
-    })
-  }
-  function exportEnv() {
-    void run(async () => {
-      const file = await rpc<string | null>('chooseExport', {dir:p.dir})
-      if (!file) return
-      const {count} = await rpc<{count:number}>('export', {...key, file})
-      scope.notify(count + ' variável(is) exportada(s) para um novo arquivo. Mantenha-o fora do Git.')
     })
   }
   return <>
@@ -312,7 +366,7 @@ export function Projects({ scope, focus, openKey }: {scope: Scope; focus: string
             <button className="mini" disabled={busy} onClick={doctor}><ClipboardCheck size={15}/> Verificar</button>
             {!ws.demo && <>
               <button className="mini" disabled={busy} onClick={() => setModal('import')}><FileInput size={15}/> Importar .env</button>
-              <button className="mini" disabled={busy || !Object.keys(p.bindings).length} onClick={exportEnv}><Download size={15}/> Exportar .env</button>
+              <button className="mini" disabled={busy || !Object.keys(p.bindings).length} onClick={() => setModal('export')}><Download size={15}/> Exportar .env</button>
             </>}
           </div>
           {busy && <Loader>Operação em andamento…</Loader>}
@@ -335,9 +389,12 @@ export function Projects({ scope, focus, openKey }: {scope: Scope; focus: string
           <section>
             <div className="between"><h3>Comandos autorizados</h3>{!ws.demo && <button className="link" disabled={busy} onClick={() => setModal('approve')}><ShieldCheck size={15}/> Autorizar</button>}</div>
             {!p.commands.length && <p className="small">Nenhum comando autorizado para este ambiente.</p>}
-            {p.commands.map(c => <div className="command row" key={JSON.stringify(c)}>
-              <Terminal size={15}/><code className="grow">{c.map(s => /\s/.test(s) ? JSON.stringify(s) : s).join(' ')}</code>
-              <button className="mini" disabled={busy} onClick={() => act('run',c)}><Play size={13}/>{ws.demo ? 'Simular' : 'Executar'}</button>
+            {p.commands.map((c,i) => <div className="command row" key={JSON.stringify(c)}>
+              <Terminal size={15}/><div className="grow">
+                <code>{c.map(s => /\s/.test(s) ? JSON.stringify(s) : s).join(' ')}</code>
+                {!ws.demo && <small>{p.grantExpiries[i] * 1000 > now ? 'Até ' + readableDate(p.grantExpiries[i],true) : 'Autorização expirada'}</small>}
+              </div>
+              <button className="mini" disabled={busy || (!ws.demo && !(p.grantExpiries[i] * 1000 > now))} onClick={() => act('run',c)}><Play size={13}/>{ws.demo ? 'Simular' : 'Executar'}</button>
               {!ws.demo && <button className="icon-button danger" title="Revogar autorização" aria-label="Revogar autorização" disabled={busy} onClick={() => act('revoke',c)}><ShieldOff size={15}/></button>}
             </div>)}
             {!ws.demo && <p className="small">Use o desktop para tarefas curtas e sem saída de terminal. Execute servidores e tarefas interativas pela CLI.</p>}
@@ -347,7 +404,8 @@ export function Projects({ scope, focus, openKey }: {scope: Scope; focus: string
     {modal === 'new' && <ProjectForm scope={scope} close={close}/>}
     {modal === 'compare' && <Compare scope={scope} close={close}/>}
     {p && modal === 'edit' && <ProjectForm scope={scope} close={close} project={p}/>}
-    {p && modal === 'approve' && <CommandForm scope={scope} close={close} project={p}/>}
+    {p && modal === 'approve' && <CommandForm key={p.revision} scope={scope} close={close} project={p}/>}
+    {p && modal === 'export' && <ExportForm key={p.revision} scope={scope} close={close} project={p}/>}
     {p && modal === 'import' && <ImportForm scope={scope} close={close} project={p}/>}
   </>
 }

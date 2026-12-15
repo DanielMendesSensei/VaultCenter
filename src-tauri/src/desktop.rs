@@ -1,22 +1,15 @@
 //! The WebView has one permission. Route each request through a session gate
 //! and require a system dialog for operations with an external side effect.
 use anyhow::{anyhow, bail, ensure, Context, Result};
-use argon2::{
-    password_hash::{PasswordHash, PasswordHasher, PasswordVerifier, SaltString},
-    Argon2,
-};
-use rand_core::OsRng;
 use rfd::{AsyncFileDialog, AsyncMessageDialog, MessageButtons, MessageDialogResult, MessageLevel};
 use serde_json::{json, Value};
 use std::{
-    fs,
-    io::Write,
     path::Path,
     sync::{Arc, Mutex},
     time::{Duration, Instant},
 };
 use tauri::Manager;
-use vaultcenter_core::{data_dir, provider};
+use vaultcenter_core::{access, provider};
 use zeroize::Zeroizing;
 
 const IDLE: Duration = Duration::from_secs(300);
@@ -51,47 +44,15 @@ impl Session {
             self.retry_at.is_none_or(|t| Instant::now() >= t),
             "Aguarde um momento antes de tentar outra vez."
         );
-        ensure!(password.len() <= 1024, "Senha longa demais.");
-        if setup {
-            ensure!(
-                password.trim().chars().count() >= 12,
-                "Use pelo menos 12 caracteres na senha local."
-            );
-            ensure!(
-                !file.try_exists()?,
-                "Senha já definida. Desbloqueie o VaultCenter."
-            );
-            let salt = SaltString::generate(&mut OsRng);
-            let hash = Argon2::default()
-                .hash_password(password.as_bytes(), &salt)
-                .map_err(|_| anyhow!("Não foi possível proteger a senha."))?
-                .to_string();
-            let mut temp =
-                tempfile::NamedTempFile::new_in(file.parent().context("Pasta inválida.")?)?;
-            temp.write_all(hash.as_bytes())?;
-            temp.as_file().sync_all()?;
-            temp.persist_noclobber(file)
-                .map_err(|_| anyhow!("Não foi possível gravar a configuração local."))?;
-        } else {
-            let meta = fs::symlink_metadata(file).context("Configure sua senha local.")?;
-            ensure!(
-                meta.is_file() && meta.len() < 512,
-                "Configuração local inválida."
-            );
-            let raw = fs::read_to_string(file)?;
-            let hash =
-                PasswordHash::new(&raw).map_err(|_| anyhow!("Configuração de senha inválida."))?;
-            if Argon2::default()
-                .verify_password(password.as_bytes(), &hash)
-                .is_err()
-            {
+        if let Err(error) = access::authenticate(file, password, setup) {
+            if !setup {
                 self.failures = self.failures.saturating_add(1);
                 self.retry_at = Some(
                     Instant::now()
                         + Duration::from_secs(1 << self.failures.saturating_sub(1).min(5)),
                 );
-                bail!("Senha incorreta. Aguarde um momento e tente novamente.");
             }
+            return Err(error);
         }
         self.failures = 0;
         self.retry_at = None;
@@ -182,49 +143,132 @@ fn demo_action(action: &str, data: &Value) -> bool {
         }
 }
 
-fn confirmation(action: &str, data: &Value) -> Option<String> {
-    let operation=match action {
-        "login"=>"Abrir a autenticação AWS no navegador",
-        "addWorkspace"=>"Cadastrar o perfil nesta instalação",
-        "save" if data["expectedVersion"]==0=>"Criar parâmetro criptografado na AWS",
-        "save"=>"Gravar nova versão na AWS",
-        "restore"=>"Restaurar em uma nova versão na AWS",
-        "export"=>"Exportar os valores sem criptografia para um arquivo local",
-        "import"=>"Importar variáveis selecionadas para a AWS",
-        "compare"=>"Comparar até 60 chaves vinculadas nesta conta. Os valores serão lidos em memória. Só caminhos serão exibidos.",
-        "approve"=>"Permitir que este comando e os processos filhos recebam as variáveis do projeto",
-        "run"=>"Executar o comando aprovado com as variáveis do projeto",
-        "bind"=>"Salvar vínculos do projeto e revisar permissões dos comandos",
-        _=>return None,
+fn reauthentication_required(action: &str) -> bool {
+    matches!(
+        action,
+        "copy" | "reveal" | "export" | "approve" | "compare" | "backupLocal" | "recoverLocal"
+    )
+}
+
+// The stored workspace, rather than any backend hint sent by the WebView,
+// determines which account is named in the native consent dialog.
+async fn destination(action: &str, data: &Value) -> Result<Value> {
+    if matches!(action, "addWorkspace" | "login") {
+        return Ok(json!({
+            "profile": data["profile"], "account": data["account"], "region": data["region"],
+            "prefix": data["prefix"], "kmsKeyId": data["kmsKeyId"]
+        }));
+    }
+    let slug = get(data, "workspace")?;
+    let spaces = vaultcenter_core::dispatch("workspaces", json!({})).await?;
+    spaces
+        .as_array()
+        .and_then(|items| items.iter().find(|v| v["workspace"] == slug))
+        .cloned()
+        .context("Espaço desconhecido. Atualize a lista.")
+}
+
+fn operation(action: &str) -> Option<&'static str> {
+    Some(match action {
+        "login" => "Abrir a autenticação AWS no navegador",
+        "addWorkspace" => "Cadastrar o perfil AWS nesta instalação",
+        "save" => "Gravar uma versão criptografada da chave",
+        "restore" => "Recuperar o valor anterior em uma nova versão",
+        "export" => "Exportar os valores em texto simples. Outros programas com acesso ao arquivo poderão ler as chaves.",
+        "import" => "Importar as variáveis selecionadas",
+        "compare" => "Comparar até 60 chaves vinculadas. Os valores serão lidos em memória. Só caminhos serão exibidos.",
+        "approve" => "Permitir que este programa e seus processos filhos recebam as variáveis listadas. Até o vencimento, o terminal e agentes poderão executar esta tarefa mesmo com a janela bloqueada.",
+        "run" => "Executar o comando aprovado com as variáveis do projeto",
+        "bind" => "Salvar vínculos do projeto. Alterações revogam as permissões dos comandos.",
+        "backupLocal" => "Salvar todas as versões das chaves em uma cópia criptografada. Guarde a frase de recuperação separadamente.",
+        "recoverLocal" => "Recuperar as chaves em um cofre local vazio. Vínculos e autorizações não serão importados.",
+        _ => return None,
+    })
+}
+
+fn confirmation(operation: &str, data: &Value, workspace: &Value) -> String {
+    let destination = if workspace["local"] == true {
+        "Cofre local"
+    } else {
+        "AWS"
     };
-    let fields = [
-        ("workspace", "Espaço"),
-        ("profile", "Perfil"),
-        ("account", "Conta"),
-        ("region", "Região"),
-        ("prefix", "Prefixo"),
-        ("project", "Projeto"),
-        ("env", "Ambiente"),
-        ("dir", "Diretório"),
-        ("path", "Chave"),
-        ("file", "Arquivo"),
+    let mut lines = vec![
+        operation.to_owned(),
+        String::new(),
+        format!("Destino: {destination}"),
     ];
-    let mut lines = vec![operation.to_owned(), String::new()];
-    for (key, label) in fields {
-        if let Some(v) = data[key].as_str() {
-            lines.push(format!("{label}: {}", v.escape_debug()));
+    for (source, fields) in [
+        (
+            workspace,
+            &[
+                ("profile", "Perfil"),
+                ("account", "Conta"),
+                ("region", "Região"),
+                ("prefix", "Prefixo"),
+                ("kmsKeyId", "Chave KMS"),
+            ][..],
+        ),
+        (
+            data,
+            &[
+                ("workspace", "Espaço"),
+                ("project", "Projeto"),
+                ("env", "Ambiente"),
+                ("dir", "Diretório"),
+                ("revision", "Revisão"),
+                ("path", "Chave"),
+                ("file", "Arquivo"),
+                ("executable", "Executável"),
+                ("digest", "SHA-256"),
+            ][..],
+        ),
+    ] {
+        for (key, label) in fields {
+            if let Some(value) = source[*key].as_str().filter(|s| !s.is_empty()) {
+                lines.push(format!("{label}: {}", value.escape_debug()));
+            }
         }
     }
     if let Some(argv) = data["command"].as_array() {
-        lines.push(format!("Programa e argumentos: {}", json!(argv)));
+        lines.push(format!(
+            "Programa e argumentos: {}",
+            json!(argv).to_string().escape_debug()
+        ));
     }
     if let Some(bindings) = data["bindings"].as_object() {
-        lines.push(format!("Variáveis selecionadas: {}", bindings.len()));
+        lines.push(format!("Vínculos ({})", bindings.len()));
+        for (name, path) in bindings {
+            if let Some(path) = path.as_str() {
+                lines.push(format!("{} → {}", name.escape_debug(), path.escape_debug()));
+            }
+        }
     }
-    if let Some(v) = data["version"].as_i64() {
-        lines.push(format!("Versão escolhida: {v}"));
+    for (key, label) in [
+        ("version", "Versão escolhida"),
+        ("expectedVersion", "Versão atual"),
+        ("ttlMinutes", "Validade em minutos"),
+    ] {
+        if let Some(number) = data[key].as_i64() {
+            lines.push(format!("{label}: {number}"));
+        }
     }
-    Some(lines.join("\n"))
+    lines.join("\n")
+}
+
+async fn reviewed(data: &Value) -> Result<Value> {
+    let mut payload = json!({
+        "workspace":get(data,"workspace")?, "project":get(data,"project")?,
+        "env":get(data,"env")?, "revision":get(data,"revision")?, "command":data["command"]
+    });
+    if let Some(ttl) = data.get("ttlMinutes") {
+        payload["ttlMinutes"] = ttl.clone();
+    }
+    let review = vaultcenter_core::dispatch("review", payload).await?;
+    ensure!(
+        review["dir"] == data["dir"] && review["bindings"] == data["bindings"],
+        "Os vínculos ou a pasta mudaram. Atualize o projeto e tente de novo."
+    );
+    Ok(review)
 }
 
 async fn confirm(message: String) -> Result<()> {
@@ -255,14 +299,18 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
         Some(Value::String(value)) => value,
         _ => String::new(),
     });
-    let file = data_dir()?.join("desktop.phc");
+    let mut phrase = Zeroizing::new(match data.get_mut("passphrase").map(Value::take) {
+        Some(Value::String(value)) => value,
+        _ => String::new(),
+    });
+    let file = access::password_file()?;
     match action {
         "session" => {
             let open = gate.session()?.open();
             if !open {
                 gate.lock();
             }
-            return Ok(json!({"locked":!open,"configured":file.try_exists()?}));
+            return Ok(json!({"locked":!open,"configured":access::configured(&file)?}));
         }
         "lock" => {
             gate.lock();
@@ -279,15 +327,59 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
         _ => (),
     }
     if demo_action(action, &data) {
+        if action == "approve" {
+            data = reviewed(&data).await?;
+        }
         return vaultcenter_core::dispatch(action, data).await;
     }
     let ticket = gate.session()?.authorize()?;
     if action == "activity" {
         return Ok(json!({"locked":false}));
     }
-    if let Some(prompt) = confirmation(action, &data) {
-        confirm(prompt).await?;
+    let archive = matches!(action, "backupLocal" | "recoverLocal");
+    if reauthentication_required(action) {
+        if archive {
+            access::validate_passphrase(&phrase, &password, action == "backupLocal")?;
+        }
+        let g = gate.clone();
+        tokio::task::spawn_blocking(move || {
+            let mut s = g.session()?;
+            ensure!(s.open() && s.generation == ticket, LOCKED);
+            s.authenticate(&file, &password, false)
+        })
+        .await??;
         gate.verify(ticket)?;
+    }
+    if action == "approve" {
+        data = reviewed(&data).await?;
+    }
+    if archive {
+        let dialog = AsyncFileDialog::new().add_filter("Cópia do VaultCenter", &["vcbackup"]);
+        let selected = if action == "backupLocal" {
+            dialog
+                .set_file_name("VaultCenter.vcbackup")
+                .save_file()
+                .await
+        } else {
+            dialog.pick_file().await
+        }
+        .context("Operação cancelada. Nada foi alterado.")?;
+        gate.verify(ticket)?;
+        data = json!({"workspace":get(&data,"workspace")?,
+            "file":selected.path().to_str().context("O caminho deve estar em UTF-8.")?});
+    }
+    if let Some(label) = operation(action) {
+        let workspace = destination(action, &data).await?;
+        ensure!(
+            !archive || workspace["local"] == true,
+            "Escolha o cofre local."
+        );
+        gate.verify(ticket)?;
+        confirm(confirmation(label, &data, &workspace)).await?;
+        gate.verify(ticket)?;
+    }
+    if archive {
+        data["passphrase"] = Value::String(std::mem::take(&mut *phrase));
     }
     match action {
         "profiles" => Ok(json!(provider::profiles().await?)),
@@ -321,13 +413,6 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
             ))
         }
         "copy" | "reveal" => {
-            let g = gate.clone();
-            tokio::task::spawn_blocking(move || {
-                let mut s = g.session()?;
-                ensure!(s.open() && s.generation == ticket, LOCKED);
-                s.authenticate(&file, &password, false)
-            })
-            .await??;
             let secret =
                 vaultcenter_core::read_secret(get(&data, "workspace")?, get(&data, "path")?)
                     .await?;
@@ -341,7 +426,7 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
         }
         "workspaces" | "addWorkspace" | "list" | "save" | "history" | "restore" | "projects"
         | "bind" | "preview" | "import" | "doctor" | "export" | "approve" | "revoke" | "run"
-        | "audit" | "compare" => {
+        | "audit" | "compare" | "backupLocal" | "recoverLocal" => {
             if action == "run" {
                 data["quiet"] = json!(true);
             }
@@ -380,6 +465,7 @@ pub fn start() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
     #[test]
     fn lockout_and_idle_are_enforced_in_rust() {
         let folder = tempfile::tempdir().unwrap();
@@ -414,6 +500,9 @@ mod tests {
             "identify",
             "login",
             "chooseDir",
+            "backupLocal",
+            "recoverLocal",
+            "review",
         ] {
             assert!(!demo_action(name, &json!({"workspace":"demo"})));
         }
@@ -430,11 +519,52 @@ mod tests {
     #[test]
     fn confirmations_never_include_secrets() {
         let description = confirmation(
-            "save",
-            &json!({"value":"do-not-display","password":"do-not-display","path":"/safe/path"}),
-        )
-        .unwrap();
+            operation("save").unwrap(),
+            &json!({"value":"do-not-display","password":"do-not-display","passphrase":"do-not-display","path":"/safe/path"}),
+            &json!({"local":true}),
+        );
+        assert!(description.contains("Cofre local"));
+        assert!(!description.contains("AWS"));
         assert!(!description.contains("do-not-display"));
         assert!(description.contains("/safe/path"));
+    }
+
+    #[test]
+    fn approvals_show_a_complete_rust_review_and_sensitive_actions_reauthenticate() {
+        for action in [
+            "export",
+            "copy",
+            "reveal",
+            "approve",
+            "backupLocal",
+            "recoverLocal",
+            "compare",
+        ] {
+            assert!(reauthentication_required(action));
+        }
+        let description = confirmation(
+            operation("approve").unwrap(),
+            &json!({
+                "workspace":"personal", "revision":"r1", "dir":"/app", "ttlMinutes":60,
+                "executable":"/usr/bin/program", "digest":"abc123", "command":["program","start"],
+                "bindings":{"APP_KEY":"/path"}, "local":true, "account":"spoofed"
+            }),
+            &json!({"local":false, "account":"123456789012"}),
+        );
+        for field in [
+            "AWS",
+            "123456789012",
+            "r1",
+            "/app",
+            "60",
+            "/usr/bin/program",
+            "abc123",
+            "start",
+            "APP_KEY",
+            "/path",
+        ] {
+            assert!(description.contains(field));
+        }
+        assert!(!description.contains("spoofed"));
     }
 }

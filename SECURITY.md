@@ -1,25 +1,40 @@
 # Segurança do VaultCenter
 
-Esta é uma primeira versão pública. Ainda não passou por auditoria de segurança independente. Teste em um prefixo de desenvolvimento com uma identidade IAM de privilégio mínimo antes de usar dados sensíveis.
+O VaultCenter não tem certificação de segurança independente. Teste a recuperação com dados fictícios antes de confiar no cofre. Para a AWS opcional, use uma identidade de desenvolvimento de privilégio mínimo e separe contas, ambientes e equipes.
 
 ## Limites de confiança
 
 - Use seu próprio usuário do sistema, bloqueio de tela, criptografia de disco e uma sessão temporária da AWS. Evite a conta raiz. O app confia no sistema operacional, nos binários instalados, nos perfis AWS e na integridade da pasta dos projetos.
-- A interface usa uma senha local de pelo menos 12 caracteres. O arquivo local contém um verificador Argon2id com salt aleatório. A janela bloqueia após cinco minutos sem atividade e limita tentativas incorretas. O verificador não criptografa o catálogo, não substitui o IAM e não restringe a CLI ou o MCP.
+- A interface e o terminal usam o mesmo verificador Argon2id com salt aleatório e senha de pelo menos 12 caracteres. A janela bloqueia após cinco minutos sem atividade e limita tentativas incorretas. A CLI exige autenticação interativa para gravações, aprovações, comparações e exportações. Metadados, pedidos de acesso e execuções já autorizadas continuam disponíveis. O bloqueio da janela não revoga essas permissões.
+- No [cofre local](docs/local.md), o sistema guarda a chave de criptografia. Outra aplicação com as mesmas permissões do usuário pode ter acesso ao chaveiro, aos arquivos ou à sessão AWS. Para agentes sem confiança, separe usuários e credenciais e restrinja o acesso ao sistema de arquivos. O protocolo MCP e o ambiente reduzido do processo não são uma sandbox.
 - O catálogo contém metadados potencialmente sensíveis, inclusive os argumentos exatos das tarefas. Nunca coloque tokens, senhas ou valores de ambiente nos nomes, caminhos ou argumentos. Proteja também cópias de segurança e manifestos.
 - O servidor MCP só pode executar uma tarefa fixa previamente aprovada. Se o agente possuir acesso independente ao terminal, ao perfil AWS ou aos arquivos do usuário, esses acessos continuam disponíveis fora do MCP.
-- Uma aprovação identifica caminho, argumentos, projeto e ambiente. Ela não atesta o conteúdo futuro dos scripts, binários ou dependências. Revise mudanças no código e revogue aprovações quando necessário. Uma tarefa autorizada recebe segredos no ambiente e pode encaminhá-los aos filhos, arquivos ou rede.
+- Cada autorização identifica o cofre, a revisão do projeto, o ambiente, os vínculos, a pasta, o programa, seu SHA-256 e os argumentos. O núcleo descarta confirmações alteradas, repetidas ou com mais de cinco minutos. As permissões duram de 1 a 1440 minutos, com 60 como padrão. Mudar uma chave mantém o vínculo e permite que a tarefa leia a nova versão na próxima execução. Mudar a pasta ou os vínculos invalida a aprovação.
+- A verificação do executável não cobre tudo o que ele carrega. Revise scripts, código do projeto, bibliotecas e dependências. O programa e seus filhos podem transmitir os valores. Revogar uma tarefa bloqueia novas execuções, sem retirar valores já entregues. No Linux, binários ELF são iniciados pelo descritor conferido. Scripts ainda dependem da integridade do caminho.
 - A demonstração fica disponível antes do desbloqueio. Não use nomes ou outros dados privados nela.
 
 ## Operações com valores reais
 
-- O aplicativo vincula cada cofre a um perfil, conta esperada, região e prefixo. O STS e o SSM recebem a mesma credencial temporária resolvida pelo SDK em cada operação. As permissões IAM são a barreira efetiva. Consulte [AWS e IAM](docs/aws.md).
+- O cofre local não faz chamadas à AWS. Cada espaço AWS fica vinculado a perfil, conta esperada, região e prefixo. O STS e o SSM recebem a mesma credencial resolvida pelo SDK em cada operação. As permissões IAM são a barreira efetiva. Consulte [AWS e IAM](docs/aws.md).
 - A listagem usa metadados. A leitura de valores acontece nas operações que os exigem, incluindo comparação, execução, exportação, restauração, verificação de escrita e conferência de conflitos na importação. Os valores passam pela memória dos componentes envolvidos. Não há garantia de limpeza de cópias feitas por bibliotecas, sistema operacional ou WebView.
 - Revelar e copiar pedem novamente a senha da janela. A revelação dura até 15 segundos e é ocultada ao perder o foco. O app tenta limpar uma cópia após 30 segundos ou ao bloquear e sair, se o conteúdo continuar igual. Outros gerenciadores podem guardar o histórico.
 - A exportação cria um arquivo novo em texto simples na pasta do projeto, com permissões `0600` em Unix. Mantenha-o fora do Git e de sincronizadores. A importação não apaga o arquivo original. Confira o formato de aspas e escapes do leitor de destino. Nunca execute um arquivo de variáveis como script.
-- A criação usa `Overwrite=false`. Para trocar uma chave, o app consulta a versão antes de escrever, preserva o identificador de KMS e verifica a versão gravada por releitura. O SSM não oferece uma operação atômica de comparação e troca. Evite edições simultâneas. Após falha, consulte o histórico antes de tentar novamente. Importações de várias chaves podem ser concluídas em parte.
+- A importação local grava o lote de valores em uma transação. O cadastro dos vínculos é uma etapa separada. Se essa etapa falhar, confira as chaves já gravadas e refaça a prévia.
+- No SSM, a criação usa `Overwrite=false`. Para trocar uma chave, o app consulta a versão antes de escrever, preserva o identificador de KMS e verifica a versão gravada por releitura. O SSM não oferece uma operação atômica de comparação e troca. Evite edições simultâneas. Após falha, consulte o histórico antes de tentar novamente. Importações de várias chaves podem ser concluídas em parte.
 - Restaurar cria outra versão do parâmetro. A validade da credencial depende de quem a emitiu. Se houver suspeita de exposição, revogue-a na origem, emita uma substituta e reinicie os consumidores. O aviso de 90 dias é apenas um lembrete.
-- A atividade é local e pode ser alterada pelo usuário do sistema. Use os controles de auditoria da conta AWS para investigação independente.
+- A atividade guarda os últimos 200 eventos por cofre e pode ser alterada pelo usuário do sistema. Use os controles de auditoria da conta AWS para investigação independente.
+
+## Distribuição
+
+O fluxo `checks.yml` fixa as ações por commit, consulta npm e RustSec e testa a integração com um chaveiro descartável. Para uma tag de versão `v*` compatível com o pacote, o fluxo prepara os arquivos Linux e um job separado assina as atestações de procedência pelo GitHub Actions. O fluxo não publica uma release automaticamente. Um build feito na sua máquina não recebe essa atestação.
+
+Para um pacote distribuído com atestação, confira o arquivo e a tag esperada pelo GitHub CLI. Substitua os campos pelos da versão que baixou.
+
+```sh
+gh attestation verify ARQUIVO --repo DanielMendesSensei/VaultCenter --source-ref refs/tags/vVERSAO --signer-workflow DanielMendesSensei/VaultCenter/.github/workflows/checks.yml
+```
+
+Compare o commit atestado com a revisão que pretende instalar. Um checksum isolado confirma a integridade da cópia, sem identificar quem a produziu.
 
 ## Comunicar problemas
 

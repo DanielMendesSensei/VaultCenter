@@ -63,6 +63,8 @@ async fn fixture(responses: Vec<Value>) -> (Provider, JoinHandle<Vec<(String, Va
         region: "us-east-1".into(),
         prefix: "/app/".into(),
         demo: false,
+        local: false,
+        kms_key_id: None,
     };
     (
         Provider {
@@ -80,6 +82,22 @@ fn response(version: i64) -> Value {
 
 fn metadata() -> Value {
     json!({"Parameters":[{"Name":PATH,"Version":3,"Type":"SecureString","Tier":"Advanced","KeyId":"alias/custom"}]})
+}
+
+#[tokio::test]
+async fn kms_requirement_pins_new_writes_and_rejects_a_conflicting_rotation() {
+    const KEY: &str = "arn:aws:kms:us-east-1:111122223333:key/12341234-abcd-1234-1234-123412341234";
+    assert!(validate_kms(KEY, "us-east-1", "111122223333").is_ok());
+    assert!(validate_kms(KEY, "us-west-2", "111122223333").is_err());
+    assert!(validate_kms(KEY, "us-east-1", "444455556666").is_err());
+    assert!(validate_kms("alias/aws/ssm", "us-east-1", "111122223333").is_err());
+    let (mut provider, calls) = fixture(vec![json!({"Version":1}), response(1), metadata()]).await;
+    provider.ws.kms_key_id = Some(KEY.into());
+    assert_eq!(provider.put(PATH, "artificial", 0).await.unwrap(), 1);
+    assert!(provider.put(PATH, "artificial", 3).await.is_err());
+    let calls = calls.await.unwrap();
+    assert_eq!(calls[0].1["KeyId"], KEY);
+    assert_eq!(calls[2].0, "DescribeParameters");
 }
 
 #[tokio::test]

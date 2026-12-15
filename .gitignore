@@ -28,6 +28,10 @@ node_modules/
 *.env
 *.pfx
 *.credentials
+*.vcbackup
+*.vaultcenter
+*.vcbak
+*.vcbackup.*
 .aws/
 /.serena/
 /.idea/

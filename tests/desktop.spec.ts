@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 // Only the browser-to-Rust boundary is simulated. No AWS login, disk access,
 // OS clipboard, real credentials or subprocesses are needed for this suite.
-type Scenario = 'first' | 'locked' | 'ready' | 'offline' | 'empty' | 'expired'
+type Scenario = 'first' | 'locked' | 'ready' | 'offline' | 'empty' | 'expired' | 'keyring' | 'missing' | 'legacy' | 'grants'
 
 declare global {
   interface Window { simulatedCalls: string[] }
@@ -10,19 +10,24 @@ declare global {
 
 async function open(page: Page, scenario: Scenario) {
   await page.addInitScript(mode => {
+    const local = {workspace:mode === 'legacy' ? 'local-1' : 'local',local:true,profile:'',prefix:'/local/',region:'',account:'',demo:false}
     const demo = {workspace:'demo',profile:'demo',prefix:'/demo/',account:'000000000000',region:'us-east-1',demo:true}
     const personal = {workspace:'personal',profile:'example',prefix:'/personal',account:'000000000001',region:'us-east-1',demo:false}
     const second = {...personal,workspace:'second',prefix:'/second',account:'000000000002'}
     const path = '/demo/shared/openai'
     const projects = ['transcritor','capas'].map((project,index) => {
       const name = index ? 'IMAGE_PROVIDER_KEY' : 'OPENAI_API_KEY'
-      return {project,dir:'/demo/'+project,env:'dev',commands:[['simular']],bindings:{[name]:path},versions:{[name]:1}}
+      return {project,dir:'/demo/'+project,env:'dev',commands:[['simular']],bindings:{[name]:path},versions:{[name]:1},revision:'demo-'+index,grantExpiries:[0]}
     })
     let version = 1
     let first = mode === 'first'
     let locked = first || mode === 'locked'
     let offline = mode === 'offline'
-    const registered = first ? [] : [personal,second]
+    const registered = mode === 'missing' ? [personal] : first ? [local] : mode === 'legacy' ? [{...personal,workspace:'local'},local] : [local,personal,second]
+    const project = {project:'project',env:'dev',dir:'/example',revision:'rev-1',bindings:{FIRST:'/local/service',SECOND:'/local/other'},versions:{},grantExpiries:[] as number[],commands:[] as string[][]}
+    let unavailable = mode === 'keyring'
+    let empty = first || mode === 'empty'
+    let localPath = '/local/service'
     const calls: string[] = []
     const bridge = {
       invoke: async (cmd: string, {action,data}: {action:string; data:Record<string,unknown>}) => {
@@ -37,15 +42,44 @@ async function open(page: Page, scenario: Scenario) {
           case 'profiles': return ['example']
           case 'identify': return {account:personal.account}
           case 'workspaces': return registered
-          case 'addWorkspace': return data.demo ? demo : data
+          case 'addWorkspace':
+            if (data.demo) return demo
+            if (data.kmsKeyId !== 'arn:aws:kms:us-east-1:000000000001:key/11111111-2222-3333-4444-555555555555') throw 'Chave KMS inesperada'
+            return data
           case 'list': {
+            if (data.workspace === local.workspace) {
+              if (unavailable) { unavailable=false; throw 'Chaveiro bloqueado.' }
+              return empty ? [] : [{path:localPath,version,updated:1700000000}]
+            }
             if (offline) { offline=false; throw 'Confira a conexão com a AWS.' }
-            if (mode === 'empty') return []
             const selectedPath = data.workspace === 'demo' ? path : '/'+data.workspace+'/service'
             return [{path:selectedPath,version,updated:1700000000}]
           }
-          case 'projects': return data.workspace === 'demo' ? projects : []
+          case 'projects': return data.workspace === 'demo' ? projects : mode === 'grants' ? [project] : []
+          case 'backupLocal':
+          case 'recoverLocal':
+            if (data.workspace !== local.workspace || data.password !== 'example-local-password' || data.passphrase !== 'example-recovery-phrase' || data.file !== undefined) throw 'Cópia inesperada'
+            if ((action === 'recoverLocal') !== empty) throw 'O backup exige um cofre vazio para recuperação.'
+            empty=false
+            return {count:1}
+          case 'approve':
+            if (data.workspace !== local.workspace || data.password !== 'example-local-password' || data.revision !== project.revision || data.dir !== project.dir || data.ttlMinutes !== 15 || JSON.stringify(data.bindings) !== JSON.stringify(project.bindings) || JSON.stringify(data.command) !== '["pnpm","dev"]') throw 'Aprovação inesperada'
+            project.commands = [['pnpm','dev']]
+            project.grantExpiries = [Math.floor(Date.now()/1000)+900]
+            return {ok:true}
+          case 'chooseExport': return '/example/.env.local'
+          case 'export':
+            if (data.revision !== project.revision || data.password !== 'example-local-password' || data.file !== '/example/.env.local') throw 'Exportação inesperada'
+            return {count:2}
+          case 'compare':
+            if (data.password !== 'example-local-password') throw 'Comparação sem autenticação'
+            return {groups:[]}
           case 'save': {
+            if (data.workspace === local.workspace && data.path === '/local/shared/service' && data.expectedVersion === 0 && data.value === 'EXAMPLE_INPUT_FOR_TEST_ONLY') {
+              empty=false
+              localPath=data.path
+              return {version:1}
+            }
             if (data.workspace !== 'demo' || data.expectedVersion !== version || data.value !== 'demo') throw 'Troca inesperada'
             return {version:++version}
           }
@@ -111,7 +145,7 @@ test('first use, isolated demo, rotation and independent restarts', async ({page
   expect(invoked).not.toContain('setup')
 })
 
-test('setup checks the password twice and identifies the profile before connecting', async ({page}) => {
+test('setup opens a local vault and AWS is opt-in with an optional KMS key', async ({page}) => {
   await open(page,'first')
   await page.locator('[name=password]').fill('example-password-one')
   await page.locator('[name=confirm]').fill('example-password-two')
@@ -120,14 +154,26 @@ test('setup checks the password twice and identifies the profile before connecti
   expect(await calls(page)).not.toContain('setup')
   await page.locator('[name=confirm]').fill('example-password-one')
   await button(page,'Criar senha e continuar').click()
+  await expect(page.getByText('Seu cofre está vazio')).toBeVisible()
+  await expect(page.locator('.space-picker strong')).toHaveText('Cofre local')
+  expect(await calls(page)).not.toContain('profiles')
+  await button(page,'Escolher cofre').click()
+  await button(page,'Conectar AWS').click()
   await button(page,'Verificar conta').click()
   await expect(page.getByText(/verificada pelo perfil/)).toBeVisible()
   await layout(page)
   expect(await calls(page)).not.toContain('addWorkspace')
   await expect(page.getByPlaceholder('/projeto/dev')).toHaveValue('')
   await page.getByPlaceholder('/projeto/dev').fill('/personal')
+  const arn = page.getByPlaceholder('arn:aws:kms:…:key/…')
+  await arn.fill('arn:aws:kms:us-east-1:000000000002:key/11111111-2222-3333-4444-555555555555')
   await button(page,'Conectar cofre').click()
-  await expect(page.getByRole('heading',{name:'Chaves'})).toBeVisible()
+  await expect(page.getByText(/ARN completo de uma chave KMS/)).toBeVisible()
+  expect(await calls(page)).not.toContain('addWorkspace')
+  await arn.fill('arn:aws:kms:us-east-1:000000000001:key/11111111-2222-3333-4444-555555555555')
+  await button(page,'Conectar cofre').click()
+  await expect(page.locator('.space-picker strong')).toHaveText('example')
+  await expect(page.getByText('/example/service',{exact:true}).first()).toBeVisible()
 })
 
 test('a wrong password clears the input and leaves accounts hidden', async ({page}) => {
@@ -142,6 +188,8 @@ test('a wrong password clears the input and leaves accounts hidden', async ({pag
 
 test('a failed read can be retried and switching profiles clears the previous paths', async ({page}) => {
   await open(page,'offline')
+  await button(page,'Escolher cofre').click()
+  await page.getByRole('dialog').getByText('personal',{exact:true}).click()
   await expect(page.getByText(/Confira a conexão/)).toBeVisible()
   await button(page,'Tentar novamente').click()
   await expect(page.getByText('/personal/service',{exact:true}).first()).toBeVisible()
@@ -172,9 +220,125 @@ test('the import preview is opt-in and can reuse an equal value without writing'
   await page.locator('dialog input[type=checkbox]').last().check()
   await button(page,'Usar o caminho de FIRST_KEY').click()
   await expect(page.getByLabel('Destino de SECOND_KEY')).toHaveValue(await page.getByLabel('Destino de FIRST_KEY').inputValue())
+  await expect(page.getByLabel('Destino de SECOND_KEY')).toHaveValue('/local/project/dev/first_key')
+  await expect(page.getByText(/Cofre local neste dispositivo/)).toBeVisible()
   await layout(page)
   await button(page,'Cancelar').click()
   expect(await calls(page)).not.toContain('import')
+})
+
+test('keyring failure never silently selects a cloud account or shows an empty vault', async ({page}) => {
+  await open(page,'keyring')
+  await expect(page.getByText('Chaveiro bloqueado.')).toBeVisible()
+  await expect(button(page,'Renovar sessão')).toHaveCount(0)
+  await expect(button(page,'Importar .env')).toBeDisabled()
+  await expect(button(page,'Criar chave')).toHaveCount(0)
+  await button(page,'Tentar novamente').click()
+  await expect(page.getByText('Criptografada neste dispositivo')).toBeVisible()
+  expect(await calls(page)).not.toContain('profiles')
+})
+
+test('missing local configuration does not connect to a pre-existing AWS account', async ({page}) => {
+  await open(page,'missing')
+  await expect(page.getByText(/Não foi possível localizar o cofre local/)).toBeVisible()
+  expect(await calls(page)).not.toContain('list')
+})
+
+test('local mode uses the provider flag even when an earlier AWS account is called local', async ({page}) => {
+  await open(page,'legacy')
+  await expect(page.getByText('Criptografada neste dispositivo')).toBeVisible()
+  await button(page,'Escolher cofre').click()
+  await page.getByRole('dialog').getByText('local',{exact:true}).click()
+  await expect(page.getByText('SecureString')).toBeVisible()
+  await button(page,'Configurações').click()
+  await expect(button(page,'Criar backup')).toHaveCount(0)
+})
+
+test('create a local key offline without persisting its value in WebView storage', async ({page}) => {
+  await open(page,'empty')
+  await button(page,'Criar chave').click()
+  const path = page.locator('dialog input.mono')
+  await expect(path).toHaveValue('/local/')
+  await path.fill('/local/shared/service')
+  await page.locator('dialog input[name=secret]').fill('EXAMPLE_INPUT_FOR_TEST_ONLY')
+  await page.getByRole('dialog').getByRole('button',{name:'Criar chave'}).click()
+  await expect(page.locator('.key-head code')).toHaveText('/local/shared/service')
+  expect(await calls(page)).not.toContain('profiles')
+  expect(await page.evaluate(() => JSON.stringify([localStorage,sessionStorage,document.body.innerText]))).not.toContain('EXAMPLE_INPUT_FOR_TEST_ONLY')
+})
+
+test('encrypted backup requires a separate matching passphrase and a native file picker', async ({page}) => {
+  await open(page,'ready')
+  await button(page,'Configurações').click()
+  await expect(button(page,'Recuperar backup')).toBeDisabled()
+  await button(page,'Criar backup').click()
+  await layout(page)
+  await page.locator('dialog [name=password]').fill('example-local-password')
+  await page.locator('dialog [name=passphrase]').fill('example-local-password')
+  await page.locator('dialog [name=confirm]').fill('example-local-password')
+  await button(page,'Escolher destino').click()
+  await expect(page.getByRole('alert')).toHaveText('Escolha uma frase diferente da senha local.')
+  await page.locator('dialog [name=passphrase]').fill('example-recovery-phrase')
+  await button(page,'Escolher destino').click()
+  await expect(page.getByText(/não coincidem/)).toBeVisible()
+  expect(await calls(page)).not.toContain('backupLocal')
+  await page.locator('dialog [name=confirm]').fill('example-recovery-phrase')
+  await button(page,'Escolher destino').click()
+  await expect(page.getByText('Backup criptografado criado com 1 chave.')).toBeVisible()
+  expect(await page.evaluate(() => JSON.stringify([localStorage,sessionStorage,document.body.innerText]))).not.toContain('example-recovery-phrase')
+})
+
+test('recover an encrypted backup only into an empty local vault', async ({page}) => {
+  await open(page,'empty')
+  await button(page,'Recuperar backup').click()
+  await page.locator('dialog [name=password]').fill('example-local-password')
+  await page.locator('dialog [name=passphrase]').fill('example-recovery-phrase')
+  await button(page,'Escolher backup').click()
+  await expect(page.getByText('Cofre recuperado com 1 chave.')).toBeVisible()
+  await expect(page.locator('.key-head code')).toHaveText('/local/service')
+  await expect(button(page,'Recuperar backup')).toHaveCount(0)
+  expect(await calls(page)).not.toContain('profiles')
+})
+
+test('grant consent includes the displayed snapshot, password, argv and limited lifetime', async ({page}) => {
+  await open(page,'grants')
+  await button(page,'Projetos').click()
+  await button(page,'Autorizar').click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog.getByText('FIRST → /local/service')).toBeVisible()
+  await expect(dialog.getByText(/janela bloqueada/)).toBeVisible()
+  await page.getByPlaceholder('pnpm').fill('pnpm')
+  await button(page,'Adicionar argumento').click()
+  await page.getByLabel('Argumento 1').fill('dev')
+  const ttl = dialog.getByRole('spinbutton')
+  await expect(ttl).toHaveValue('60')
+  const submit = dialog.getByRole('button',{name:'Autorizar',exact:true})
+  await dialog.getByRole('checkbox').check()
+  await ttl.fill('15')
+  await expect(submit).toBeDisabled()
+  await dialog.getByRole('checkbox').check()
+  await page.locator('dialog [name=password]').fill('example-local-password')
+  await layout(page)
+  await submit.click()
+  await expect(page.getByText('Comando autorizado por 15 min.')).toBeVisible()
+  await expect(page.locator('.command small')).toContainText('Até')
+  await expect(button(page,'Executar')).toBeEnabled()
+})
+
+test('comparison and explicit plaintext export require the current password', async ({page}) => {
+  await open(page,'grants')
+  await button(page,'Projetos').click()
+  await button(page,'Comparar chaves').click()
+  await page.locator('dialog [name=password]').fill('example-local-password')
+  await button(page,'Comparar agora').click()
+  await expect(page.getByText(/Nenhum valor repetido/)).toBeVisible()
+  await page.getByRole('dialog').getByText('Fechar',{exact:true}).click()
+  await button(page,'Exportar .env').click()
+  await expect(page.getByText(/em texto simples/)).toBeVisible()
+  expect(await calls(page)).not.toContain('chooseExport')
+  await page.locator('dialog [name=password]').fill('example-local-password')
+  await button(page,'Escolher destino').click()
+  await expect(page.getByText(/exportada\(s\) em texto simples/)).toBeVisible()
 })
 
 for (const mode of ['ready','expired'] as const) {

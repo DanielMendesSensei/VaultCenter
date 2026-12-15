@@ -107,6 +107,14 @@
 .project-binding strong { display: block; font: 600 12px/1.6 ui-monospace, monospace; overflow-wrap: anywhere; }
 .project-binding svg, .command svg { color: var(--muted); }
 .command { padding: 7px 0; }
+.command small { display: block; margin-top: 3px; }
+.grant-scope { display: grid; gap: 5px; overflow-wrap: anywhere; }
+.grant-scope code { color: var(--ink); }
+.grant-form .grant-auth { align-items: center; }
+.grant-form .actions { border-top: 1px solid var(--line); padding-top: 14px; }
+.pair { align-items: start; }
+.check { overflow-wrap: anywhere; }
+.empty .row { justify-content: center; }
 .settings h2 { overflow-wrap: anywhere; }
 .settings dl { display: grid; gap: 10px; }
 .settings dl > div { display: grid; grid-template-columns: 105px minmax(0,1fr); }
@@ -141,6 +149,11 @@ td:first-child { color: var(--muted); font-size: 12px; }
   .key-head .primary { font-size: 12px; padding-inline: 10px; }
 }
 @media (max-height: 680px) {
+  dialog.wide { max-height: calc(100vh - 24px); padding-block: 17px; }
+  .grant-form { gap: 9px; }
+  .grant-form .actions { padding-top: 10px; }
+  .grant-form .notice { padding-block: 9px; }
+  .grant-form .grant-scope { gap: 3px; padding: 9px 12px; }
   .entrance { padding-block: 16px; gap: 14px; }
   .entry-main { gap: 10px; }
   .entry-main > form { gap: 11px; margin-top: 0; }

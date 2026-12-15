@@ -6,7 +6,7 @@ Use dados fictícios e uma pasta temporária para testar. Não anexe arquivos `.
 
 | Pasta | Responsabilidade |
 | --- | --- |
-| `core` | Perfis e SSM, vínculos, SQLite, importação, exportação e execução |
+| `core` | Chaveiro, criptografia, recuperação, SSM, vínculos, SQLite e execução |
 | `src-tauri` | Sessão desktop, confirmação nativa, área de transferência e permissões |
 | `src` | Interface React em português |
 | `cli` | Terminal, manifesto e servidor MCP via stdio |
@@ -28,6 +28,8 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 
 Se já houver Chromium local, defina `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` com o caminho do executável. Os testes Rust usam diretórios temporários e um servidor HTTP local para conferir o protocolo do SDK com valores artificiais. Os testes da interface cobrem os temas claro e escuro em duas dimensões. Nenhum teste automatizado precisa de uma conta AWS.
 
-Para testar a janela nativa com um catálogo descartável em Linux ou macOS, execute `VAULTCENTER_HOME="$(mktemp -d)" npm run desktop` e entre na demonstração. A mudança de pasta isola o catálogo e a senha local. Os perfis do sistema continuam disponíveis se você escolher conectar a AWS.
+Para testar a janela nativa com um catálogo descartável em Linux ou macOS, execute `VAULTCENTER_HOME="$(mktemp -d)" npm run desktop` e entre na demonstração. A mudança de pasta isola o catálogo e a senha local. O chaveiro e os perfis do usuário continuam disponíveis.
+
+No Linux, com GNOME Keyring, D-Bus e o módulo Python `pexpect` do sistema, rode `cargo build --locked -p vaultcenter` e `bash scripts/test-keyring.sh target/debug/vaultcenter`. O teste inicia uma sessão D-Bus e um diretório pessoal descartáveis, usa valores aleatórios, troca a versão de uma chave, aprova e revoga uma tarefa, testa a falha do chaveiro e restaura uma cópia em outra instalação. Rode sempre pelo script de shell.
 
 Envie um pull request com o problema, a mudança, o resultado dos testes e as limitações observadas. Para alterações de interface, inclua uma captura feita na demonstração. Preserve a separação entre metadados e valores em todos os canais de saída.

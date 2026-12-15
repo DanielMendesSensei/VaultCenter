@@ -58,6 +58,19 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
   return <label className="field"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
 }
 
+export function PasswordField({busy}: {busy: boolean}) {
+  return <Field label="Senha local">
+    <input data-focus name="password" type="password" autoComplete="off" required disabled={busy}/>
+  </Field>
+}
+
+export function takePassword(form: HTMLFormElement) {
+  const input = form.elements.namedItem('password') as HTMLInputElement
+  const password = input.value
+  input.value = ''
+  return password
+}
+
 export function Actions({ busy, label, close, disabled, children }: {
   busy: boolean; label: string; close: () => void; disabled?: boolean; children?: ReactNode
 }) {

@@ -23,6 +23,25 @@ pub struct Workspace {
     pub account: String,
     pub prefix: String,
     pub demo: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub local: bool,
+    #[serde(default, rename = "kmsKeyId", skip_serializing_if = "Option::is_none")]
+    pub kms_key_id: Option<String>,
+}
+
+impl Workspace {
+    pub(crate) fn offline(slug: String) -> Self {
+        Self {
+            workspace: slug,
+            profile: String::new(),
+            region: String::new(),
+            account: String::new(),
+            prefix: "/local/".into(),
+            demo: false,
+            local: true,
+            kms_key_id: None,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
@@ -38,7 +57,24 @@ pub struct Provider {
 }
 enum Backend {
     Demo,
+    Local(crate::local::Vault),
     Aws(Client),
+}
+
+pub(crate) fn validate_kms(arn: &str, region: &str, account: &str) -> Result<()> {
+    let partition = if region.starts_with("us-gov-") {
+        "aws-us-gov"
+    } else {
+        "aws"
+    };
+    let prefix = format!("arn:{partition}:kms:{region}:{account}:key/");
+    let key = arn.strip_prefix(&prefix).unwrap_or_default();
+    ensure!(
+        regex::Regex::new(r"^(?:[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}|mrk-[a-f0-9]{32})$")?
+            .is_match(key),
+        "Informe o ARN completo de uma chave KMS da conta e região selecionadas."
+    );
+    Ok(())
 }
 
 fn profile_valid(s: &str) -> bool {
@@ -197,8 +233,32 @@ pub async fn identify(profile: &str, region: &str) -> Result<String> {
 }
 
 fn demo_db() -> Result<Connection> {
-    let conn = Connection::open(crate::data_dir()?.join("demo.sqlite3"))?;
-    conn.busy_timeout(Duration::from_secs(4))?;
+    let dir = crate::data_dir()?;
+    // Only the 0.1 synthetic sample was created with the default Unix umask.
+    // Real catalogues always go through the strict checks without repairs.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::{MetadataExt, OpenOptionsExt, PermissionsExt};
+        let path = dir.join("demo.sqlite3");
+        if std::fs::symlink_metadata(&path).is_ok_and(|m| m.is_file() && m.mode() & 0o777 == 0o644)
+        {
+            let file = std::fs::OpenOptions::new()
+                .read(true)
+                .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+                .open(&path)?;
+            let md = file.metadata()?;
+            // SAFETY: geteuid accepts no arguments and is infallible.
+            ensure!(
+                md.is_file()
+                    && md.nlink() == 1
+                    && md.uid() == unsafe { libc::geteuid() }
+                    && md.mode() & 0o777 == 0o644,
+                "Banco de demonstração inseguro."
+            );
+            file.set_permissions(std::fs::Permissions::from_mode(0o600))?;
+        }
+    }
+    let conn = crate::store::private_connection(&dir, "demo.sqlite3")?;
     conn.execute_batch(
         "CREATE TABLE IF NOT EXISTS sample_versions (
         path TEXT, version INTEGER, updated INTEGER, PRIMARY KEY(path,version));
@@ -239,9 +299,27 @@ const SSM_ERROR: &str =
     "SSM indisponível. Confira a conexão, o perfil e a permissão para este parâmetro.";
 
 impl Provider {
+    pub(crate) fn import_local(&self, values: &crate::dotenv::Values) -> Result<usize> {
+        let Backend::Local(vault) = &self.backend else {
+            bail!("Cofre local obrigatório.")
+        };
+        vault.import(values)
+    }
+
     pub async fn new(w: &Workspace) -> Result<Self> {
         ensure!(w.demo == (w.workspace == "demo"), "Espaço inválido.");
-        let backend = if w.demo {
+        let backend = if w.local {
+            ensure!(
+                *w == Workspace::offline(w.workspace.clone()),
+                "Configuração local inválida."
+            );
+            let home = crate::data_dir()?;
+            Backend::Local(
+                tokio::task::spawn_blocking(move || crate::local::Vault::open(&home))
+                    .await
+                    .context("Não foi possível abrir o chaveiro do sistema.")??,
+            )
+        } else if w.demo {
             ensure!(
                 w.prefix.trim_end_matches('/') == "/demo",
                 "Prefixo de demonstração inválido."
@@ -252,6 +330,9 @@ impl Provider {
                 authorized(&w.prefix, &format!("{}/x", w.prefix.trim_end_matches('/'))),
                 "Prefixo inválido."
             );
+            if let Some(key) = &w.kms_key_id {
+                validate_kms(key, &w.region, &w.account)?;
+            }
             let (account, client) = session(&w.profile, &w.region).await?;
             ensure!(
                 account == w.account,
@@ -274,6 +355,9 @@ impl Provider {
     }
 
     pub async fn list(&self) -> Result<Vec<Meta>> {
+        if let Backend::Local(vault) = &self.backend {
+            return vault.list(None);
+        }
         let Backend::Aws(client) = &self.backend else {
             return demo_list(None);
         };
@@ -313,6 +397,9 @@ impl Provider {
 
     pub async fn history(&self, path: &str) -> Result<Vec<Meta>> {
         self.check(path)?;
+        if let Backend::Local(vault) = &self.backend {
+            return vault.list(Some(path));
+        }
         let Backend::Aws(client) = &self.backend else {
             return demo_list(Some(path));
         };
@@ -349,6 +436,9 @@ impl Provider {
         self.check(path)?;
         if let Some(v) = version {
             ensure!(v > 0, "Versão inválida.");
+        }
+        if let Backend::Local(vault) = &self.backend {
+            return vault.read(path, version);
         }
         let Backend::Aws(client) = &self.backend else {
             let versions = demo_list(Some(path))?;
@@ -392,6 +482,9 @@ impl Provider {
                 && !value.contains('\0'),
             "Informe um valor de 1 a 4096 bytes sem caracteres nulos."
         );
+        if let Backend::Local(vault) = &self.backend {
+            return vault.put(path, value, expected_version);
+        }
         let Backend::Aws(client) = &self.backend else {
             let mut db = demo_db()?;
             let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -415,7 +508,9 @@ impl Provider {
             .value(value)
             .overwrite(expected_version > 0);
         if expected_version == 0 {
-            req = req.tier(ParameterTier::Standard).key_id("alias/aws/ssm");
+            req = req
+                .tier(ParameterTier::Standard)
+                .key_id(self.ws.kms_key_id.as_deref().unwrap_or("alias/aws/ssm"));
         } else {
             // SSM has no compare-and-swap on PutParameter. Check just before the
             // call, retain the original KMS key and check the returned version.
@@ -434,6 +529,12 @@ impl Provider {
                 p.version() == expected_version && p.r#type() == Some(&ParameterType::SecureString),
                 STALE
             );
+            if let Some(key) = self.ws.kms_key_id.as_deref() {
+                ensure!(
+                    p.key_id() == Some(key),
+                    "A chave KMS do parâmetro difere da exigida pelo espaço."
+                );
+            }
             req = req
                 .key_id(
                     p.key_id()
@@ -497,6 +598,8 @@ mod tests {
             prefix: "/prod/".into(),
             profile: "".into(),
             demo: true,
+            local: false,
+            kms_key_id: None,
         };
         assert!(Provider::new(&w).await.is_err());
     }
