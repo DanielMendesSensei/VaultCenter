@@ -227,11 +227,20 @@ fn run(args: Cli) -> Result<u8> {
             .as_str()
             .context("Revisão do projeto indisponível.")?
             .to_owned();
+        let workspace = scope.workspace()?;
+        let spaces = rt.block_on(dispatch("workspaces", json!({})))?;
+        let prefix = spaces
+            .as_array()
+            .and_then(|items| items.iter().find(|item| item["workspace"] == workspace))
+            .filter(|item| item["demo"] == false)
+            .and_then(|item| item["prefix"].as_str())
+            .map(str::to_owned);
         let bound = Session {
             rt,
             scope,
             command,
             revision,
+            prefix,
         };
         mcp::serve(
             io::stdin().lock(),
@@ -520,6 +529,7 @@ struct Session {
     scope: Scope,
     command: Vec<String>,
     revision: String,
+    prefix: Option<String>,
 }
 
 impl mcp::BoundProject for Session {
@@ -569,6 +579,38 @@ impl mcp::BoundProject for Session {
         self.rt
             .block_on(request(&self.scope, name, Some(&self.revision)))
             .is_ok_and(|v| v["ok"] == true)
+    }
+
+    fn request_prefix(&self) -> Option<&str> {
+        self.prefix.as_deref()
+    }
+
+    fn propose_or_check(&mut self, request: mcp::Request<'_>) -> Option<Value> {
+        let mut data = self.scope.payload().ok()?;
+        let action = match request {
+            mcp::Request::Propose {
+                kind,
+                name,
+                reference,
+            } => {
+                data["revision"] = json!(self.revision);
+                data["kind"] = json!(kind);
+                if let Some(name) = name {
+                    data["name"] = json!(name);
+                }
+                if let Some(path) = reference {
+                    data["reference"] = json!(path);
+                }
+                "propose"
+            }
+            mcp::Request::Status(id) => {
+                // Query by UUID within the original scope even after the owner
+                // approves a binding. Never advance the session's revision.
+                data["id"] = json!(id);
+                "proposalStatus"
+            }
+        };
+        self.rt.block_on(dispatch(action, data)).ok()
     }
 }
 

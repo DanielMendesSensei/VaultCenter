@@ -299,11 +299,23 @@ const SSM_ERROR: &str =
     "SSM indisponível. Confira a conexão, o perfil e a permissão para este parâmetro.";
 
 impl Provider {
-    pub(crate) fn import_local(&self, values: &crate::dotenv::Values) -> Result<usize> {
+    #[cfg(test)]
+    pub(crate) fn test_local(dir: &std::path::Path) -> Result<Self> {
+        Ok(Self {
+            ws: Workspace::offline("local".into()),
+            backend: Backend::Local(crate::local::Vault::for_test(dir)?),
+        })
+    }
+
+    pub(crate) fn import_local(
+        &self,
+        values: &crate::dotenv::Values,
+        must_exist: &std::collections::BTreeSet<String>,
+    ) -> Result<usize> {
         let Backend::Local(vault) = &self.backend else {
             bail!("Cofre local obrigatório.")
         };
-        vault.import(values)
+        vault.import(values, must_exist)
     }
 
     pub async fn new(w: &Workspace) -> Result<Self> {

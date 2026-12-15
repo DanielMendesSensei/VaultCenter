@@ -13,6 +13,16 @@ O VaultCenter não tem certificação de segurança independente. Teste a recupe
 - A verificação do executável não cobre tudo o que ele carrega. Revise scripts, código do projeto, bibliotecas e dependências. O programa e seus filhos podem transmitir os valores. Revogar uma tarefa bloqueia novas execuções, sem retirar valores já entregues. No Linux, binários ELF são iniciados pelo descritor conferido. Scripts ainda dependem da integridade do caminho.
 - A demonstração fica disponível antes do desbloqueio. Não use nomes ou outros dados privados nela.
 
+## Pedidos da IA
+
+O [MCP](docs/agents.md) aceita pedidos de geração, cadastro, importação e vínculo para o projeto e o ambiente configurados. Nenhuma ferramenta aceita um valor secreto ou um arquivo como entrada. O cliente pode sugerir uma referência dentro do cofre. Trate os pedidos como propostas de origem não verificada. Confira cada destino na janela nativa, mesmo quando reconhecer o nome da variável.
+
+- A fila guarda metadados em SQLite, incluindo identificador, pasta, revisão, prazo, operação e referência sugerida. A consulta pelo MCP exige o identificador e o mesmo cofre, projeto e ambiente. O recibo de aprovação inclui somente os vínculos selecionados. As entradas deixam de estar disponíveis após 24 horas e são limpas no próximo acesso à fila. A atividade tem retenção separada.
+- A prévia e a aprovação exigem desbloqueio, senha e confirmação nativa. O núcleo confere a identidade da pasta e a revisão antes da gravação. A aprovação vale para um pedido. Recusar ou cancelar a confirmação não cria chaves. Ao cancelar, o pedido continua pendente até a recusa, aprovação ou expiração.
+- Uma importação exige a seleção de um arquivo dentro do projeto. O aplicativo confere em memória se o arquivo mudou desde a prévia. Ao autorizar a prévia local, você permite a comparação com até 60 chaves. A prévia na AWS só compara valores do arquivo. Na importação, o app confere conflitos nos caminhos selecionados e verifica os novos valores após a gravação.
+- O pedido não substitui chaves nem redireciona vínculos. Para evitar acesso indireto, o VaultCenter impede criar por esse fluxo um caminho ausente já referenciado por projetos do catálogo. Ele não conhece consumidores externos ao catálogo. Um vínculo autorizado poderá fornecer a chave ao projeto na próxima execução autorizada.
+- O pedido expira em 15 minutos se estiver pendente. Uma operação que já começou pode terminar depois do prazo. Após uma interrupção, o aplicativo não repete gravações por conta própria. Confira o cofre e os vínculos antes de fazer outro pedido.
+
 ## Operações com valores reais
 
 - O cofre local não faz chamadas à AWS. Cada espaço AWS fica vinculado a perfil, conta esperada, região e prefixo. O STS e o SSM recebem a mesma credencial resolvida pelo SDK em cada operação. As permissões IAM são a barreira efetiva. Consulte [AWS e IAM](docs/aws.md).
@@ -25,6 +35,8 @@ O VaultCenter não tem certificação de segurança independente. Teste a recupe
 - A atividade guarda os últimos 200 eventos por cofre e pode ser alterada pelo usuário do sistema. Use os controles de auditoria da conta AWS para investigação independente.
 
 ## Distribuição
+
+Na verificação local da versão 0.3.0 em 15/12/2026, o `cargo audit` leu três alertas de manutenção no `Cargo.lock` para `zbus_names`, `zvariant` e `zvariant_derive`. A árvore de dependências do build Linux x86-64 usa `dbus-secret-service` e exclui essas três bibliotecas. Confira novamente ao mudar de plataforma ou habilitar o backend assíncrono do chaveiro.
 
 O fluxo `checks.yml` fixa as ações por commit, consulta npm e RustSec e testa a integração com um chaveiro descartável. Para uma tag de versão `v*` compatível com o pacote, o fluxo prepara os arquivos Linux e um job separado assina as atestações de procedência pelo GitHub Actions. O fluxo não publica uma release automaticamente. Um build feito na sua máquina não recebe essa atestação.
 

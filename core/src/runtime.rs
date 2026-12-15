@@ -79,7 +79,7 @@ struct Handles {
     elf: bool,
 }
 
-fn directory_id(path: &str) -> Result<String> {
+pub(crate) fn directory_id(path: &str) -> Result<String> {
     let md = std::fs::metadata(path)?;
     #[cfg(unix)]
     {

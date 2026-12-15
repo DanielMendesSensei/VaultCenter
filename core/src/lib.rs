@@ -5,6 +5,7 @@ mod compare;
 mod dotenv;
 mod local;
 pub mod provider;
+mod requests;
 mod runtime;
 mod store;
 #[cfg(test)]
@@ -248,19 +249,31 @@ async fn import(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value>
     store.plan_import(&w.workspace, &mut p)?;
     check_bindings(w, &p.bindings)?;
     let provider = Provider::new(w).await?;
+    let total = import_values(store, w, &provider, &selected, &Default::default()).await?;
+    store
+        .bind(&w.workspace, &p, true)
+        .context("Chaves gravadas. Revise os vínculos antes de repetir a importação.")?;
     if w.local {
-        let total = provider.import_local(&selected)?;
-        store.bind(&w.workspace, &p, true).context(
-            "Chaves gravadas no cofre local. Revise os vínculos antes de repetir a importação.",
-        )?;
         store.record(&w.workspace, "importLocal", &p.project, true)?;
-        return Ok(json!({"imported": count, "created": total}));
+    }
+    Ok(json!({"imported": count, "created": total}))
+}
+
+async fn import_values(
+    store: &mut Store,
+    w: &Workspace,
+    provider: &Provider,
+    selected: &dotenv::Values,
+    must_exist: &std::collections::BTreeSet<String>,
+) -> Result<usize> {
+    if w.local {
+        return provider.import_local(selected, must_exist);
     }
     let meta = provider.list().await?;
     let mut new = Vec::new();
     // Check all conflicting paths before the first write. AWS does not
     // provide a transaction across multiple SSM parameters.
-    for (path, value) in &selected {
+    for (path, value) in selected {
         if let Some(remote) = meta.iter().find(|m| m.path == *path) {
             let current = provider.read(path, Some(remote.version)).await?;
             ensure!(
@@ -268,6 +281,10 @@ async fn import(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value>
                 "Já existe um valor diferente para {path}. Nada foi importado."
             );
         } else {
+            ensure!(
+                !must_exist.contains(path),
+                "Uma referência já vinculada está ausente. Revise o cofre antes de prosseguir."
+            );
             new.push((path, value));
         }
     }
@@ -279,8 +296,7 @@ async fn import(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value>
             bail!("Importação interrompida após {done} de {total} criações confirmadas. Confira a AWS e refaça a prévia. Os vínculos locais foram preservados.");
         }
     }
-    store.bind(&w.workspace, &p, true)?;
-    Ok(json!({"imported": count, "created": total}))
+    Ok(total)
 }
 
 fn review_command(store: &mut Store, w: &Workspace, data: &Value, approve: bool) -> Result<Value> {
@@ -443,6 +459,10 @@ async fn execute(
             Ok(json!({"ok":true}))
         }
         "run" => run(store, w, data).await,
+        "propose" | "proposalStatus" | "pendingRequests" | "requestReview" | "rejectRequest"
+        | "previewRequest" | "approveRequest" => {
+            requests::handle(store, w, action, data, secret).await
+        }
         "request" => {
             let _p = project(store, w, data)?;
             ensure!(

@@ -40,9 +40,18 @@ impl Sandbox {
         serde_json::from_slice(&out.stdout).unwrap()
     }
     fn mcp(&self, args: &[&str], input: String) -> Vec<Value> {
+        self.scoped_mcp("demo", "transcritor", args, input)
+    }
+    fn scoped_mcp(
+        &self,
+        workspace: &str,
+        project: &str,
+        args: &[&str],
+        input: String,
+    ) -> Vec<Value> {
         let mut child = self
             .cmd()
-            .args(["-w", "demo", "-p", "transcritor", "-e", "dev", "mcp"])
+            .args(["-w", workspace, "-p", project, "-e", "dev", "mcp"])
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -65,6 +74,8 @@ impl Sandbox {
             "simular",
             "sensitive",
             "super-private",
+            "/local/shared",
+            ".env.test",
         ] {
             assert!(!text.contains(unexpected), "MCP leaked a field");
         }
@@ -72,6 +83,139 @@ impl Sandbox {
             .map(|line| serde_json::from_str(line).unwrap())
             .collect()
     }
+}
+
+#[test]
+fn mcp_local_approval_inbox() {
+    // Provision a synthetic catalogue via the library in a separate process.
+    // Keep VAULTCENTER_HOME out of the parallel test runner's environment.
+    const FIXTURE: &str = "VAULTCENTER_TEST_INBOX_FIXTURE";
+    if let Some(dir) = std::env::var_os(FIXTURE) {
+        let dir = std::path::PathBuf::from(dir);
+        assert_eq!(
+            std::env::var_os("VAULTCENTER_HOME").unwrap(),
+            dir.join("data")
+        );
+        assert_eq!(
+            dir.canonicalize().unwrap(),
+            std::env::current_dir().unwrap()
+        );
+        assert!(dir.starts_with(std::env::temp_dir()));
+        let runtime = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap();
+        for project in ["editor", "other"] {
+            runtime
+                .block_on(vaultcenter_core::dispatch(
+                    "bind",
+                    json!({
+                        "workspace":"local","project":project,"env":"dev","dir":dir,"bindings":{}
+                    }),
+                ))
+                .unwrap();
+        }
+        return;
+    }
+    let s = Sandbox::new();
+    let dir = s.0.path();
+    assert!(Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", "mcp_local_approval_inbox"])
+        .env(FIXTURE, dir)
+        .env("VAULTCENTER_HOME", dir.join("data"))
+        .current_dir(dir)
+        .status()
+        .unwrap()
+        .success());
+
+    let local = |messages: String| s.scoped_mcp("local", "editor", &[], init() + &messages);
+    let list = line(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}));
+    let replies = local(
+        list + &call(3, "vaultcenter_generate", json!({"name":"JWT_SECRET"}))
+            + &call(4, "vaultcenter_save", json!({"name":"API_KEY"}))
+            + &call(5, "vaultcenter_import", json!({}))
+            + &call(
+                6,
+                "vaultcenter_bind",
+                json!({"name":"TOKEN","reference":"/local/shared/token"}),
+            )
+            + &call(7, "vaultcenter_bind", json!({"name":"OTHER_KEY"}))
+            + &call(8, "vaultcenter_generate", json!({"name":"JWT_SECRET"})),
+    );
+    assert_eq!(replies.len(), 8);
+    let tools = replies[1]["result"]["tools"].as_array().unwrap();
+    assert_eq!(tools.len(), 7);
+    for tool in tools {
+        let schema = &tool["inputSchema"];
+        assert_eq!(schema["additionalProperties"], false);
+        assert!(schema["properties"]
+            .as_object()
+            .unwrap()
+            .keys()
+            .all(|s| matches!(s.as_str(), "name" | "reference" | "id")));
+    }
+    for reply in &replies[2..] {
+        let body = &reply["result"]["structuredContent"];
+        assert_eq!(body["status"], "pending");
+        assert_eq!(body.as_object().unwrap().len(), 3);
+        assert_eq!(body["id"].as_str().unwrap().len(), 36);
+        assert!(body["expires"].as_u64().is_some());
+    }
+    let first = &replies[2]["result"]["structuredContent"];
+    assert_eq!(*first, replies[7]["result"]["structuredContent"]);
+    let status = call(9, "vaultcenter_request_status", json!({"id":first["id"]}));
+    assert_eq!(
+        local(status.clone())[1]["result"]["structuredContent"],
+        *first
+    );
+    assert_eq!(
+        s.scoped_mcp("local", "other", &[], init() + &status)[1]["result"]["isError"],
+        true
+    );
+
+    let mut unsafe_requests = line(json!({"jsonrpc":"2.0","method":"tools/call","params":{
+        "name":"vaultcenter_save","arguments":{"name":"IGNORED"}
+    }}));
+    for (tool, args) in [
+        ("save", json!({"name":"KEY","value":"super-private"})),
+        ("save", json!({"name":"KEY","workspace":"sensitive"})),
+        ("save", json!({"name":"KEY","project":"other"})),
+        ("generate", json!({"name":"KEY","env":"prod"})),
+        ("generate", json!({"name":"KEY","length":12})),
+        (
+            "generate",
+            json!({"name":"KEY","reference":"/local/shared/key"}),
+        ),
+        ("generate", json!({"name":"mixed_Case"})),
+        ("generate", json!({"name":"1KEY"})),
+        ("import", json!({"file":"/tmp/.env.test"})),
+        ("import", json!({"bindings":{}})),
+        ("bind", json!({"name":"TOKEN","reference":"/local/../x"})),
+        ("bind", json!({"name":"TOKEN","reference":"/other/token"})),
+        ("bind", json!({"name":"TOKEN","reference":null})),
+        ("request_status", json!({"id":"super-private"})),
+        (
+            "request_status",
+            json!({"id":first["id"],"project":"other"}),
+        ),
+        ("approve", json!({"id":first["id"]})),
+        ("reject", json!({"id":first["id"]})),
+        ("list", json!({})),
+        ("read", json!({"name":"KEY"})),
+    ] {
+        unsafe_requests += &call(10, &format!("vaultcenter_{tool}"), args);
+    }
+    let denied = local(unsafe_requests);
+    assert_eq!(denied.len(), 20);
+    assert!(denied[1..]
+        .iter()
+        .all(|reply| reply["error"]["code"] == -32602));
+    assert!(s
+        .json(&["projects"])
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|p| p["bindings"] == json!({})));
+    assert!(!s.json(&["audit"]).to_string().contains("IGNORED"));
 }
 
 fn line(msg: Value) -> String {

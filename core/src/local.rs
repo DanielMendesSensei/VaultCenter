@@ -292,7 +292,11 @@ impl Vault {
     }
 
     // Unlike SSM, the local provider can commit all selected values together.
-    pub(crate) fn import(&self, values: &Values) -> Result<usize> {
+    pub(crate) fn import(
+        &self,
+        values: &Values,
+        must_exist: &std::collections::BTreeSet<String>,
+    ) -> Result<usize> {
         let mut db = self.conn()?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
         let now = tx.query_row("SELECT unixepoch()", [], |r| r.get(0))?;
@@ -309,6 +313,10 @@ impl Vault {
                     "Já existe um valor diferente para {path}. Nada foi importado."
                 );
             } else {
+                ensure!(
+                    !must_exist.contains(path),
+                    "Uma referência já vinculada está ausente. Revise o cofre antes de prosseguir."
+                );
                 self.insert(&tx, path, 1, now, value.as_bytes())?;
                 created += 1;
             }

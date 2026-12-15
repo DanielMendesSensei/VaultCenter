@@ -13,6 +13,9 @@ use std::{
 };
 use uuid::Uuid;
 
+mod inbox;
+pub(crate) use inbox::Request;
+
 pub type Bindings = BTreeMap<String, String>;
 pub type Versions = BTreeMap<String, i64>;
 
@@ -209,6 +212,7 @@ impl Store {
             )?;
             tx.commit()?;
         }
+        inbox::install(&conn)?;
         Ok(Self { conn })
     }
 
@@ -365,7 +369,19 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let old = Self::read_project(&tx, slug, &p.project, &p.env)?;
+        inbox::ensure_idle(&tx, slug, p)?;
+        let bound = Self::write_project(&tx, slug, p, check_revision)?;
+        tx.commit()?;
+        Ok(bound)
+    }
+
+    fn write_project(
+        tx: &Connection,
+        slug: &str,
+        p: &Project,
+        check_revision: bool,
+    ) -> Result<Project> {
+        let old = Self::read_project(tx, slug, &p.project, &p.env)?;
         if check_revision {
             ensure!(old.as_ref().map(|v| v.revision.as_str()).unwrap_or_default() == p.revision,
                 "O projeto mudou durante a importação. Revise os parâmetros criados e repita a prévia.");
@@ -392,8 +408,7 @@ impl Store {
                 revision
             ],
         )?;
-        tx.commit()?;
-        self.project(slug, &p.project, &p.env)
+        Self::read_project(tx, slug, &p.project, &p.env)?.context("Projeto indisponível.")
     }
 
     fn scope(slug: &str, p: &Project) -> Result<String> {
@@ -526,6 +541,12 @@ impl Store {
 
     pub fn record(&self, slug: &str, action: &str, target: &str, ok: bool) -> Result<()> {
         let tx = self.conn.unchecked_transaction()?;
+        Self::record_in(&tx, slug, action, target, ok)?;
+        tx.commit()?;
+        Ok(())
+    }
+
+    fn record_in(tx: &Connection, slug: &str, action: &str, target: &str, ok: bool) -> Result<()> {
         tx.execute(
             "INSERT INTO events(workspace,time,action,target,ok) VALUES (?1,unixepoch(),?2,?3,?4)",
             params![slug, action, target, ok],
@@ -536,7 +557,6 @@ impl Store {
             [slug],
         )?;
         tx.execute("DELETE FROM scoped_grants WHERE expires <= unixepoch()", [])?;
-        tx.commit()?;
         Ok(())
     }
 

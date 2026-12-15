@@ -88,7 +88,11 @@ fn read(file: &Path) -> Result<(Values, [u8; 32])> {
 }
 
 pub fn preview(slug: &str, file: &str) -> Result<Value> {
-    let path = checked_file(file, None)?;
+    Ok(preview_in(slug, file, None)?.0)
+}
+
+pub(crate) fn preview_in(slug: &str, file: &str, dir: Option<&Path>) -> Result<(Value, Values)> {
+    let path = checked_file(file, dir)?;
     let (values, digest) = read(&path)?;
     let mut seen = HashMap::<&str, &str>::new();
     let mut result = Vec::with_capacity(values.len());
@@ -129,7 +133,7 @@ pub fn preview(slug: &str, file: &str) -> Result<Value> {
         }
     }
     pending.insert((slug.to_owned(), path), (Instant::now(), digest));
-    Ok(Value::Array(result))
+    Ok((Value::Array(result), values))
 }
 
 pub fn selected(slug: &str, file: &str, dir: &str, bindings: &Bindings) -> Result<Values> {

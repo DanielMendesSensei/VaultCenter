@@ -55,7 +55,18 @@ vaultcenter -w demo -p transcritor -e dev doctor
 vaultcenter -w demo -p transcritor -e dev run -- simular
 ```
 
-A [CLI](docs/cli.md) também cria um `vault.toml` com referências portáveis. O [servidor MCP](docs/agents.md) oferece diagnóstico, pedidos de acesso e a execução opcional de uma única tarefa configurada pelo dono, sem retornar os valores nem a saída do programa.
+A [CLI](docs/cli.md) também cria um `vault.toml` com referências portáveis. Para conectar uma IA, [configure o MCP de um projeto e ambiente](docs/agents.md). O servidor oferece diagnóstico e, se você habilitar, a execução de uma tarefa fixa já autorizada.
+
+### Pedidos da IA
+
+Experimente pedir “Gere uma `JWT_SECRET` para este projeto pelo VaultCenter e aguarde minha aprovação”. Abra **Pedidos da IA** no cofre correspondente e confira o projeto, a pasta, o ambiente e o destino. O pedido expira em 15 minutos. Para aprovar, informe sua senha local e confirme na janela do sistema.
+
+- **Gerar** cria um segredo aleatório de 256 bits dentro do VaultCenter.
+- **Salvar** abre um campo protegido para uma credencial que você já possui. Cole o valor só no aplicativo.
+- **Importar** permite escolher um `.env` do projeto, revisar nomes e reaproveitar chaves iguais. Você decide quais variáveis entram.
+- **Vincular** permite selecionar uma chave já guardada ou confirmar uma referência sugerida.
+
+A IA consulta o resultado por identificador. Só os nomes e as referências aprovadas entram no recibo. A prévia do arquivo permanece no app. A mudança de vínculos invalida as autorizações de comandos desse ambiente. Reinicie a sessão MCP para usar a nova revisão.
 
 ## Onde ficam os dados
 

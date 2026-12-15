@@ -12,6 +12,8 @@ use tauri::Manager;
 use vaultcenter_core::{access, provider};
 use zeroize::Zeroizing;
 
+mod requests;
+
 const IDLE: Duration = Duration::from_secs(300);
 const LOCKED: &str = "VaultCenter bloqueado.";
 
@@ -33,9 +35,12 @@ impl Session {
         self.generation = self.generation.wrapping_add(1);
     }
 
-    fn authorize(&mut self) -> Result<u64> {
+    fn authorize(&mut self, action: &str) -> Result<u64> {
         ensure!(self.open(), LOCKED);
-        self.last = Some(Instant::now());
+        // The inbox refreshes in the background. No poll is user activity.
+        if action != "pendingRequests" {
+            self.last = Some(Instant::now());
+        }
         Ok(self.generation)
     }
 
@@ -56,6 +61,11 @@ impl Session {
         }
         self.failures = 0;
         self.retry_at = None;
+        if !self.open() {
+            // An expired native dialog must stay invalid after unlocking,
+            // even if the WebView never asked for session status in between.
+            self.generation = self.generation.wrapping_add(1);
+        }
         self.last = Some(Instant::now());
         Ok(())
     }
@@ -146,7 +156,15 @@ fn demo_action(action: &str, data: &Value) -> bool {
 fn reauthentication_required(action: &str) -> bool {
     matches!(
         action,
-        "copy" | "reveal" | "export" | "approve" | "compare" | "backupLocal" | "recoverLocal"
+        "copy"
+            | "reveal"
+            | "export"
+            | "approve"
+            | "compare"
+            | "backupLocal"
+            | "recoverLocal"
+            | "previewRequest"
+            | "approveRequest"
     )
 }
 
@@ -295,6 +313,18 @@ async fn confirm(message: String) -> Result<()> {
 }
 
 async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
+    // A rejected password, cancellation or lock must also wipe the value.
+    let request_value = if action == "approveRequest" {
+        data.as_object_mut()
+            .and_then(|obj| obj.remove("value"))
+            .map(|v| match v {
+                Value::String(s) => Ok(Zeroizing::new(s)),
+                _ => bail!("Valor inválido."),
+            })
+            .transpose()?
+    } else {
+        None
+    };
     let password = Zeroizing::new(match data.get_mut("password").map(Value::take) {
         Some(Value::String(value)) => value,
         _ => String::new(),
@@ -332,7 +362,7 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
         }
         return vaultcenter_core::dispatch(action, data).await;
     }
-    let ticket = gate.session()?.authorize()?;
+    let ticket = gate.session()?.authorize(action)?;
     if action == "activity" {
         return Ok(json!({"locked":false}));
     }
@@ -352,6 +382,12 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
     }
     if action == "approve" {
         data = reviewed(&data).await?;
+    }
+    if matches!(
+        action,
+        "pendingRequests" | "rejectRequest" | "previewRequest" | "approveRequest"
+    ) {
+        return requests::handle(&gate, ticket, action, data, request_value).await;
     }
     if archive {
         let dialog = AsyncFileDialog::new().add_filter("Cópia do VaultCenter", &["vcbackup"]);
@@ -395,16 +431,15 @@ async fn handle(gate: Gate, action: &str, mut data: Value) -> Result<Value> {
             Ok(json!({"account":account}))
         }
         "chooseDir" | "chooseFile" | "chooseExport" => {
-            let dialog = AsyncFileDialog::new();
+            let dialog = match (action, data["dir"].as_str()) {
+                ("chooseFile" | "chooseExport", Some(dir)) if !dir.is_empty() => {
+                    AsyncFileDialog::new().set_directory(dir)
+                }
+                _ => AsyncFileDialog::new(),
+            };
             let picked = match action {
                 "chooseDir" => dialog.pick_folder().await,
-                "chooseExport" => {
-                    let dialog = match data["dir"].as_str() {
-                        Some(dir) if !dir.is_empty() => dialog.set_directory(dir),
-                        _ => dialog,
-                    };
-                    dialog.set_file_name(".env.local").save_file().await
-                }
+                "chooseExport" => dialog.set_file_name(".env.local").save_file().await,
                 _ => dialog.pick_file().await,
             };
             gate.verify(ticket)?;
@@ -471,21 +506,44 @@ mod tests {
         let folder = tempfile::tempdir().unwrap();
         let file = folder.path().join("local.phc");
         let mut s = Session::default();
-        assert!(s.authorize().is_err());
+        assert!(s.authorize("activity").is_err());
         s.authenticate(&file, "temporary password", true).unwrap();
         assert!(!fs::read_to_string(&file)
             .unwrap()
             .contains("temporary password"));
         assert!(s.authenticate(&file, "temporary password", true).is_err());
-        let t = s.authorize().unwrap();
+        let t = s.authorize("activity").unwrap();
         s.lock();
         assert!(s.generation != t);
         assert!(s.authenticate(&file, "incorrect", false).is_err());
         assert!(s.authenticate(&file, "temporary password", false).is_err());
         s.retry_at = None;
         s.authenticate(&file, "temporary password", false).unwrap();
+        let old_dialog = s.authorize("approveRequest").unwrap();
         s.last = Some(Instant::now() - IDLE);
-        assert!(s.authorize().is_err());
+        assert!(s.authorize("activity").is_err());
+        s.authenticate(&file, "temporary password", false).unwrap();
+        assert_ne!(s.generation, old_dialog);
+    }
+
+    #[test]
+    fn inbox_polling_cannot_extend_a_session_or_revive_a_locked_ticket() {
+        let gate = Gate::default();
+        let before = Instant::now() - IDLE / 2;
+        let ticket = {
+            let mut session = gate.session().unwrap();
+            assert!(session.authorize("pendingRequests").is_err());
+            session.last = Some(before);
+            let ticket = session.authorize("pendingRequests").unwrap();
+            assert_eq!(session.last, Some(before));
+            ticket
+        };
+        gate.verify(ticket).unwrap();
+        gate.lock();
+        assert!(gate.verify(ticket).is_err());
+        let mut session = gate.session().unwrap();
+        session.last = Some(Instant::now() - IDLE);
+        assert!(session.authorize("pendingRequests").is_err());
     }
     #[test]
     fn demo_cannot_read_files_or_call_real_accounts() {
@@ -503,6 +561,13 @@ mod tests {
             "backupLocal",
             "recoverLocal",
             "review",
+            "pendingRequests",
+            "rejectRequest",
+            "approveRequest",
+            "previewRequest",
+            "requestReview",
+            "propose",
+            "proposalStatus",
         ] {
             assert!(!demo_action(name, &json!({"workspace":"demo"})));
         }
@@ -539,6 +604,8 @@ mod tests {
             "backupLocal",
             "recoverLocal",
             "compare",
+            "previewRequest",
+            "approveRequest",
         ] {
             assert!(reauthentication_required(action));
         }

@@ -1,5 +1,7 @@
-//! A deliberately small MCP stdio server. The client never picks a profile,
-//! folder, reference, environment, executable, argument or environment value.
+//! MCP over stdio. The owner pins the project and execution scope. Proposals
+//! may suggest references but only the desktop can approve a mutation.
+mod requests;
+pub use requests::Request;
 use serde_json::{json, Value};
 use std::io::{self, BufRead, Read, Write};
 
@@ -13,6 +15,9 @@ pub trait BoundProject {
     fn run(&mut self) -> Option<bool>;
     /// Append a name-only request to the local audit, without granting access.
     fn request(&mut self, name: &str) -> bool;
+    /// An absent prefix disables the approval inbox entirely (demo).
+    fn request_prefix(&self) -> Option<&str>;
+    fn propose_or_check(&mut self, request: Request<'_>) -> Option<Value>;
 }
 
 pub struct Report {
@@ -47,7 +52,7 @@ fn tool_result(id: &Value, value: Value, failed: bool) -> Value {
     )
 }
 
-fn tools(can_run: bool) -> Value {
+fn tools(can_run: bool, can_propose: bool) -> Value {
     let no_args = json!({"type":"object","properties":{},"additionalProperties":false});
     let mut available = vec![
         json!({
@@ -63,6 +68,9 @@ fn tools(can_run: bool) -> Value {
             "annotations":{"readOnlyHint":false,"destructiveHint":false,"openWorldHint":false}
         }),
     ];
+    if can_propose {
+        available.extend(requests::tools());
+    }
     if can_run {
         available.push(json!({
             "name":"vaultcenter_run",
@@ -111,19 +119,28 @@ fn call(id: &Value, params: &Value, can_run: bool, project: &mut impl BoundProje
             let Some(name) = args.get("name").and_then(Value::as_str) else {
                 return bad();
             };
-            if name.is_empty()
-                || name.len() > 128
-                || name.starts_with(|c: char| c.is_ascii_digit())
-                || !name
-                    .bytes()
-                    .all(|c| c.is_ascii_uppercase() || c.is_ascii_digit() || c == b'_')
-            {
+            if !requests::valid_name(name) {
                 return bad();
             }
             let ok = project.request(name);
             tool_result(id, json!({"recorded":ok,"granted":false}), !ok)
         }
-        _ => bad(),
+        Some(tool) => {
+            let Some(request) = project
+                .request_prefix()
+                .and_then(|prefix| Request::parse(tool, args, prefix))
+            else {
+                return bad();
+            };
+            let receipt = project
+                .propose_or_check(request)
+                .and_then(|raw| request.receipt(&raw, project.request_prefix()?));
+            match receipt {
+                Some(value) => tool_result(id, value, false),
+                None => tool_result(id, json!({"ok":false,"error":"request_unavailable"}), true),
+            }
+        }
+        None => bad(),
     }
 }
 
@@ -167,7 +184,7 @@ fn dispatch(
         }
         "ping" => response(id, json!({})),
         _ if *state != State::Ready => error(id, -32002, "Inicialização incompleta."),
-        "tools/list" => response(id, tools(can_run)),
+        "tools/list" => response(id, tools(can_run, project.request_prefix().is_some())),
         "tools/call" => call(id, &msg["params"], can_run, project),
         _ => error(id, -32601, "Método desconhecido."),
     })

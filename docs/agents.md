@@ -1,6 +1,50 @@
 # VaultCenter para agentes via MCP
 
-O servidor fala [MCP por stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). O dono fixa o espaço, o projeto, o ambiente e, se necessário, uma única tarefa na configuração do cliente. A porta de entrada do agente não aceita comandos, argumentos, arquivos, perfis ou caminhos de parâmetros.
+O servidor fala [MCP por stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Você fixa o espaço, o projeto, o ambiente e, se necessário, uma única tarefa na configuração do cliente. A IA pode pedir mudanças nos vínculos. A aprovação acontece no aplicativo. Nunca envie uma credencial pelo chat.
+
+## Conectar um projeto local
+
+Cadastre o projeto e o ambiente no aplicativo ou rode `vaultcenter -p editor -e dev init` na pasta do projeto. Configure o cliente MCP com o caminho absoluto do binário instalado. O exemplo usa o cofre local padrão, sem acesso a uma tarefa.
+
+```json
+{
+  "mcpServers": {
+    "vaultcenter-editor": {
+      "command": "/opt/tools/vaultcenter",
+      "args": ["-p", "editor", "-e", "dev", "mcp"]
+    }
+  }
+}
+```
+
+Use o mesmo usuário e diretório de dados do aplicativo. Para um espaço AWS já cadastrado, inclua `"-w", "equipe"` antes de `"-p"`. Crie uma configuração por projeto e ambiente.
+
+## Aprovar um pedido
+
+Por exemplo, peça à IA para gerar `JWT_SECRET` pelo VaultCenter e aguardar sua aprovação. Para uma credencial emitida por outro serviço, peça que ela solicite o cadastro da variável pelo nome.
+
+1. A IA recebe um identificador, o estado do pedido e um prazo em segundos Unix. A solicitação pode chegar com o aplicativo fechado.
+2. Abra o espaço correspondente no aplicativo, entre em **Pedidos da IA** e confira a ação, o projeto, a pasta, o ambiente e os vínculos. Para recusar, use **Recusar**.
+3. Para salvar uma credencial externa, digite o valor no campo protegido do app. Para importar, escolha um arquivo dentro do projeto e selecione as variáveis na prévia. Para vincular, escolha uma chave existente ou confira a referência sugerida.
+4. Revise o destino e confirme a aprovação com sua senha e o diálogo do sistema. A IA pode consultar o recibo pelo identificador. Só a consulta de um pedido aprovado inclui os nomes e caminhos dos vínculos autorizados.
+
+| Ferramenta | Entrada de exemplo | Efeito após aprovação |
+| --- | --- | --- |
+| `vaultcenter_generate` | `{"name":"JWT_SECRET"}` | Gera 32 bytes aleatórios no VaultCenter, salva como 64 caracteres hexadecimais e vincula a variável. |
+| `vaultcenter_save` | `{"name":"MODEL_KEY"}` | Salva e vincula o valor informado por você no app. |
+| `vaultcenter_import` | `{}` | Importa e vincula a seleção feita no app. O agente não informa o caminho do arquivo nem recebe a prévia. |
+| `vaultcenter_bind` | `{"name":"API_KEY"}` | Vincula uma chave do mesmo espaço. A IA pode sugerir uma referência conhecida, por exemplo `{"name":"API_KEY","reference":"/local/shared/api"}`. |
+| `vaultcenter_request_status` | `{"id":"44444444-3333-4222-a111-000000000000"}` | Consulta o pedido no mesmo espaço, projeto e ambiente. Não aprova nem renova o pedido. |
+
+Para gerar, salvar ou vincular uma chave, escolha um nome de variável ainda livre no ambiente. A importação preserva os vínculos existentes e permite reutilizar referências com o mesmo valor. No cofre local, a prévia compara até 60 chaves para sugerir duplicatas. No espaço AWS, a prévia não percorre o cofre à procura de valores iguais.
+
+Na tela abaixo, a primeira variável reutiliza uma chave existente, a segunda cria uma chave e a terceira fica fora da importação. O cliente MCP só recebe os dois vínculos escolhidos depois da aprovação.
+
+![Prévia da importação no aplicativo com um projeto fictício e valores ocultos](pedidos-da-ia.png)
+
+O pedido pode estar pendente (`pending`), em execução (`processing`), aprovado (`approved`), recusado (`rejected`), expirado (`expired`), desatualizado (`stale`) ou com falha (`failed`). Pedidos pendentes expiram em 15 minutos. O limite é de 50 pedidos em aberto por espaço. O recibo fica disponível por até 24 horas após a criação. Se houver falha, confira o cofre antes de repetir a operação.
+
+Alterar vínculos revoga autorizações de comandos naquele ambiente. Reinicie o servidor MCP para trabalhar com a nova revisão. A sessão anterior ainda pode consultar o recibo pelo identificador. Os pedidos não permitem ler valores, aprovar, listar chaves, escolher arquivos ou gravar valores recebidos pelo protocolo.
 
 ## Testar com dados fictícios
 
@@ -17,15 +61,9 @@ Instale a [CLI](cli.md), execute `vaultcenter demo` uma vez e registre um servid
 }
 ```
 
-Peça ao agente para chamar `vaultcenter_status`. A demonstração começa com uma variável. Rode `vaultcenter -w demo save /demo/shared/openai --expected-version 1` em um perfil de demonstração novo para simular uma troca. O próximo diagnóstico identifica a referência desatualizada. `vaultcenter_run` atualiza a versão sintética.
+Peça ao agente para chamar `vaultcenter_status`. A demonstração começa com uma variável. Rode `vaultcenter -w demo save /demo/shared/openai --expected-version 1` em um perfil de demonstração novo para simular uma troca. O próximo diagnóstico identifica a referência desatualizada. `vaultcenter_run` atualiza a versão sintética. As cinco ferramentas da fila de aprovação só aparecem em espaços locais ou AWS.
 
-## Limitar o acesso
-
-Para uma conta real, comece sem a tarefa opcional, com os argumentos abaixo.
-
-```json
-["-w", "equipe", "-p", "editor", "-e", "dev", "mcp"]
-```
+## Outras ferramentas
 
 | Ferramenta | Entrada | Efeito |
 | --- | --- | --- |
@@ -33,7 +71,7 @@ Para uma conta real, comece sem a tarefa opcional, com os argumentos abaixo.
 | `vaultcenter_request_access` | `{"name":"MODEL_KEY"}` | Registra um pedido nominal na atividade local. Não concede acesso nem envia mensagens. |
 | `vaultcenter_run` | `{}` | Só aparece quando existe uma tarefa fixa na configuração. Retorna sucesso ou falha, sem saída do processo. |
 
-Use apenas identificadores como `MODEL_KEY` nas solicitações. O dono consulta os pedidos em `vaultcenter -w equipe audit` ou na atividade do aplicativo. Se aprovar, ele próprio usa `bind` ou `approve` na [CLI](cli.md) ou a interface desktop. O servidor não oferece leitura de valores, exportação, cadastro, comparação, edição ou autorização.
+Use identificadores como `MODEL_KEY` nas solicitações. A ferramenta antiga `vaultcenter_request_access` só cria um registro na atividade. Para pedir uma mudança com aprovação no aplicativo, use as ferramentas da fila.
 
 ## Vincular uma tarefa
 

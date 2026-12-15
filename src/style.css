@@ -129,6 +129,23 @@ td:first-child { color: var(--muted); font-size: 12px; }
 .toast { position: fixed; bottom: 20px; right: 25px; font-size: 13px; background: var(--ink); color: var(--paper); border-radius: 11px; box-shadow: 0 5px 24px #0001; padding: 7px 8px 7px 15px; z-index: 20; max-width: 460px; animation: appear .14s ease-out; }
 .toast .icon-button { color: inherit; }
 
+/* Agent requests */
+.request-count { margin-left: auto; min-width: 19px; padding: 2px 5px; border-radius: 10px; text-align: center; background: var(--tone); color: var(--paper); font-size: 11px; font-variant-numeric: tabular-nums; }
+.request-list article { padding: 17px 19px; gap: 12px; }
+.request-list article + article { border-top: 1px solid var(--line); }
+.request-list article > button, .request-form .between > button { flex: none; }
+.request-list h3 { margin-bottom: 5px; }
+.request-list h3 code { font-weight: 500; margin-left: 4px; }
+.request-list .small > .row { margin-left: 4px; }
+.request-link { display: flex; align-items: baseline; gap: 9px; color: var(--muted); }
+.request-link code:first-child { color: var(--ink); font-weight: 600; }
+.request-form { grid-template-columns: minmax(0,1fr); gap: 13px; }
+.request-form .grant-scope { font-size: 13px; }
+.request-import { max-height: min(32vh, 310px); overflow-y: auto; }
+.request-import .import-item { min-width: 0; padding: 9px 4px; }
+.request-import .import-item + .import-item { border-top: 1px solid var(--line); }
+.request-import .import-item > code { color: var(--tone); }
+
 @media (max-width: 1000px) {
   .shell { grid-template-columns: 184px minmax(0,1fr); }
   .side { padding-inline: 9px; }
@@ -147,6 +164,8 @@ td:first-child { color: var(--muted); font-size: 12px; }
   .branch .grow { overflow-wrap: anywhere; }
   .key-head { gap: 9px; }
   .key-head .primary { font-size: 12px; padding-inline: 10px; }
+  .request-list article { padding: 14px; gap: 8px; }
+  .side nav button { gap: 8px; }
 }
 @media (max-height: 680px) {
   dialog.wide { max-height: calc(100vh - 24px); padding-block: 17px; }
@@ -154,6 +173,8 @@ td:first-child { color: var(--muted); font-size: 12px; }
   .grant-form .actions { padding-top: 10px; }
   .grant-form .notice { padding-block: 9px; }
   .grant-form .grant-scope { gap: 3px; padding: 9px 12px; }
+  .request-form { gap: 10px; }
+  .request-form .grant-scope, .request-form .notice { padding-block: 8px; }
   .entrance { padding-block: 16px; gap: 14px; }
   .entry-main { gap: 10px; }
   .entry-main > form { gap: 11px; margin-top: 0; }

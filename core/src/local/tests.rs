@@ -6,6 +6,11 @@ use tempfile::TempDir;
 
 #[derive(Default)]
 struct Memory(Mutex<BTreeMap<String, Key>>);
+impl Vault {
+    pub(crate) fn for_test(dir: &Path) -> Result<Self> {
+        Self::with_store(dir, &Memory::default())
+    }
+}
 impl KeyStore for Memory {
     fn load(&self, id: &str, create: bool) -> Result<Key> {
         let mut keys = self.0.lock().unwrap();
@@ -117,11 +122,11 @@ fn local_import_is_all_or_nothing_even_on_a_late_conflict() -> Result<()> {
         (A.into(), Zeroizing::new(FIRST.into())),
         (B.into(), Zeroizing::new(FIRST.into())),
     ]);
-    assert!(vault.import(&incoming).is_err());
+    assert!(vault.import(&incoming, &Default::default()).is_err());
     assert!(vault.read(A, None).is_err());
     incoming.insert(B.into(), Zeroizing::new(SECOND.into()));
-    assert_eq!(vault.import(&incoming)?, 1);
-    assert_eq!(vault.import(&incoming)?, 0);
+    assert_eq!(vault.import(&incoming, &Default::default())?, 1);
+    assert_eq!(vault.import(&incoming, &Default::default())?, 0);
     Ok(())
 }
 

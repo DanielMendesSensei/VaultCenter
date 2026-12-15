@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Activity, ArrowLeft, Check, ChevronDown, CircleAlert, CirclePlay, Cloud, FileInput, Folder, KeyRound, LockKeyhole,
-  Archive, HardDrive, Plus, RefreshCw, RotateCcw, Settings2, ShieldCheck, X
+  Archive, HardDrive, Inbox, Plus, RefreshCw, RotateCcw, Settings2, ShieldCheck, X
 } from 'lucide-react'
 import { account, projectId, rpc, spaceTitle, useTask, type Audit, type Session, type Snapshot, type Workspace } from './api'
 import { Connect, Gate, type ThemeProps } from './auth'
 import { LocalBackup } from './backup'
 import { KeyView } from './keys'
 import { ImportForm, Projects } from './projects'
+import { Requests, useRequestInbox } from './requests'
 import { Brand, Empty, Loader, Modal, Notice, ThemeToggle, Trail, readableDate } from './ui'
 import './base.css'
 import './style.css'
@@ -16,6 +17,7 @@ import './style.css'
 const nav = [
   { id:'keys', label:'Chaves', icon:KeyRound },
   { id:'projects', label:'Projetos', icon:Folder },
+  { id:'requests', label:'Pedidos da IA', icon:Inbox },
   { id:'audit', label:'Atividade', icon:Activity },
   { id:'settings', label:'Configurações', icon:Settings2 },
 ] as const
@@ -28,6 +30,7 @@ const labels:Record<string,string> = {
   import:'Importação', importKey:'Importação de chave', export:'Exportação', approve:'Autorização de comando',
   revoke:'Revogação de comando', run:'Execução', request:'Pedido de acesso', doctor:'Verificação de projeto', compare:'Comparação de chaves',
   backupLocal:'Backup criptografado', recoverLocal:'Recuperação do cofre',
+  propose:'Pedido da IA', previewRequest:'Prévia de pedido', approveRequest:'Aprovação de pedido', rejectRequest:'Recusa de pedido',
 }
 
 function SpaceIcon({ws}: {ws:Workspace}) {
@@ -69,6 +72,7 @@ function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restrict
   const [connecting, setConnecting] = useState(false)
   const [error, setError] = useState('')
   const [refreshId, setRefreshId] = useState(0)
+  const inbox = useRequestInbox(ws, refreshId)
   const [toast, setToast] = useState<{text:string;failed:boolean}>()
   const seq = useRef(0)
 
@@ -120,8 +124,9 @@ function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restrict
         <ChevronDown size={14}/>
       </button>
       <nav aria-label="Menu principal">
-        {nav.map(({id,label,icon:Icon}) => <button key={id} aria-current={id === page ? 'page' : undefined} onClick={() => open(id)}>
+        {nav.filter(item => item.id !== 'requests' || !ws.demo).map(({id,label,icon:Icon}) => <button key={id} aria-current={id === page ? 'page' : undefined} onClick={() => open(id)}>
           <Icon size={17}/>{label}
+          {id === 'requests' && !!inbox.items?.length && <span className="request-count" aria-hidden="true">{inbox.items.length}</span>}
         </button>)}
       </nav>
       <div className="side-bottom">
@@ -153,9 +158,10 @@ function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restrict
               {aws && <button className="mini" onClick={() => setModal('login')}>Renovar sessão</button>}
             </div>
           </div>}
-          {(snapshot || !error || page === 'audit' || page === 'settings') &&
+          {(snapshot || !error || page === 'audit' || page === 'settings' || page === 'requests') &&
             (page === 'keys' ? <KeyView scope={scope} focusPath={focus} clearFocus={() => setFocus('')} openProject={p => open('projects',projectId(p))} recover={() => setModal('recover')} importEnv={() => setModal('import')}/> :
              page === 'projects' ? <Projects scope={scope} focus={focus} openKey={path => open('keys',path)}/> :
+             page === 'requests' ? <Requests scope={scope} inbox={inbox}/> :
              page === 'audit' ? <ActivityLog workspace={ws.workspace} refreshId={refreshId}/> :
              <>
                <div className="heading"><h1>Configurações</h1><small>Conexão e proteção de acesso</small></div>
