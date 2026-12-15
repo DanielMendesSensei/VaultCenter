@@ -51,7 +51,7 @@ O cliente recebe o identificador, o estado e o prazo. O cartão também mostra a
 
 ## Widget e revisão em lote
 
-O VaultCenter 0.5.0 inclui um [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) no servidor local. O recurso `ui://vaultcenter/review.html` usa o protocolo MCP Apps e aceita a ponte de widgets da OpenAI. Ele funciona sem servidor HTTP, túnel ou conta na nuvem. A exibição depende do cliente e da versão. A configuração local por `stdio` precisa estar no computador que tem o cofre. Ela não conecta um chat remoto ao computador.
+Desde a versão 0.5.0, o VaultCenter inclui um [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) no servidor local. O recurso `ui://vaultcenter/review.html` usa o protocolo MCP Apps e aceita a ponte de widgets da OpenAI. Ele funciona sem servidor HTTP, túnel ou conta na nuvem. A exibição depende do cliente e da versão. A configuração local por `stdio` precisa estar no computador que tem o cofre. Ela não conecta um chat remoto ao computador.
 
 ![Cartão de um pedido fictício com o botão Revisar neste computador](review-widget.png)
 
