@@ -33,6 +33,7 @@ const activityLabels = (): Record<string,string> => ({
   import:t('Importação'), importKey:t('Importação de chave'), export:t('Exportação'), approve:t('Autorização de comando'),
   revoke:t('Revogação de comando'), run:t('Execução'), request:t('Pedido de acesso'), doctor:t('Verificação de projeto'), compare:t('Comparação de chaves'),
   backupLocal:t('Backup criptografado'), recoverLocal:t('Recuperação do cofre'),
+  rotationPolicy:t('Política atualizada'), rotationRun:t('Rotacionar agora'), rotationList:t('Rotação e alertas'),
   propose:t('Pedido da IA'), previewRequest:t('Prévia de pedido'), approveRequest:t('Aprovação de pedido'), rejectRequest:t('Recusa de pedido'),
 })
 

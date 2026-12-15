@@ -2,6 +2,8 @@
 
 O binário `vaultcenter` usa o mesmo catálogo, senha e vínculos do desktop. Sem `-w`, o destino é o cofre local. Para operações protegidas, a senha é lida pelo terminal sem eco. O primeiro uso protegido permite configurar a senha. Metadados e a execução de tarefas com autorização vigente continuam disponíveis com a janela bloqueada.
 
+O pacote completo inclui dois programas opcionais. Use [`vaultcenter-rotate`](rotation.md) para processar políticas já aprovadas e gerenciar uma conta de serviço OpenAI. Use [`vaultcenter-session`](temporary.md) para autorizar uma tarefa com credenciais temporárias AWS. Nos pacotes RPM e DEB, esses programas ficam em `/usr/lib/vaultcenter/bin`.
+
 ## Cofre local
 
 Execute na pasta do projeto. A cópia inclui todas as versões das chaves locais. Escolha um arquivo novo fora do projeto.

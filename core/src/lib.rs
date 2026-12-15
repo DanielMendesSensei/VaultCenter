@@ -8,6 +8,8 @@ pub mod project_map;
 pub mod provider;
 mod requests;
 pub mod review_signal;
+pub mod temporary;
+pub use local::rotation;
 mod runtime;
 mod store;
 #[cfg(test)]
@@ -380,6 +382,9 @@ async fn run(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
     drop(values);
     store.launched(&p, &versions)?;
     let status = channel.wait(&mut child).await?;
+    if w.local {
+        store.checked_use(&p, &versions, status.success())?;
+    }
     Ok(json!({"code":status.code().unwrap_or(1)}))
 }
 
@@ -485,7 +490,7 @@ async fn execute(
 fn audit_target(action: &str, w: &Workspace, data: &Value) -> Option<String> {
     match action {
         "addWorkspace" | "compare" | "backupLocal" | "recoverLocal" => Some(w.workspace.clone()),
-        "history" | "save" | "restore" => {
+        "history" | "save" | "restore" | "rotationPolicy" | "rotationRun" => {
             let path = field(data, "path").ok()?;
             check_path(w, path).ok()?;
             Some(path.into())
@@ -556,7 +561,14 @@ async fn dispatch_at(home: &Path, action: &str, mut data: Value) -> Result<Value
         store.workspace(identifier(&data, "workspace")?)?
     };
     let target = audit_target(action, &w, &data);
-    let outcome = if matches!(action, "backupLocal" | "recoverLocal") {
+    let outcome = if matches!(action, "rotationList" | "rotationPolicy" | "rotationRun") {
+        ensure!(w.local && !w.demo, "Escolha o cofre local.");
+        let dir = home.to_owned();
+        let action = action.to_owned();
+        tokio::task::spawn_blocking(move || rotation::handle(&dir, &action, &data))
+            .await
+            .context("A operação no cofre foi interrompida.")?
+    } else if matches!(action, "backupLocal" | "recoverLocal") {
         ensure!(
             w.local,
             "A recuperação e o backup são exclusivos do cofre local."

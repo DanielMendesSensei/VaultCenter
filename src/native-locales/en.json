@@ -257,5 +257,16 @@
   "Abrir cópia criptografada": "Open an encrypted backup",
   "Não foi possível abrir o navegador padrão.": "Could not open the default browser.",
   "Link indisponível.": "Link unavailable.",
-  "A operação não foi concluída. Confira o cofre antes de tentar novamente.": "The operation did not complete. Check the vault before trying again."
+  "A operação não foi concluída. Confira o cofre antes de tentar novamente.": "The operation did not complete. Check the vault before trying again.",
+  "Alterar a política de rotação desta chave": "Change the rotation policy for this key",
+  "Gerar e verificar uma nova versão do segredo interno agora": "Generate and verify a new version of the internal secret now",
+  "Desativar": "Disable",
+  "Trocar automaticamente mesmo com a janela bloqueada. Reinicie os programas vinculados.": "Rotate automatically even while locked. Restart linked programs.",
+  "Somente lembrete": "Reminder only",
+  "Intervalo em dias": "Interval in days",
+  "Aviso em dias": "Warning in days",
+  "Vencimento (Unix)": "Expiry (Unix)",
+  "Política inválida. Revise a chave e os prazos.": "Invalid policy. Check the key and dates.",
+  "Rotação suspensa. Revise os vínculos e a versão atual.": "Rotation paused. Check bindings and the current version.",
+  "Esta chave é gerenciada pelo terminal.": "This key is managed in the terminal."
 }

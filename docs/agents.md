@@ -2,6 +2,8 @@
 
 O servidor fala [MCP por stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Você fixa o espaço, o projeto, o ambiente e, se necessário, uma única tarefa na configuração do cliente. A IA pode pedir mudanças nos vínculos. A aprovação acontece no aplicativo. Nunca envie uma credencial pelo chat.
 
+A [rotação](rotation.md) e as [sessões STS](temporary.md) exigem aprovação local fora do MCP. O agente não pode configurar agendamentos, emitir uma sessão AWS ou receber a chave administrativa. Uma tarefa previamente autorizada usa a versão vigente na próxima execução. Revise o programa e suas dependências antes de permitir esse acesso.
+
 ## Usar vários projetos locais com uma configuração
 
 Se o cliente inicia o processo MCP na pasta do projeto, registre um servidor com `vaultcenter mcp --project-map /caminho/absoluto/projetos.json`. Esse modo usa apenas o cofre local, no ambiente `dev`, sem execução de comandos. O servidor recusa `-w`, `-p`, outro ambiente e tarefas depois de `--`.
@@ -70,7 +72,7 @@ Desde a versão 0.5.0, o VaultCenter inclui um [MCP App](https://modelcontextpro
 - **ChatGPT Desktop e Codex** com suporte a [plugins locais](https://developers.openai.com/plugins/deploy/desktop-only) podem usar o pacote privado abaixo. Ele pede o projeto pelo Zenity a cada solicitação. Crie primeiro o mapa em `~/.config/vaultcenter/projects.json` com permissão `0600`. Compile os dois executáveis conforme o [guia de compilação](../README.md#compilar). No Linux, use um diretório novo, fora do repositório.
 
 ```sh
-market="$HOME/.local/share/vaultcenter-plugins-0.6.0"
+market="$HOME/.local/share/vaultcenter-plugins-0.7.0"
 bash scripts/package-widget.sh "$market"
 codex plugin marketplace add "$market"
 codex plugin add vaultcenter@vaultcenter-local

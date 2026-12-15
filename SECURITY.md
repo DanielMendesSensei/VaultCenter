@@ -14,6 +14,14 @@ O VaultCenter não tem certificação de segurança independente. Teste a recupe
 - A verificação do executável não cobre tudo o que ele carrega. Revise scripts, código do projeto, bibliotecas e dependências. O programa e seus filhos podem transmitir os valores. Revogar uma tarefa bloqueia novas execuções, sem retirar valores já entregues. No Linux, binários ELF são iniciados pelo descritor conferido. Scripts ainda dependem da integridade do caminho.
 - A demonstração fica disponível antes do desbloqueio. Não use nomes ou outros dados privados nela.
 
+## Rotação e sessões temporárias
+
+A [rotação](docs/rotation.md) continua com a janela bloqueada quando há autorização e acesso ao chaveiro. O cofre autentica a política, a versão e, para segredos internos, o conjunto de vínculos aprovado. Um nome elegível não comprova que o aplicativo aceita uma troca. Planeje reiniciar todos os consumidores. A idade local é calculada desde a última gravação no cofre, que pode ser posterior à emissão original.
+
+A integração opcional com a OpenAI guarda uma credencial administrativa criptografada fora das versões dos projetos e do backup portátil. Ela pode conceder acesso amplo à organização. Use o menor privilégio disponível e prefira identidades temporárias quando possível. As versões emitidas para o aplicativo entram no backup. Os registros de sucesso são locais e indicam a saída de um comando por projeto e ambiente. Não comprovam o uso correto de cada permissão ou a migração de processos independentes. Falhas com resultado remoto incerto exigem reconciliação no provedor.
+
+A [sessão AWS temporária](docs/temporary.md) herda permissões da identidade no IAM. O prefixo do Parameter Store não restringe a sessão entregue ao programa. O processo e seus descendentes podem copiar credenciais até o vencimento. Use uma função específica para a tarefa e revise o executável, o código carregado e os argumentos.
+
 ## Backup automático opcional
 
 Ao ativar a [série de backups no S3](docs/portable-s3.md), você autoriza um processo local a ler e criptografar o conteúdo de todo o cofre, inclusive versões anteriores, enquanto o chaveiro estiver disponível. A autorização é independente do MCP e fica ativa até a revogação. Um programa com acesso ao chaveiro e aos arquivos do usuário pode obter a chave derivada da série.
@@ -46,7 +54,7 @@ O [MCP](docs/agents.md) aceita pedidos de geração, cadastro, importação e v�
 
 ## Distribuição
 
-Na verificação local da versão 0.3.0 em 15/12/2026, o `cargo audit` leu três alertas de manutenção no `Cargo.lock` para `zbus_names`, `zvariant` e `zvariant_derive`. A árvore de dependências do build Linux x86-64 usa `dbus-secret-service` e exclui essas três bibliotecas. Confira novamente ao mudar de plataforma ou habilitar o backend assíncrono do chaveiro.
+Na verificação local da versão 0.7.0 em 15/12/2026, o `cargo audit` registrou três alertas de manutenção no `Cargo.lock` para `zbus_names`, `zvariant` e `zvariant_derive`. A árvore de dependências do build Linux x86-64 usa `dbus-secret-service` e exclui essas três bibliotecas. Confira novamente ao mudar de plataforma ou habilitar o backend assíncrono do chaveiro.
 
 Os pacotes oficiais são compilados e testados localmente. A publicação de uma tag ou de um pull request não dispara builds. O arquivo `SHA256SUMS` acompanha a distribuição para Linux. Baixe-o junto dos pacotes e execute `sha256sum --check --ignore-missing SHA256SUMS` na pasta dos downloads. Compare o nome e o resultado de cada arquivo baixado.
 

@@ -14,6 +14,25 @@ export type Workspace = {
 }
 export type Session = { locked: boolean; configured: boolean }
 export type Key = { path: string; version: number; updated: number }
+export type RotationRow = Key & {
+  mode: 'remind' | 'generate'
+  intervalDays: number
+  warnDays: number
+  expiresAt: number | null
+  dueAt: number
+  status: 'ok' | 'soon' | 'due' | 'expired' | 'blocked'
+  enabled: boolean
+  canGenerate: boolean
+  provider?: 'openai' | null
+  pendingRevocation?: boolean
+  events: {
+    time: number
+    action: 'enabled' | 'disabled' | 'rotated' | 'failed' | 'blocked' | 'updated' | 'verified' | 'revoked' | 'pending'
+    ok: boolean
+    fromVersion: number
+    toVersion: number
+  }[]
+}
 export type Project = {
   project: string
   revision: string

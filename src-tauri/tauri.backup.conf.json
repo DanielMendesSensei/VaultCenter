@@ -3,6 +3,17 @@
     "linux": {
       "deb": {
         "files": {
+          "/usr/lib/vaultcenter/bin/vaultcenter": "../target/release/vaultcenter",
+          "/usr/lib/vaultcenter/bin/vaultcenter-app": "../target/release/vaultcenter-app",
+          "/usr/lib/vaultcenter/SECURITY.md": "../SECURITY.md",
+          "/usr/lib/vaultcenter/docs/aws.md": "../docs/aws.md",
+          "/usr/lib/vaultcenter/bin/vaultcenter-session": "../target/release/vaultcenter-session",
+          "/usr/lib/vaultcenter/bin/vaultcenter-rotate": "../target/release/vaultcenter-rotate",
+          "/usr/lib/vaultcenter/docs/rotation.md": "../docs/rotation.md",
+          "/usr/lib/vaultcenter/docs/providers.md": "../docs/providers.md",
+          "/usr/lib/vaultcenter/docs/temporary.md": "../docs/temporary.md",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-rotate.service": "../scripts/systemd/vaultcenter-rotate.service",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-rotate.timer": "../scripts/systemd/vaultcenter-rotate.timer",
           "/usr/lib/vaultcenter/bin/vaultcenter-backup": "../target/release/vaultcenter-backup",
           "/usr/lib/vaultcenter/scripts/install-portable-s3.py": "../scripts/install-portable-s3.py",
           "/usr/lib/vaultcenter/scripts/portable_s3.py": "../scripts/portable_s3.py",
@@ -15,6 +26,17 @@
       },
       "rpm": {
         "files": {
+          "/usr/lib/vaultcenter/bin/vaultcenter": "../target/release/vaultcenter",
+          "/usr/lib/vaultcenter/bin/vaultcenter-app": "../target/release/vaultcenter-app",
+          "/usr/lib/vaultcenter/SECURITY.md": "../SECURITY.md",
+          "/usr/lib/vaultcenter/docs/aws.md": "../docs/aws.md",
+          "/usr/lib/vaultcenter/bin/vaultcenter-session": "../target/release/vaultcenter-session",
+          "/usr/lib/vaultcenter/bin/vaultcenter-rotate": "../target/release/vaultcenter-rotate",
+          "/usr/lib/vaultcenter/docs/rotation.md": "../docs/rotation.md",
+          "/usr/lib/vaultcenter/docs/providers.md": "../docs/providers.md",
+          "/usr/lib/vaultcenter/docs/temporary.md": "../docs/temporary.md",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-rotate.service": "../scripts/systemd/vaultcenter-rotate.service",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-rotate.timer": "../scripts/systemd/vaultcenter-rotate.timer",
           "/usr/lib/vaultcenter/bin/vaultcenter-backup": "../target/release/vaultcenter-backup",
           "/usr/lib/vaultcenter/scripts/install-portable-s3.py": "../scripts/install-portable-s3.py",
           "/usr/lib/vaultcenter/scripts/portable_s3.py": "../scripts/portable_s3.py",

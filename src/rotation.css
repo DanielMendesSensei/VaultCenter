@@ -1,0 +1,61 @@
+/* Lifecycle is a property of the selected reference, shared by its consumers. */
+.rotation-strip {
+  background: var(--quiet);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 18px;
+  padding: 11px 13px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.rotation-strip > .row { min-width: min(165px, 100%); }
+.rotation-strip > .row > svg { color: var(--tone); }
+.rotation-strip small { display: block; margin-top: 2px; }
+.rotation-strip button { max-width: 100%; }
+.rotation-strip:is([data-status=soon], [data-status=due]),
+.rotation-filter[aria-pressed=true] { background: var(--warn-wash); border-color: color-mix(in srgb, var(--warn) 28%, transparent); }
+.rotation-strip:is([data-status=expired], [data-status=blocked]) {
+  background: var(--danger-wash);
+  border-color: color-mix(in srgb, var(--danger) 23%, transparent);
+}
+.rotation-filter,
+.rotation-strip:is([data-status=soon], [data-status=due]) :is(strong,svg) { color: var(--warn); }
+.inventory-list button small.rotation-badge {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--warn);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.rotation-strip:is([data-status=expired], [data-status=blocked]) :is(strong,svg),
+.inventory-list button .rotation-badge:is([data-status=expired], [data-status=blocked]) { color: var(--danger); }
+.rotation-form { gap: 14px; font-size: 13px; overflow-wrap: anywhere; grid-template-columns: minmax(0, 1fr); }
+.rotation-form .pair { align-items: end; }
+.rotation-form .field select { text-overflow: ellipsis; }
+.rotation-target, .rotation-summary { display: grid; gap: 4px; }
+.rotation-target code { color: var(--ink); }
+.rotation-history { border-top: 1px solid var(--line); padding-top: 12px; }
+.rotation-history summary {
+  list-style: none;
+  color: var(--tone);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 550;
+}
+.rotation-history summary::-webkit-details-marker { display:none; }
+.rotation-history summary::after { content: '+'; margin-inline-start: auto; font-size: 16px; }
+.rotation-history[open] summary::after { content: '−'; }
+.rotation-history p { padding-top: 10px; }
+.rotation-links { padding-inline: 2px; }
+.rotation-history .between, .rotation-links .between { gap: 4px; padding-block: 8px; font-size: 12px; }
+.rotation-history .between + .between, .rotation-links .between + .between { border-top: 1px solid var(--line); }
+.rotation-history .row { flex-wrap: wrap; }
+.rotation-now { margin-inline-end: auto; }
+@media (max-height: 680px) {
+  .rotation-form { gap: 10px; }
+  .rotation-target { padding: 10px; }
+  .rotation-strip { margin-bottom: 12px; }
+}

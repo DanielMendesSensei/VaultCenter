@@ -4,9 +4,13 @@ import { AlertCircle, Check, Clock3, Copy, Eye, FileInput, Folder, History, KeyR
 import { basePath, bindingsFor, destination, keyTitle, projectTitle, rpc, type Key, type Project, type Scope, useTask } from './api'
 import { Actions, Empty, Field, Loader, Modal, Notice, PasswordField, readableDate, takePassword } from './ui'
 import { ProjectForm } from './projects'
+import { RotationBadge, RotationModal, RotationStrip, useRotations } from './rotation'
 
 type FormProps = { scope: Scope; close: () => void }
 type KeyProps = FormProps & { entry: Key }
+type KeyDialog = { kind: 'new' } | { kind: 'rotate'|'versions'|'bind'|'reveal'|'copy'|'policy'; entry: Key }
+
+const managed = (scope: Scope, path: string) => !!scope.ws.local && path.startsWith('/local/managed/openai/')
 
 function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select: (path: string) => void }) {
   const { ws, refresh, projects } = scope
@@ -18,6 +22,7 @@ function Save({ scope, entry, close, select }: FormProps & { entry?: Key; select
     const input = event.currentTarget.elements.namedItem('secret') as HTMLInputElement | null
     void run(async () => {
       const dest = path.trim()
+      if (managed(scope, dest)) throw new Error(t('Gerencie esta rotação pelo terminal com {command}.', {command:'vaultcenter-rotate'}))
       if (!dest.startsWith(basePath(ws.prefix)) || dest.endsWith('/')) throw new Error(t('Escolha um nome dentro da pasta {path}.', {path:basePath(ws.prefix)}))
       const request = rpc<{version:number}>('save', {
         workspace: ws.workspace, path: dest, value: ws.demo ? 'demo' : input?.value, expectedVersion: entry?.version ?? 0,
@@ -111,7 +116,7 @@ function Versions({ scope, entry, close }: KeyProps) {
         : <div className="stack">
           {items.map(item => <div className="between" key={item.version}>
             <div className="row"><span className="version">v{item.version}</span><small>{readableDate(item.updated, true)}</small></div>
-            {item.version === entry.version ? <span className="current"><Check size={14}/> {t('Atual')}</span> :
+            {item.version === entry.version ? <span className="current"><Check size={14}/> {t('Atual')}</span> : managed(scope, entry.path) ? null :
               <button className="mini" onClick={() => setTarget(item.version)} disabled={busy}><RotateCcw size={14}/>{t('Restaurar')}</button>}
           </div>)}
           {!items.length && !busy && !error && <p>{t('Nenhuma versão disponível para esta chave.')}</p>}
@@ -133,7 +138,11 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
   const { ws, keys, projects, refresh, loaded } = scope
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(focusPath)
-  const [modal, setModal] = useState<'new'|'rotate'|'versions'|'bind'|'reveal'|'copy'>()
+  const [alertsOnly, setAlertsOnly] = useState(false)
+  const {rows, failed} = useRotations(scope)
+  // A scheduler tick can remove the selected row from the filtered list.
+  // Keep each open operation bound to the key and version the user chose.
+  const [modal, setModal] = useState<KeyDialog>()
   const { busy, error, run, setError } = useTask()
   const filter = useRef<HTMLInputElement>(null)
   useEffect(() => {
@@ -146,8 +155,13 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
     window.addEventListener('keydown', focus)
     return () => window.removeEventListener('keydown', focus)
   }, [])
-  useEffect(() => { if (focusPath) { setSelected(focusPath); setSearch(''); clearFocus() } }, [focusPath])
-  const visible = keys.filter(item => item.path.toLowerCase().includes(search.trim().toLowerCase()))
+  useEffect(() => { if (focusPath) { setSelected(focusPath); setSearch(''); setAlertsOnly(false); clearFocus() } }, [focusPath])
+  const alerts = new Set(keys.filter(key => {
+    const row = rows?.get(key.path)
+    return row && (row.status !== 'ok' || row.pendingRevocation)
+  }).map(key => key.path))
+  const filtered = alertsOnly && !!alerts.size
+  const visible = keys.filter(item => (!filtered || alerts.has(item.path)) && item.path.toLowerCase().includes(search.trim().toLowerCase()))
   const entry = visible.find(item => item.path === selected) ?? visible[0]
   const links = entry ? bindingsFor(projects, entry.path) : []
   const outdated = links.some(link => link.version && link.version !== entry?.version)
@@ -168,13 +182,17 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
   return <>
     <div className="heading between">
       <div><h1>{t('Chaves')}</h1><small>{loaded ? keys.length === 1 ? t('1 chave no cofre') : t('{count} chaves no cofre', {count:keys.length}) : t('Consultando o cofre…')}</small></div>
-      {!!keys.length && <button className="primary" disabled={busy || !loaded} onClick={() => setModal('new')}><Plus size={16}/>{ws.demo ? t('Nova chave de exemplo') : t('Nova chave')}</button>}
+      {!!keys.length && <div className="row">
+        {!!alerts.size && <button className="rotation-filter" aria-pressed={filtered} onClick={()=>setAlertsOnly(!filtered)}>
+          <AlertCircle size={15}/>{t('Alertas de rotação')} · {alerts.size}</button>}
+        <button className="primary" disabled={busy || !loaded} onClick={() => setModal({kind:'new'})}><Plus size={16}/>{ws.demo ? t('Nova chave de exemplo') : t('Nova chave')}</button>
+      </div>}
     </div>
     {error && <Notice kind="error">{error}</Notice>}
     {!loaded ? <div className="empty"><Loader>{t('Buscando metadados das chaves…')}</Loader></div>
       : !keys.length ? <Empty icon={KeyRound} title={t('Seu cofre está vazio')} action={<>
         <div className="row wrap">
-          <button className="primary" onClick={() => setModal('new')}><Plus size={15}/> {t('Criar chave')}</button>
+          <button className="primary" onClick={() => setModal({kind:'new'})}><Plus size={15}/> {t('Criar chave')}</button>
           {!ws.demo && <button onClick={importEnv}><FileInput size={15}/> {t('Importar arquivo .env')}</button>}
         </div>
         {ws.local && <button className="link" onClick={recover}><RotateCcw size={14}/> {t('Recuperar backup')}</button>}
@@ -188,7 +206,7 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
           value={search} onChange={e => { setSearch(e.target.value); setError('') }}/>{!search && <kbd>⌘/Ctrl K</kbd>}</label>
         <div className="inventory-list">
           {visible.map(item => <button key={item.path} onClick={() => choose(item.path)} aria-pressed={entry?.path === item.path} title={item.path}>
-            <KeyRound size={16}/><span className="grow"><strong className="ell">{keyTitle(item.path)}</strong><code>{item.path}</code></span>
+            <KeyRound size={16}/><span className="grow"><strong className="ell">{keyTitle(item.path)}</strong><code>{item.path}</code><RotationBadge row={rows?.get(item.path)}/></span>
           </button>)}
         </div>
       </section>
@@ -200,24 +218,26 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
             <div className="row compact wrap"><h2>{keyTitle(entry.path)}</h2><span className="version">v{entry.version}</span></div>
             <code>{entry.path}</code>
           </div>
-          <button disabled={busy} className="primary" onClick={() => ws.demo ? simulate() : setModal('rotate')}><RefreshCw size={15} className={busy ? 'spin' : ''}/>{ws.demo ? t('Simular troca') : t('Trocar chave')}</button>
+          {!managed(scope, entry.path) && <button disabled={busy} className="primary" onClick={() => ws.demo ? simulate() : setModal({kind:'rotate',entry})}><RefreshCw size={15} className={busy ? 'spin' : ''}/>{ws.demo ? t('Simular troca') : t('Trocar chave')}</button>}
         </div>
         <div className="secure-bar">
           <LockKeyhole size={15}/><span className="masked" aria-label={t('Valor oculto')}>••••••••••••</span>
           {!ws.demo && <>
-            <button className="icon-button" title={t('Revelar chave')} aria-label={t('Revelar chave')} onClick={() => setModal('reveal')}><Eye size={16}/></button>
-            <button className="icon-button" title={t('Copiar chave')} aria-label={t('Copiar chave')} onClick={() => setModal('copy')}><Copy size={16}/></button>
+            <button className="icon-button" title={t('Revelar chave')} aria-label={t('Revelar chave')} onClick={() => setModal({kind:'reveal',entry})}><Eye size={16}/></button>
+            <button className="icon-button" title={t('Copiar chave')} aria-label={t('Copiar chave')} onClick={() => setModal({kind:'copy',entry})}><Copy size={16}/></button>
           </>}
-          <button className="ghost" onClick={() => setModal('versions')}><History size={15}/> {t('Histórico')}</button>
+          <button className="ghost" onClick={() => setModal({kind:'versions',entry})}><History size={15}/> {t('Histórico')}</button>
         </div>
         <div className="between row wrap updated">
           <small className="row compact"><ShieldCheck size={14}/>{ws.demo ? t('Valor simulado') : ws.local ? t('Criptografada neste dispositivo') : 'SecureString'}</small>
           <small className="row compact"><Clock3 size={13}/>{readableDate(entry.updated, true)}</small>
         </div>
-        {entry.updated > 0 && Date.now()/1000 - entry.updated > 90 * 86400 && <Notice kind="warning">{t('Última alteração em {date}. Sugerimos revisar após 90 dias. A validade depende do provedor.', {date:readableDate(entry.updated)})}</Notice>}
+        {ws.local && !ws.demo && <RotationStrip entry={entry} row={rows?.get(entry.path)} failed={failed || !!rows && !rows.has(entry.path)}
+          open={()=>setModal({kind:'policy',entry})} refresh={()=>void refresh()}/>}
+        {!ws.local && entry.updated > 0 && Date.now()/1000 - entry.updated > 90 * 86400 && <Notice kind="warning">{t('Última alteração em {date}. Sugerimos revisar após 90 dias. A validade depende do provedor.', {date:readableDate(entry.updated)})}</Notice>}
         <div className="between subheading">
           <h3>{t('Aplicativos vinculados')}</h3>
-          <button className="link" onClick={() => setModal('bind')}><Link2 size={14}/> {t('Vincular')}</button>
+          <button className="link" onClick={() => setModal({kind:'bind',entry})}><Link2 size={14}/> {t('Vincular')}</button>
         </div>
         {!!links.length && <div className="tree">
           {links.map(({ project, version, name }) => <div className="branch" key={project.project + ':' + project.env + ':' + name}>
@@ -233,10 +253,11 @@ export function KeyView({ scope, openProject, focusPath, clearFocus, recover, im
           </small>}
       </section>}
     </div>}
-    {modal === 'new' && <Save scope={scope} close={close} select={p => { setSearch(''); choose(p) }}/>}
-    {entry && modal === 'rotate' && <Save scope={scope} entry={entry} close={close} select={choose}/>}
-    {entry && modal === 'versions' && <Versions scope={scope} entry={entry} close={close}/>}
-    {entry && modal === 'bind' && <ProjectForm scope={scope} close={close} keyPath={entry.path}/>}
-    {entry && (modal === 'copy' || modal === 'reveal') && <Access scope={scope} entry={entry} copy={modal === 'copy'} close={close}/>}
+    {modal?.kind === 'policy' && <RotationModal scope={scope} entry={modal.entry} close={close}/>}
+    {modal?.kind === 'new' && <Save scope={scope} close={close} select={p => { setSearch(''); setAlertsOnly(false); choose(p) }}/>}
+    {modal?.kind === 'rotate' && <Save scope={scope} entry={modal.entry} close={close} select={choose}/>}
+    {modal?.kind === 'versions' && <Versions scope={scope} entry={modal.entry} close={close}/>}
+    {modal?.kind === 'bind' && <ProjectForm scope={scope} close={close} keyPath={modal.entry.path}/>}
+    {(modal?.kind === 'copy' || modal?.kind === 'reveal') && <Access scope={scope} entry={modal.entry} copy={modal.kind === 'copy'} close={close}/>}
   </>
 }
