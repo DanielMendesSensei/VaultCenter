@@ -1,5 +1,7 @@
 # Cofre local e recuperação
 
+Para ligar programas de desenvolvimento no Linux, veja [autorizações locais de aplicativos](local-apps.md).
+
 ## Primeira abertura
 
 Abra o VaultCenter na sua sessão gráfica. A senha local, de no mínimo 12 caracteres, controla o desbloqueio e as operações protegidas. O sistema operacional guarda uma chave de criptografia aleatória para cada instalação. O aplicativo não exige cadastro, servidor ou perfil AWS. O primeiro acesso ao cofre pode pedir que você desbloqueie o chaveiro da sessão.

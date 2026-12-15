@@ -21,6 +21,8 @@ use std::{collections::BTreeMap, path::Path};
 use store::{Bindings, Project, Store, Versions};
 use zeroize::Zeroizing;
 
+#[cfg(target_os = "linux")]
+pub use local::apps;
 pub use store::data_dir;
 
 fn field<'a>(data: &'a Value, key: &str) -> Result<&'a str> {

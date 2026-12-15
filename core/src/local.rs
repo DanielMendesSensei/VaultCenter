@@ -1,5 +1,7 @@
 //! The database never contains a plaintext value or its encryption key.
 //! A separate random key per installation is kept by the OS credential store.
+#[cfg(target_os = "linux")]
+pub mod apps;
 mod backup;
 #[cfg(test)]
 mod tests;
@@ -100,7 +102,11 @@ fn seal(key: &Key, aad: &[u8], value: &[u8]) -> Result<Vec<u8>> {
 }
 
 fn unseal(key: &Key, aad: &[u8], blob: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
-    ensure!((40..=MAX_VALUE + 40).contains(&blob.len()), DAMAGED);
+    unseal_bounded(key, aad, blob, MAX_VALUE)
+}
+
+fn unseal_bounded(key: &Key, aad: &[u8], blob: &[u8], limit: usize) -> Result<Zeroizing<Vec<u8>>> {
+    ensure!((40..=limit + 40).contains(&blob.len()), DAMAGED);
     let (nonce, msg) = blob.split_at(24);
     let cipher = XChaCha20Poly1305::new(key.as_ref().into());
     let clear = cipher

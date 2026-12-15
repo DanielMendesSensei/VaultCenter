@@ -40,7 +40,7 @@ pub struct Grant {
 }
 
 pub struct Store {
-    conn: Connection,
+    pub(crate) conn: Connection,
 }
 
 pub fn data_dir() -> Result<PathBuf> {
@@ -168,6 +168,10 @@ impl Store {
                 digest TEXT NOT NULL, directory_id TEXT NOT NULL, scope TEXT NOT NULL,
                 expires INTEGER NOT NULL, grant_id TEXT NOT NULL,
                 PRIMARY KEY(revision, argv));
+             CREATE TABLE IF NOT EXISTS local_apps (
+                id TEXT PRIMARY KEY,
+                revision TEXT NOT NULL REFERENCES projects(revision) ON DELETE CASCADE,
+                sealed BLOB NOT NULL);
              CREATE TABLE IF NOT EXISTS events (
                 id INTEGER PRIMARY KEY, workspace TEXT NOT NULL, time INTEGER NOT NULL,
                 action TEXT NOT NULL, target TEXT NOT NULL, ok INTEGER NOT NULL);
@@ -290,7 +294,7 @@ impl Store {
         Ok(())
     }
 
-    fn read_project(
+    pub(crate) fn read_project(
         conn: &Connection,
         slug: &str,
         project: &str,
@@ -369,10 +373,19 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        inbox::ensure_idle(&tx, slug, p)?;
-        let bound = Self::write_project(&tx, slug, p, check_revision)?;
+        let bound = Self::bind_in(&tx, slug, p, check_revision)?;
         tx.commit()?;
         Ok(bound)
+    }
+
+    pub(crate) fn bind_in(
+        tx: &Connection,
+        slug: &str,
+        p: &Project,
+        check_revision: bool,
+    ) -> Result<Project> {
+        inbox::ensure_idle(tx, slug, p)?;
+        Self::write_project(tx, slug, p, check_revision)
     }
 
     fn write_project(
@@ -546,7 +559,13 @@ impl Store {
         Ok(())
     }
 
-    fn record_in(tx: &Connection, slug: &str, action: &str, target: &str, ok: bool) -> Result<()> {
+    pub(crate) fn record_in(
+        tx: &Connection,
+        slug: &str,
+        action: &str,
+        target: &str,
+        ok: bool,
+    ) -> Result<()> {
         tx.execute(
             "INSERT INTO events(workspace,time,action,target,ok) VALUES (?1,unixepoch(),?2,?3,?4)",
             params![slug, action, target, ok],
