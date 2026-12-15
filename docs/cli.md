@@ -1,0 +1,126 @@
+# VaultCenter no terminal
+
+O binário `vaultcenter` usa o mesmo catálogo local e os mesmos vínculos do aplicativo. O bloqueio da janela protege a interface desktop. A CLI depende das permissões do usuário do sistema e da sessão AWS. Proteja a conta local, os perfis e a pasta de dados.
+
+## Teste sem conta AWS
+
+Na raiz do repositório, instale a CLI com Rust estável.
+
+```sh
+cargo install --locked --path cli
+vaultcenter demo
+vaultcenter -w demo projects
+vaultcenter -w demo -p transcritor -e dev doctor
+vaultcenter -w demo -p transcritor -e dev run -- simular
+```
+
+O perfil `demo` guarda somente versões e dados fictícios. O comando `simular` atualiza a versão consumida sem iniciar um processo. A demonstração ignora a entrada de `save` e recusa a leitura e a exportação de arquivos de segredos.
+
+Cada comando aceita `--help`. Use `--json` para uma linha de JSON por resultado. O ambiente padrão é `dev`. Escolha explicitamente o espaço com `-w` e o projeto com `-p`. O diretório atual nunca determina uma conta por conta própria.
+
+## Conectar uma conta
+
+Os exemplos seguintes usam nomes fictícios. Configure um perfil na AWS CLI v2 com as permissões mínimas para o seu prefixo. Use `--sso` com IAM Identity Center. Remova essa opção se o perfil usar `aws login`. Defina `ACCOUNT_ID` com os 12 dígitos da conta esperada e compare com o resultado de `identify` antes de conectar.
+
+```sh
+vaultcenter profiles
+vaultcenter login --profile equipe-dev --region us-east-1 --sso
+vaultcenter identify --profile equipe-dev --region us-east-1
+vaultcenter -w equipe connect --profile equipe-dev --account "$ACCOUNT_ID" --region us-east-1 --prefix /equipe/dev/
+vaultcenter workspaces
+vaultcenter -w equipe list
+```
+
+O VaultCenter valida a identidade no STS e restringe as referências ao prefixo escolhido. O perfil AWS e a política IAM precisam seguir essa separação também. Use espaços diferentes para contas pessoais, empresas e ambientes que exigem níveis diferentes de acesso.
+
+## Criar e compartilhar uma chave
+
+O comando `save` pede o valor sem eco. Não coloque o segredo nos argumentos. Com `--stdin`, forneça o valor diretamente por um canal privado de outro processo. O leitor retira uma quebra de linha final e aceita até 4096 bytes. Uma criação comum falha se o caminho já existe.
+
+```sh
+vaultcenter -w equipe save /equipe/dev/shared/model
+```
+
+Dentro da pasta de cada projeto, use `init` uma vez por ambiente. Abaixo, o primeiro bloco se aplica à pasta do editor e o segundo à do indexador.
+
+```sh
+vaultcenter -w equipe -p editor init
+vaultcenter -w equipe -p editor bind MODEL_KEY=/equipe/dev/shared/model
+vaultcenter -w equipe -p editor doctor
+```
+
+```sh
+vaultcenter -w equipe -p indexador init
+vaultcenter -w equipe -p indexador bind API_KEY=/equipe/dev/shared/model
+vaultcenter -w equipe -p indexador doctor
+```
+
+Os aplicativos podem usar nomes diferentes para um mesmo parâmetro. `bind` mescla referências. Para mudar o caminho de um vínculo existente, revise a origem e use `bind --replace NOME=/caminho`. Para remover só o vínculo local, use `unbind NOME`. Uma alteração de pasta ou vínculos invalida as autorizações de execução daquele ambiente.
+
+Para investigar duplicatas já salvas em caminhos distintos, use `vaultcenter -w equipe compare --confirm`. A confirmação autoriza a leitura descriptografada de até 60 parâmetros vinculados nessa conta. A comparação acontece na memória e retorna somente os grupos de caminhos iguais. Nenhuma referência é trocada automaticamente.
+
+## Importar e exportar
+
+Na raiz do projeto, use `scan` para listar nomes de arquivos locais e `import` sem `--apply` para ler a prévia. Revise os nomes, os indícios de dados sensíveis e as duplicatas. A classificação por nome é uma ajuda para a revisão.
+
+```sh
+vaultcenter scan
+vaultcenter -w equipe -p editor import .env.local
+vaultcenter -w equipe -p editor import .env.local --map DB_PASSWORD=/equipe/dev/editor/db --apply
+```
+
+- O leitor aceita arquivos regulares UTF-8 de até 1 MiB, com até 512 variáveis, nos formatos `.env`, `.env.sufixo` e `nome.env`. A importação exige um arquivo dentro do projeto. Não há execução de shell nem expansão de variáveis.
+- Repita `--map` para selecionar várias variáveis. Com `--apply`, a CLI lê novamente o arquivo, confere a consistência dessa leitura durante a gravação e usa os valores presentes nessa execução. Uma prévia anterior não reserva a versão do arquivo.
+- Um valor igual no destino pode ser reutilizado. Um valor diferente impede a importação. Uma falha de rede no meio de várias criações pode deixar parte dos parâmetros no SSM. Confira `list` e `audit` antes de repetir. O arquivo original fica intacto.
+- Exporte apenas se o programa exigir dados em disco. `vaultcenter -w equipe -p editor export .env.local --confirm` cria um arquivo novo de texto simples na pasta do projeto, com modo `0600` em Unix. Arquivos existentes não são substituídos. Confira as permissões do diretório e as regras de exclusão do Git.
+
+## Autorizar e executar
+
+Revise o executável, o diretório, os scripts e as dependências. Use um caminho absoluto quando possível. Aprovar um gerenciador de pacotes também dá acesso ao código que ele iniciar. Os argumentos fazem parte do cadastro local e nunca devem conter segredos.
+
+```sh
+vaultcenter -w equipe -p editor approve -- /opt/tools/editor check
+vaultcenter -w equipe -p editor run -- /opt/tools/editor check
+vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
+```
+
+A aprovação pede confirmação no terminal interativo. A chamada precisa repetir o comando e os argumentos exatos depois de `--`. O processo é iniciado na pasta cadastrada e recebe as variáveis vinculadas e um conjunto restrito de variáveis do sistema. Ele e seus filhos podem ler esses valores. A aprovação por caminho não verifica a integridade de cada versão do binário ou dos scripts.
+
+Na CLI, a entrada e a saída do processo são as do terminal. Escolha tarefas que não imprimam as variáveis. O comando `run` devolve o código de saída do programa quando ele está entre 0 e 255. Para agentes, use o [servidor MCP](agents.md), que descarta a saída do processo.
+
+## Trocar a chave e encontrar os consumidores
+
+```sh
+vaultcenter -w equipe history /equipe/dev/shared/model
+vaultcenter -w equipe save /equipe/dev/shared/model --expected-version 1
+vaultcenter -w equipe projects
+vaultcenter -w equipe -p editor doctor
+vaultcenter -w equipe restore /equipe/dev/shared/model --version 1 --expected-version 2 --confirm
+vaultcenter -w equipe audit
+```
+
+Use os números reais do histórico. Uma restauração cria outra versão no SSM. O serviço não fornece uma troca condicional atômica entre a conferência e a gravação. Diante de divergência ou falha, consulte o histórico antes de repetir. Atualizar o parâmetro não cria nem revoga a credencial no provedor externo.
+
+O diagnóstico compara os parâmetros disponíveis com a última execução registrada pelo VaultCenter. Uma chave nova só chega ao programa na próxima inicialização. `doctor` sai com 0 quando está tudo em dia, 2 se houver nomes ausentes ou versões antigas e 1 se a consulta falhar.
+
+## Transportar apenas referências
+
+Para criar um `vault.toml` novo na pasta atual, rode `vaultcenter -w equipe -p editor manifest write`. O manifesto inclui os ambientes cadastrados do projeto. Para um projeto com um único ambiente, o arquivo pode ser assim.
+
+```toml
+[project]
+name = "editor"
+workspace = "equipe"
+
+[dev]
+MODEL_KEY = "/equipe/dev/shared/model"
+```
+
+Revise a sensibilidade dos nomes e caminhos antes de compartilhar o arquivo. Ele não inclui valores, caminhos locais de execução ou autorizações. Em outra máquina, cadastre o espaço, entre na pasta do projeto e faça a conferência.
+
+```sh
+vaultcenter -w equipe -p editor -e dev manifest apply
+vaultcenter -w equipe -p editor -e dev manifest apply --confirm
+```
+
+A segunda linha substitui os vínculos locais **daquele ambiente** pelos que estiverem no arquivo nesse momento. Nenhum comando lê o manifesto automaticamente. Revise novamente a tarefa antes de autorizar a execução.

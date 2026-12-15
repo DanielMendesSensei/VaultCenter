@@ -1,0 +1,6 @@
+{
+  "identifier": "main-local",
+  "description": "Only the bundled main WebView can request operations through the validated dispatcher.",
+  "windows": ["main"],
+  "permissions": ["allow-dispatch"]
+}
