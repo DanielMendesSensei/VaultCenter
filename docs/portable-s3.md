@@ -4,6 +4,47 @@ O serviço acompanha o cofre local enquanto o usuário está conectado. Depois d
 
 O arquivo continua no formato `VCBACK01`. Use a mesma frase de recuperação da cópia que você escolheu ao ativar a série. Para restaurar, baixe a versão desejada e abra **Recuperar backup** em um cofre vazio. A cópia contém referências, valores e histórico de versões. Os manifestos de projeto e as permissões de execução ficam separados. O serviço não copia o banco SQLite, dados de autenticação ou entradas do chaveiro para a AWS.
 
+## Primeira instalação
+
+Esta configuração é opcional. O instalador não cria contas, buckets ou usuários IAM. Ele usa o cofre local padrão em uma sessão gráfica de Linux com systemd de usuário e Secret Service desbloqueado. Se a máquina já tem o serviço, confira seu estado na seção [Operação](#operação-no-computador-configurado). Não repita a instalação sobre a configuração existente.
+
+1. No VaultCenter, crie uma cópia portátil atual e confira a recuperação em um cofre vazio. Guarde a frase separadamente. Até terminar a configuração, evite editar as chaves.
+2. Na conta AWS de destino, prepare um bucket S3 privado de uso geral, com ACLs desativadas, todos os bloqueios de acesso público, SSE-S3 e [versionamento ativo](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html). Aguarde 15 minutos depois de ativar o versionamento pela primeira vez. Use um nome sem pontos. O objeto `portable/VaultCenter.vcbackup` deve estar livre. Use um bucket diferente para cada cofre.
+3. Crie um usuário IAM exclusivo para envio, sem caminho personalizado, login de console, grupos ou outras permissões. Substitua `meu-bucket-de-backup` abaixo pelo nome escolhido e atribua a política ao usuário. Crie uma chave de acesso exclusiva e esteja preparado para digitá-la no terminal. Não use uma credencial administrativa.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": "s3:PutObject",
+    "Resource": "arn:aws:s3:::meu-bucket-de-backup/portable/VaultCenter.vcbackup",
+    "Condition": {
+      "Bool": { "aws:SecureTransport": "true" },
+      "StringEquals": { "s3:x-amz-server-side-encryption": "AES256" }
+    }
+  }]
+}
+```
+
+4. Verifique se tem Python 3.11 ou superior, `/usr/bin/secret-tool`, `/usr/bin/systemctl` e a AWS CLI v2 em `~/.local/bin/aws`. Se já usa o AWS CLI v2 em outro caminho, crie um link para esse executável no local esperado. Use a mesma conta Linux que possui o cofre, sem `sudo`.
+5. Com o RPM ou DEB instalado, entre em `/usr/lib/vaultcenter`. Com o pacote completo `.tar.gz`, entre na pasta extraída que contém `bin/` e `scripts/`. Rode o comando abaixo no Bash. Os quatro primeiros campos identificam o destino. Nenhum deles é o ID da chave de acesso.
+
+```bash
+read -r -p 'Nome do bucket S3: ' bucket
+read -r -p 'Número da conta AWS (12 dígitos): ' account
+read -r -p 'Região do bucket: ' region
+read -r -p 'Nome do usuário IAM exclusivo: ' uploader
+read -r -p 'Caminho absoluto do backup portátil: ' backup
+python3 -I -B scripts/install-portable-s3.py \
+  --bucket "$bucket" --account "$account" --region "$region" \
+  --user "$uploader" --backup "$backup"
+```
+
+Confira o destino, digite `ATIVAR` e forneça a senha local e a frase da cópia nos campos ocultos. Em seguida, digite o ID e a chave secreta de acesso IAM nos dois campos ocultos do instalador. Nunca coloque esses valores na linha de comando. O primeiro envio usa a própria cópia conferida. O monitor só é ativado após o S3 confirmar a gravação.
+
+Se o instalador indicar que é possível retomar, repita o comando com os mesmos parâmetros e `--resume` na mesma distribuição. Se o objeto já existir sem recibo local, confira a versão e o arquivo na AWS antes de qualquer nova tentativa. O primeiro envio nunca substitui um objeto existente.
+
 ## Autorização e limites
 
 - A autorização é local e independente do MCP. O comando `vaultcenter-backup enable` pede confirmação no terminal, a senha local e a frase de um backup já testado. Ele autentica o arquivo e compara seu conteúdo com o cofre antes de autorizar.
