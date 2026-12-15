@@ -1,0 +1,90 @@
+dialog.wide:has(.batch-stack) {
+  width: min(730px, calc(100vw - 40px));
+  padding: 20px;
+}
+.batch-stack, .batch-confirm, .batch-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.batch-stack { font-size: 13px; }
+.batch-overview {
+  color: var(--tone);
+  background: var(--tint);
+  border: 1px solid var(--tint-line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.batch-list {
+  align-content: start;
+  gap: 9px;
+  max-height: min(44vh, 440px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 5px 2px 2px;
+}
+.batch-project, .batch-confirm {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--paper);
+}
+.batch-project.targeted { border-color: var(--tone); }
+.batch-heading { display: flex; gap: 6px; align-items: center; padding-inline-start: 12px; }
+button.batch-toggle {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 12px 11px 5px;
+  gap: 12px;
+  color: var(--ink);
+  text-align: start;
+}
+.batch-toggle:focus-visible { outline-offset: -2px; }
+.batch-toggle[aria-expanded=true] > svg { transform: rotate(180deg); }
+.batch-toggle .small { margin-top: 5px; }
+.batch-toggle code { text-align: start; font-size: 11px; font-weight: 400; }
+.batch-count {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--tone);
+}
+.batch-detail { border-top: 1px solid var(--line); padding: 7px 13px; }
+.batch-detail > .between { margin-block-end: 6px; }
+.batch-candidates { display: grid; gap: 7px; padding-bottom: 6px; }
+.batch-candidates button { justify-content: start; text-align: start; }
+.batch-candidates code { min-width: 0; }
+.batch-variable, .batch-mapping {
+  display: grid;
+  grid-template-columns: 16px minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: baseline;
+  gap: 9px;
+  padding: 8px 1px;
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+.batch-variable:has(input:disabled) { cursor: default; }
+.batch-variable input { align-self: center; }
+.batch-variable > code:first-of-type, .batch-mapping > code:first-child {
+  font-weight: 550;
+  color: var(--ink);
+}
+.batch-variable:has(input:checked) > code:last-child { color: var(--tone); }
+.batch-variable > code:last-child, .batch-mapping > code:last-child { font-size: 11px; }
+.batch-confirm { gap: 4px; padding: 12px; }
+.batch-mapping { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); cursor: auto; padding-block: 6px 2px; }
+.batch-stack:has(input[type=password]) .batch-list { max-height: min(32vh, 320px); }
+.batch-stack .actions { padding-top: 0; }
+@media (max-height: 680px) {
+  dialog.wide:has(.batch-stack) { padding-block: 14px; }
+  .batch-stack { gap: 9px; }
+  .batch-list { max-height: 41vh; }
+  .batch-stack:has(input[type=password]) .batch-list { max-height: 28vh; }
+}
+@media (max-width: 560px) {
+  .batch-variable { grid-template-columns: 16px minmax(0,1fr); gap: 4px 9px; }
+  .batch-variable > :last-child { grid-column: 2; }
+  .batch-mapping { grid-template-columns: minmax(0,1fr); gap: 4px; }
+}

@@ -1,6 +1,7 @@
 import { t } from './i18n'
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
-import { Clock3, FileInput, Inbox, KeyRound, Link2, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { Clock3, FileInput, Inbox, KeyRound, Layers3, Link2, LockKeyhole, ShieldCheck } from 'lucide-react'
+import { BatchReview, batchItems } from './batch'
 import { destination, rpc, useTask, type EnvItem, type Scope, type Workspace } from './api'
 import { Actions, Empty, Field, Loader, Modal, Notice, readableDate, takePassword } from './ui'
 
@@ -10,7 +11,7 @@ const kinds = () => ({
   bind: { title:t('Vincular chave'), icon:Link2 },
   import: { title:t('Importar .env'), icon:FileInput },
 })
-type Pending = {
+export type Pending = {
   id:string; workspace:string; project:string; env:string; dir:string; revision:string
   created:number; expires:number; kind:keyof ReturnType<typeof kinds>; newProject?:boolean; name?:string; reference?:string; defaultPath?:string
 }
@@ -20,16 +21,19 @@ type Preview = EnvItem & { defaultPath:string; matchPath:string | null; comparis
 // changes, and a late poll must never restore a resolved request or its badge.
 export function useRequestInbox(ws: Workspace, refreshId: number) {
   const [items, setItems] = useState<Pending[]>()
+  const [checkedAt, setCheckedAt] = useState(0)
   const [error, setError] = useState('')
   const seq = useRef(0)
   const live = useRef(false)
   const reload = useCallback(async () => {
     if (ws.demo || !live.current) return
     const turn = ++seq.current
+    const started = Date.now()
     try {
       const result = await rpc<Pending[]>('pendingRequests', {workspace:ws.workspace})
       if (turn !== seq.current) return
       setItems(result.filter(item => item.workspace === ws.workspace && item.expires * 1000 > Date.now()))
+      setCheckedAt(started)
       setError('')
     } catch (err) {
       if (turn === seq.current) setError(err instanceof Error ? err.message : t('Não foi possível consultar os pedidos.'))
@@ -54,16 +58,30 @@ export function useRequestInbox(ws: Workspace, refreshId: number) {
     setItems(prev => prev?.filter(item => item.id !== id))
     return true
   }
-  return { items, error, reload, resolve }
+  return { items, error, reload, resolve, checkedAt }
 }
 
-type Props = {scope:Scope; inbox:ReturnType<typeof useRequestInbox>}
+export type RequestProps = {scope:Scope; inbox:ReturnType<typeof useRequestInbox>}
+type Props = RequestProps & {focusId?:string; clearFocus?:()=>void}
 
-export function Requests({scope, inbox}: Props) {
+export function Requests({scope, inbox, focusId, clearFocus}: Props) {
   const [review, setReview] = useState<{item:Pending; reject:boolean}>()
+  const [batch, setBatch] = useState<{requests:Pending[]; target?:string}>()
   const { items, error, reload } = inbox
+  const batchable = scope.ws.local && !scope.ws.demo ? batchItems(items ?? [], focusId) : []
+  useEffect(() => {
+    if (!focusId || !items) return
+    const item = items.find(entry => entry.id === focusId && entry.expires * 1000 > Date.now())
+    if (item && !review && !batch && !error && scope.loaded && !document.querySelector('dialog[open]')) {
+      if (batchable.some(p => p.id === focusId)) setBatch({requests:batchable,target:focusId})
+      else setReview({item,reject:false})
+    }
+    clearFocus?.()
+  }, [focusId,items])
   return <>
-    <div className="heading"><h1>{t('Pedidos da IA')}</h1>
+    <div className="heading"><div className="between wrap"><h1>{t('Pedidos da IA')}</h1>
+      {!!batchable.length && <button className="primary" disabled={!!error || !scope.loaded}
+        onClick={() => setBatch({requests:batchable})}><Layers3 size={16}/>{t('Revisar lote')} ({batchable.length})</button>}</div>
       <small>{t('Revise cada pedido deste cofre. A IA só recebe os nomes e caminhos que você aprovar.')}</small>
     </div>
     {error && <div className="between"><Notice kind="error">{error}</Notice><button onClick={reload}>{t('Atualizar pedidos')}</button></div>}
@@ -89,6 +107,7 @@ export function Requests({scope, inbox}: Props) {
       })}
     </section>}
     {review && <Review {...review} scope={scope} inbox={inbox} close={() => setReview(undefined)}/>}
+    {batch && <BatchReview {...batch} scope={scope} inbox={inbox} close={() => setBatch(undefined)}/>}
   </>
 }
 

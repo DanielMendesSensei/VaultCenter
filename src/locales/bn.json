@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "একসঙ্গে অনুমোদন দিন",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "আমি প্রকল্প, ফাইল ও নির্বাচিত সংযোগগুলো যাচাই করেছি।",
+  "Limpar seleção": "নির্বাচন মুছুন",
+  "Mostrar todas ({count})": "সব দেখান ({count})",
+  "Não processado": "প্রক্রিয়া করা হয়নি",
+  "Revisar lote": "দলটি পর্যালোচনা করুন",
+  "Selecionar sugestões": "প্রস্তাবগুলো বাছুন",
+  "Somente sugestões": "শুধু প্রস্তাব",
   "1 chave no cofre": "1 চাবি ভান্ডারে",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI কে শুধুমাত্র আপনি অনুমোদিত নাম এবং পাথ পেতে হবে. লিঙ্ক পরিবর্তন করলে এই এনভায়রনমেন্টের জন্য কমান্ডের অনুমতি বাতিল হয়ে যাবে।",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "অনুরোধ করা কী এই ভাণ্ডারে পাওয়া যাচ্ছে না। পর্যালোচনা করার আগে তালিকা রিফ্রেশ করো ।",

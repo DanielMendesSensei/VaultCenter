@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Aprubahan ang pangkat",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Sinuri ko ang mga proyekto, file at napiling ugnayan.",
+  "Limpar seleção": "Alisin ang pagpili",
+  "Mostrar todas ({count})": "Ipakita lahat ({count})",
+  "Não processado": "Hindi naproseso",
+  "Revisar lote": "Suriin ang pangkat",
+  "Selecionar sugestões": "Piliin ang mga mungkahi",
+  "Somente sugestões": "Mga mungkahi lang",
   "1 chave no cofre": "1 susi sa bulwagan",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "Ang AI ay makakakuha lamang ng mga pangalan at paths na iyong aprubado. Ang pagbabago ng mga link revokes command pahintulot para sa kapaligiran na ito.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Ang hiniling na key ay hindi magagamit sa vault na ito. I-refresh ang listahan bago suriin.",

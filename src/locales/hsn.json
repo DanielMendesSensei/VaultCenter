@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "一批批准",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "项目、文件跟选中个关联我都核对过哒。",
+  "Limpar seleção": "清除选择",
+  "Mostrar todas ({count})": "全部显示 ({count})",
+  "Não processado": "还冇处理",
+  "Revisar lote": "一批审核",
+  "Selecionar sugestões": "选建议项",
+  "Somente sugestões": "只看建议项",
   "1 chave no cofre": "密钥库中有 1 个密钥",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI 只会收到你同意的名称和路径。更改关联会撤销此环境的命令执行权限。",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "此密钥库中没得可用的对应密钥。请先刷新列表，再审核请求。",

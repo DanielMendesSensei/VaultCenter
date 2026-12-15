@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Duyệt cả nhóm",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Tôi đã kiểm tra các dự án, tệp và liên kết đã chọn.",
+  "Limpar seleção": "Bỏ chọn",
+  "Mostrar todas ({count})": "Hiện tất cả ({count})",
+  "Não processado": "Chưa xử lý",
+  "Revisar lote": "Xem lại cả nhóm",
+  "Selecionar sugestões": "Chọn đề xuất",
+  "Somente sugestões": "Chỉ đề xuất",
   "1 chave no cofre": "1 chìa khóa trong kho",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI sẽ chỉ nhận được những tên và đường dẫn mà anh chấp thuận. Thay đổi liên kết sẽ hủy quyền lệnh cho môi trường này.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Chìa khóa yêu cầu không có trong kho này. Cập nhật danh sách trước khi xem lại.",

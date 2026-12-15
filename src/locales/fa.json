@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "تأیید گروهی",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "پروژه‌ها، پرونده‌ها و پیوندهای انتخاب‌شده را بررسی کردم.",
+  "Limpar seleção": "پاک کردن انتخاب",
+  "Mostrar todas ({count})": "نمایش همه ({count})",
+  "Não processado": "پردازش نشد",
+  "Revisar lote": "بررسی گروهی",
+  "Selecionar sugestões": "انتخاب پیشنهادها",
+  "Somente sugestões": "فقط پیشنهادها",
   "1 chave no cofre": "کلید 1 توی گاوصندوق",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "این تابع فقط مسیرها و نام‌هایی را که شما تأیید کرده‌اید دریافت می‌کند. تغییر پیوندها اجازه‌های فرمان برای این محیط را لغو می‌کند.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "کلید درخواست‌شده در این گاوصندوق موجود نیست. قبل از بازنگری فهرست را به‌روزرسانی کنید.",

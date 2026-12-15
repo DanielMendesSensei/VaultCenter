@@ -7,6 +7,7 @@ mod local;
 pub mod project_map;
 pub mod provider;
 mod requests;
+pub mod review_signal;
 mod runtime;
 mod store;
 #[cfg(test)]
@@ -461,7 +462,7 @@ async fn execute(
         }
         "run" => run(store, w, data).await,
         "propose" | "proposalStatus" | "pendingRequests" | "requestReview" | "rejectRequest"
-        | "previewRequest" | "approveRequest" => {
+        | "previewRequest" | "approveRequest" | "previewBatch" | "approveBatch" => {
             requests::handle(store, w, action, data, secret).await
         }
         "request" => {

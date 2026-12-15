@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Sarujuki bebarengan",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Aku wis mriksa proyèk, berkas lan pranala sing dipilih.",
+  "Limpar seleção": "Busak pilihan",
+  "Mostrar todas ({count})": "Tuduhaké kabèh ({count})",
+  "Não processado": "Durung diproses",
+  "Revisar lote": "Priksa bebarengan",
+  "Selecionar sugestões": "Pilih saran",
+  "Somente sugestões": "Mung saran",
   "1 chave no cofre": "1 kunci ing lemari",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI mung bakal nampa jeneng lan path sing disetujoni. Ngganti pranala mbatalake idin perintah kanggo lingkungan iki.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Kunci sing dijaluk ora kasedhiya ing lemari iki. Nganyari dhaptar sadurunge mriksa maneh.",

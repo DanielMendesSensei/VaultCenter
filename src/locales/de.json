@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Stapel genehmigen",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Ich habe die Projekte, Dateien und ausgewählten Verknüpfungen geprüft.",
+  "Limpar seleção": "Auswahl aufheben",
+  "Mostrar todas ({count})": "Alle anzeigen ({count})",
+  "Não processado": "Nicht verarbeitet",
+  "Revisar lote": "Stapel prüfen",
+  "Selecionar sugestões": "Vorschläge auswählen",
+  "Somente sugestões": "Nur Vorschläge",
   "1 chave no cofre": "1 Schlüssel im Tresor",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "Die KI erhält nur die Namen und Pfade, die Sie genehmigen. Durch das Ändern von Verknüpfungen werden die Befehlsberechtigungen für diese Umgebung widerrufen.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Der angeforderte Schlüssel ist in diesem Tresor nicht verfügbar. Aktualisieren Sie die Liste vor der Überprüfung.",

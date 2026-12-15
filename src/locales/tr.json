@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Toplu onayla",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Projeleri, dosyaları ve seçilen bağlantıları kontrol ettim.",
+  "Limpar seleção": "Seçimi temizle",
+  "Mostrar todas ({count})": "Tümünü göster ({count})",
+  "Não processado": "İşlenmedi",
+  "Revisar lote": "Toplu incele",
+  "Selecionar sugestões": "Önerileri seç",
+  "Somente sugestões": "Yalnızca öneriler",
   "1 chave no cofre": "Kasada 1 anahtardır.",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "Yapay zeka sadece sizin onayladığınız isimler ve yolları alacak. Bağlantıların değiştirilmesi bu ortam için komut izinlerini iptal eder.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "İstenen anahtar bu kasada mevcut değil. Listeyi gözden geçirmeden önce yenile.",

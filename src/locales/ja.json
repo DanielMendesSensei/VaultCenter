@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "一括承認",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "プロジェクト、ファイル、選択した紐付けを確認しました。",
+  "Limpar seleção": "選択を解除",
+  "Mostrar todas ({count})": "すべて表示 ({count})",
+  "Não processado": "未処理",
+  "Revisar lote": "一括確認",
+  "Selecionar sugestões": "候補を選択",
+  "Somente sugestões": "候補のみ",
   "1 chave no cofre": "1 金庫の鍵",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "あなたが認めた名前とパスだけを AIは受け取る リンクを変更すると、この環境のコマンド権限が取り消されます。",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "要求された鍵はこの金庫にありません。 見直す前にリストを更新してください。",

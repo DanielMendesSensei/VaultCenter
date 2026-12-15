@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "وافق على المجموعة",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "راجعت المشاريع والملفات والروابط اللي ختاريت.",
+  "Limpar seleção": "حيّد الاختيار",
+  "Mostrar todas ({count})": "بيّن الكل ({count})",
+  "Não processado": "ما تعالجش",
+  "Revisar lote": "راجع المجموعة",
+  "Selecionar sugestões": "ختار الاقتراحات",
+  "Somente sugestões": "غير الاقتراحات",
   "1 chave no cofre": "مفتاح 1 في القبو",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "سيستلم الذكاء الاصطناعي الأسماء والطرق التي توافق عليها. تغيير الروابط يطرد الإذن بالقيادة لهذا البيئة.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "المفتاح الطلب من غير متوفر في هذا القبو. احديث القائمة قبل المراجعة.",

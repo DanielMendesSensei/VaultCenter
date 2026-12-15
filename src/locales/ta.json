@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "தொகுப்பை அங்கீகரி",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "திட்டங்கள், கோப்புகள் மற்றும் தேர்ந்தெடுத்த இணைப்புகளைச் சரிபார்த்தேன்.",
+  "Limpar seleção": "தேர்வை நீக்கு",
+  "Mostrar todas ({count})": "அனைத்தையும் காட்டு ({count})",
+  "Não processado": "செயலாக்கப்படவில்லை",
+  "Revisar lote": "தொகுப்பைச் சரிபார்",
+  "Selecionar sugestões": "பரிந்துரைகளைத் தேர்ந்தெடு",
+  "Somente sugestões": "பரிந்துரைகள் மட்டும்",
   "1 chave no cofre": "காப்பகத்தில் 1 விசை",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "நீங்கள் ஒப்புதல் அளிக்கும் பெயர்கள் மற்றும் பாதைகளை மட்டுமே AI பெறுகிறது. இணைப்புகளை மாற்றுவது இந்த சூழலுக்கான கட்டளை அனுமதிகளை திரும்பப் பெறுகிறது.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "கோரப்பட்ட விசை இந்த மண்டபத்தில் கிடைக்கவில்லை. பட்டியலை மறுபரிசீலனை செய்வதற்கு முன் புதுப்பிக்கவும்.",

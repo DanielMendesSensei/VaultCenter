@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "ایک ساتھ منظور کریں",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "میں نے منصوبوں، فائلوں اور منتخب روابط کی جانچ کر لی ہے۔",
+  "Limpar seleção": "انتخاب صاف کریں",
+  "Mostrar todas ({count})": "سب دکھائیں ({count})",
+  "Não processado": "کارروائی نہیں ہوئی",
+  "Revisar lote": "گروپ کا جائزہ لیں",
+  "Selecionar sugestões": "تجاویز منتخب کریں",
+  "Somente sugestões": "صرف تجاویز",
   "1 chave no cofre": "1 خفیہ خانے میں چابی",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "اے آئی کو صرف آپ کے منظور کردہ نام اور راستے ملیں گے۔ لنکس کو تبدیل کرنے سے اس ماحول کے لئے کمانڈ کی اجازت منسوخ ہوجاتی ہے۔",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "مطلوبہ کلید اس خزانے میں دستیاب نہیں ہے. جائزہ لینے سے پہلے فہرست کو تازہ کریں.",

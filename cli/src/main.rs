@@ -250,6 +250,7 @@ fn run(args: Cli) -> Result<u8> {
                 .map(|p| p.revision().into())
                 .unwrap_or_default(),
             prefix: mapped.as_ref().map(|p| p.prefix().into()),
+            local_inbox: mapped.is_some(),
             mapped,
         };
         mcp::serve(io::stdin().lock(), io::stdout().lock(), false, bound)?;
@@ -268,18 +269,21 @@ fn run(args: Cli) -> Result<u8> {
             .to_owned();
         let workspace = scope.workspace()?;
         let spaces = rt.block_on(dispatch("workspaces", json!({})))?;
-        let prefix = spaces
+        let selected = spaces
             .as_array()
             .and_then(|items| items.iter().find(|item| item["workspace"] == workspace))
-            .filter(|item| item["demo"] == false)
+            .filter(|item| item["demo"] == false);
+        let prefix = selected
             .and_then(|item| item["prefix"].as_str())
             .map(str::to_owned);
+        let local_inbox = scope.env == "dev" && selected.is_some_and(|item| item["local"] == true);
         let bound = Session {
             rt,
             scope,
             command,
             revision,
             prefix,
+            local_inbox,
             mapped: None,
         };
         mcp::serve(
@@ -565,6 +569,7 @@ async fn request(scope: &Scope, name: &str, revision: Option<&str>) -> Result<Va
 }
 
 struct Session {
+    local_inbox: bool,
     rt: Runtime,
     scope: Scope,
     command: Vec<String>,
@@ -574,6 +579,10 @@ struct Session {
 }
 
 impl mcp::BoundProject for Session {
+    fn local_inbox(&self) -> bool {
+        self.local_inbox
+    }
+
     fn share_bindings(&self) -> bool {
         true
     }

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cPOSMZZSToXcHs0ypO5IcZwXMRJ4tZK9VpxA5/FKc2s='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>VaultCenter</title>
+<style>
+  :root {
+    font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    color-scheme: light dark;
+    --paper: light-dark(#fff, #151d22); --ink: light-dark(#19232c, #f1f6f6);
+    --muted: light-dark(#546370, #b0bfc7); --line: light-dark(#dce4e4, #364348);
+    --tone: light-dark(#006951, #91f2d1); --tint: light-dark(#e6f7f0, #193931);
+    --primary: light-dark(#006951, #83edc8); --label: light-dark(white, #102a24);
+  }
+  :root[data-theme=dark] { color-scheme: dark }
+  :root[data-theme=light] { color-scheme: light }
+  * { box-sizing: border-box }
+  body { margin: 0; color: var(--ink); overflow-wrap: anywhere }
+  main { padding: clamp(14px,4vw,21px); background: var(--paper); border: 1px solid var(--line); border-radius: 17px }
+  header, footer, button, #buttons, small, #expiry { display: flex; align-items: center; gap: 8px }
+  [hidden] { display: none !important }
+  header { justify-content: space-between; flex-wrap: wrap; row-gap: 4px }
+  strong { display: inline-flex; align-items:center; gap: 8px; font-weight: 650; letter-spacing: -.02em }
+  img { border-radius: 25% }
+  #reference, #expiry, small { color: var(--muted); font-size: 12px }
+  #reference { font-variant-numeric: tabular-nums }
+  h1 { font-size: 20px; line-height: 1.25; letter-spacing: -.035em; margin: 17px 0 5px; font-weight: 640 }
+  p { color: var(--muted); margin: 0; max-width: 62ch }
+  #buttons { margin-top: 16px }
+  button { cursor: pointer; justify-content: center; border-radius: 10px; min-height: 40px; font: inherit; font-weight: 600; padding: 8px 12px; border: 1px solid transparent }
+  button:disabled { opacity: .65; cursor: wait }
+  button:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px }
+  button:hover:not(:disabled) { filter: brightness(.93) }
+  #review { color: var(--label); background: var(--primary) }
+  #refresh { background: var(--paper); border-color: var(--line); color: var(--muted) }
+  #refresh svg { flex: none }
+  #review[hidden] + #refresh::after { content: attr(aria-label) }
+  footer { margin-top: 17px; border-top: 1px solid var(--line); padding-top: 12px; justify-content: space-between; flex-wrap: wrap }
+  small { gap: 5px }
+  small svg { color: var(--tone) }
+  #expiry:empty { display: none }
+  #expiry { background: var(--tint); color: var(--tone); border-radius: 6px; padding: 3px 7px; font-variant-numeric: tabular-nums }
+  [data-state=approved] h1 { color: var(--tone) }
+  svg { flex-shrink: 0; fill: none; stroke: currentcolor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round }
+  @media (prefers-reduced-motion:no-preference) {
+    .spin svg { animation: turning 1s linear infinite }
+    @keyframes turning { to { transform: rotate(360deg) } }
+  }
+  @media (max-width: 380px) { #review { flex-grow: 1; font-size: 13px } }
+</style>
+</head>
+<body>
+<main id="card">
+  <header><strong><img alt="" width="28" height="28" src="data:image/png;base64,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">VaultCenter</strong><span id="reference"></span></header>
+  <section aria-live="polite" aria-atomic="true">
+    <h1 id="heading">Review in VaultCenter</h1>
+    <p id="hint">Open VaultCenter and select AI requests.</p>
+  </section>
+  <div id="buttons" hidden>
+    <button id="review" type="button"><span id="caption"></span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></button>
+    <button id="refresh" type="button" aria-label="Refresh status"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-2.3 7.8M20 4v6h-6"/></svg></button>
+  </div>
+  <footer><small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg><span id="privacy"></span></small><span id="expiry"></span></footer>
+</main>
+<script>(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const strings = {
+    pt: {
+      pending:"Revisão pendente",processing:"Salvando no cofre",approved:"Pedido aprovado",
+      rejected:"Pedido recusado",expired:"Pedido expirado",stale:"Pedido desatualizado",failed:"Não foi possível concluir",
+      intro:"Confira as variáveis e os destinos no VaultCenter. Você pode revisar vários pedidos de uma vez.",
+      action:"Revisar neste computador",again:"Voltar à revisão",wait:"Abrindo…",sync:"Atualizar estado",
+      details:"Só você pode aprovar no VaultCenter deste computador.",open:"Continue no VaultCenter. Depois, atualize o estado aqui.",
+      locked:"Os valores ficam no dispositivo.",fallback:"Abra o VaultCenter e escolha Pedidos da IA.",
+      retry:"Confira o estado no VaultCenter antes de fazer um novo pedido.",done:"Confira os vínculos no VaultCenter.",
+      request:"Pedido",until:"Expira às",one:"vínculo confirmado",many:"vínculos confirmados",checking:"Atualizando…",
+      rejectedInfo:"Você recusou a solicitação no VaultCenter.",ready:"O cofre está processando o pedido."
+    },
+    en: {
+      pending:"Ready for review",processing:"Saving to vault",approved:"Request approved",
+      rejected:"Request declined",expired:"Request expired",stale:"Request out of date",failed:"Couldn’t complete request",
+      intro:"Check the variables and destinations in VaultCenter. You can review several requests at once.",
+      action:"Review on this computer",again:"Return to review",wait:"Opening…",sync:"Refresh status",
+      details:"Only you can approve in VaultCenter on this computer.",open:"Continue in VaultCenter, then refresh the status here.",
+      locked:"Values stay on your device.",fallback:"Open VaultCenter and select AI requests.",
+      retry:"Check the status in VaultCenter before requesting again.",done:"Check your bindings in VaultCenter.",
+      request:"Request",until:"Expires at",one:"binding confirmed",many:"bindings confirmed",checking:"Refreshing…",
+      rejectedInfo:"You declined this request in VaultCenter.",ready:"The vault is processing your request."
+    }
+  };
+  const permitted = new Set(["pending","processing","approved","rejected","expired","stale","failed"]);
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  let item, busy, opened=false, failed=false, server=false, disposed=false, hostOrigin, timer, seq=1;
+  let lang = /^pt/i.test(navigator.language) ? "pt" : "en";
+  const calls = new Map();
+  function paint() {
+    const t = strings[lang], status=item?.status;
+    document.documentElement.lang=lang;
+    $("card").dataset.state=status || "none";
+    $("heading").textContent=status ? t[status] : t.details;
+    $("privacy").textContent=t.locked;
+    $("hint").textContent=failed || !item ? t.fallback : status==="pending" ? (opened?t.open:t.intro) :
+      status==="processing" ? t.ready : status==="approved" ? (item.count ? item.count+" "+(item.count===1?t.one:t.many)+"." : t.done) :
+      status==="rejected" ? t.rejectedInfo : t.retry;
+    $("reference").textContent=item ? t.request+" · "+item.id.slice(0,8) : "";
+    $("expiry").textContent=status==="pending" ? t.until+" "+new Date(item.expires*1000).toLocaleTimeString(lang,{hour:"2-digit",minute:"2-digit"}) : "";
+    $("buttons").hidden=!item || !["pending","processing","expired"].includes(status);
+    $("review").hidden=status!=="pending";
+    $("review").disabled=$("refresh").disabled=Boolean(busy);
+    $("caption").textContent=busy==="review" ? t.wait : opened ? t.again : t.action;
+    $("refresh").setAttribute("aria-label",busy==="refresh" ? t.checking : t.sync);
+    $("refresh").title=t.sync;
+    $("refresh").classList.toggle("spin",busy==="refresh");
+  }
+  function context(c) {
+    if (!c || typeof c!=="object") return;
+    if (typeof c.locale==="string") lang=/^pt/i.test(c.locale)?"pt":"en";
+    if (c.theme==="light" || c.theme==="dark") document.documentElement.dataset.theme=c.theme;
+    paint();
+  }
+  // Pin the first valid receipt. Never render remote labels, HTML, diagnostics or bindings.
+  function receive(payload) {
+    if (disposed || payload?.isError) return false;
+    const x=payload?.structuredContent ?? payload;
+    if (!x || typeof x.id!=="string" || !uuid.test(x.id) || (item && x.id!==item.id) ||
+        !permitted.has(x.status) || !Number.isSafeInteger(x.expires) || x.expires<=0 || x.expires>8640000000000) return false;
+    if (item && item.status!=="pending" && item.status!=="processing" && x.status==="pending") return false;
+    item={id:x.id,status:x.status,expires:x.expires};
+    if (x.status==="approved" && Number.isInteger(x.count) && x.count>0 && x.count<=512) item.count=x.count;
+    clearTimeout(timer);
+    if (item.status==="pending") {
+      const remaining=item.expires*1000-Date.now();
+      if (remaining<=0) item.status="expired";
+      else timer=setTimeout(()=>{item.status="expired";paint()},Math.min(remaining,2147483647));
+    }
+    failed=false;
+    paint();
+    return true;
+  }
+  function send(body) {
+    if (!disposed && window.parent!==window) {
+      window.parent.postMessage({jsonrpc:"2.0",...body},hostOrigin && hostOrigin!=="null" ? hostOrigin : "*");
+    }
+  }
+  function invoke(name,args) {
+    if (!server && typeof window.openai?.callTool==="function") return window.openai.callTool(name,args);
+    if (!server) return Promise.reject();
+    return new Promise((resolve,reject)=>{
+      const id=++seq;
+      calls.set(id,{resolve,reject});
+      send({id,method:"tools/call",params:{name,arguments:args}});
+    });
+  }
+  async function act(mode) {
+    if (busy || disposed || !item || (mode==="review" && item.status!=="pending")) return;
+    busy=mode;failed=false;paint();
+    let watchdog;
+    try {
+      const result=await Promise.race([
+        invoke(mode==="review" ? "vaultcenter_review" : "vaultcenter_review_status",{id:item.id}),
+        new Promise((_,reject)=>{watchdog=setTimeout(reject,15000)})
+      ]);
+      if (!receive(result)) failed=true;
+      else if (mode==="review") opened=true;
+    } catch {failed=true}
+    finally {
+      clearTimeout(watchdog);
+      calls.clear();
+      busy=null;
+      if (!disposed) paint();
+    }
+  }
+  function size() {
+    const height=Math.ceil($("card").getBoundingClientRect().height);
+    if (server) send({method:"ui/notifications/size-changed",params:{height}});
+    else if (!disposed && typeof window.openai?.notifyIntrinsicHeight==="function") window.openai.notifyIntrinsicHeight(height);
+  }
+  const observer=new ResizeObserver(size);
+  observer.observe($("card"));
+  $("review").onclick=()=>act("review");
+  $("refresh").onclick=()=>act("refresh");
+  window.addEventListener("message",event=>{
+    if (disposed || window.parent===window || event.source!==window.parent ||
+        (hostOrigin!==undefined && event.origin!==hostOrigin)) return;
+    const m=event.data;
+    if (!m || m.jsonrpc!=="2.0") return;
+    if (!server) {
+      if (m.id!==1 || m.method || m.result?.protocolVersion!=="2026-01-26") return;
+      hostOrigin=event.origin;
+      server=true;
+      context(m.result.hostContext);
+      send({method:"ui/notifications/initialized",params:{}});
+      size();
+    } else if (!m.method && calls.has(m.id)) {
+      const job=calls.get(m.id);
+      calls.delete(m.id);
+      if (m.error) job.reject(); else job.resolve(m.result);
+    } else if (m.method==="ui/notifications/tool-result") {
+      if (!receive(m.params) && !item) {failed=true;paint()}
+    } else if (m.method==="ui/notifications/host-context-changed") context(m.params);
+    else if (m.method==="ui/resource-teardown" && m.id!=null) {
+      send({id:m.id,result:{}});
+      disposed=true;
+      observer.disconnect();
+      clearTimeout(timer);
+      for (const job of calls.values()) job.reject();
+      calls.clear();
+    }
+  });
+  function legacy(globals) {
+    if (server || disposed || !globals) return;
+    context(globals);
+    if (globals.toolOutput) receive(globals.toolOutput);
+  }
+  window.addEventListener("openai:set_globals",e=>legacy(e.detail?.globals));
+  paint();
+  legacy(window.openai);
+  send({id:1,method:"ui/initialize",params:{
+    appInfo:{name:"VaultCenter",version:"0.5.0"},
+    appCapabilities:{availableDisplayModes:["inline"]},
+    protocolVersion:"2026-01-26"
+  }});
+})();</script>
+</body>
+</html>

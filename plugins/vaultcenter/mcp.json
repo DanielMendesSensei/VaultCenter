@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "vaultcenter-review": {
+      "type": "stdio",
+      "command": "${PLUGIN_ROOT}/bin/launch-vaultcenter",
+      "args": []
+    }
+  }
+}

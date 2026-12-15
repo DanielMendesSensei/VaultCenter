@@ -33,7 +33,7 @@ O processo escolhe a raiz mais específica ao iniciar. No exemplo, `editor/api/s
 
 Por padrão, cada entrada inclui suas subpastas. Use `"exact": true` em pastas que agrupam projetos independentes. No exemplo, `site` é autorizado e `site/cliente` fica sem ferramentas, mesmo que haja uma raiz mais ampla no mapa. Uma entrada explícita mais profunda continua valendo. Se uma pasta for removida, as outras rotas permanecem disponíveis. Remova a entrada antiga para evitar que o caminho volte a ser usado.
 
-Antes do primeiro cadastro, ficam disponíveis apenas os quatro tipos de pedido da fila e a consulta de recibo. Confira no app a criação do projeto, a pasta e o primeiro vínculo. Ao aprovar, o app grava o projeto e os vínculos juntos. Recusar ou deixar expirar mantém a pasta sem cadastro. Depois da aprovação, a sessão original ainda consulta o recibo. Reconecte para trabalhar com os novos vínculos.
+Antes do primeiro cadastro, ficam disponíveis os quatro tipos de pedido da fila, a consulta de recibo e a revisão local. Confira no app a criação do projeto, a pasta e o primeiro vínculo. Ao aprovar, o app grava o projeto e os vínculos juntos. Recusar ou deixar expirar mantém a pasta sem cadastro. Depois da aprovação, a sessão original ainda consulta o recibo. Reconecte para trabalhar com os novos vínculos.
 
 O escopo acompanha a pasta do processo na inicialização. Ao mudar de projeto ou editar o mapa, encerre o processo e reconecte. Se o cliente sempre inicia em uma pasta fixa ou reutiliza o mesmo processo entre projetos, use o seletor local ou configure um servidor explícito por projeto.
 
@@ -47,7 +47,37 @@ Em um cliente sem pasta de trabalho confiável, como o Claude Desktop, use os se
 
 O seletor ignora a pasta atual. Para cada pedido de geração, cadastro de chave, importação ou vínculo, o VaultCenter abre uma lista local de projetos pelo `/usr/bin/zenity`. Confira o projeto e a pasta. Escolher o destino apenas coloca o pedido na fila. A aprovação continua no aplicativo. Cancelar, deixar a janela aberta por 45 segundos ou tentar sem interface gráfica interrompe o pedido.
 
-O cliente recebe apenas o identificador, o estado e o prazo, inclusive após a aprovação. O mapa e os vínculos ficam fora da resposta. A consulta aceita somente os 50 identificadores mais recentes emitidos pela mesma conexão. Reconectar encerra essa consulta. Não há diagnóstico geral, solicitação de acesso avulsa ou execução de tarefas nesse modo.
+O cliente recebe o identificador, o estado e o prazo. O cartão também mostra a contagem após a aprovação. O mapa e os vínculos ficam fora da resposta. A consulta aceita somente os 50 identificadores mais recentes emitidos pela mesma conexão. Reconectar encerra essa consulta. Não há diagnóstico geral, solicitação de acesso avulsa ou execução de tarefas nesse modo.
+
+## Widget e revisão em lote
+
+O VaultCenter 0.5.0 inclui um [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) no servidor local. O recurso `ui://vaultcenter/review.html` usa o protocolo MCP Apps e aceita a ponte de widgets da OpenAI. Ele funciona sem servidor HTTP, túnel ou conta na nuvem. A exibição depende do cliente e da versão. A configuração local por `stdio` precisa estar no computador que tem o cofre. Ela não conecta um chat remoto ao computador.
+
+![Cartão de um pedido fictício com o botão Revisar neste computador](review-widget.png)
+
+1. Solicite uma importação por projeto ou o vínculo de uma referência existente. O pedido expira em 15 minutos. Aponte a IA para o VaultCenter e peça que não abra o arquivo nem mostre seu conteúdo.
+2. No cartão, clique em **Revisar neste computador**. Se o cliente mostrar somente texto, peça para chamar `vaultcenter_review` com o identificador do pedido ou abra **Cofre local → Pedidos da IA → Revisar lote**. Desbloqueie o cofre na janela nativa. Confira o projeto destacado e os demais pedidos incluídos.
+3. A revisão reúne até 20 projetos locais distintos em `dev`. Para cada importação, o aplicativo tenta o `.env` da raiz e, na ausência dele, um único arquivo com final `.env`. Se houver dúvida, escolha o arquivo no aplicativo. Use **Selecionar sugestões** e confira os nomes. Um vínculo com referência explícita exige que você marque a caixa do projeto ou da variável. Para escolher uma referência diferente ou procurar chaves iguais no cofre, use a revisão individual.
+4. Clique em **Revisar**, confira os projetos que ficarão de fora, os arquivos e os destinos. Marque a confirmação, digite a senha local e selecione **Aprovar lote**. Confira o diálogo do sistema. A operação para na primeira falha de gravação e preserva o que já foi aprovado. Pedidos fora da seleção continuam na fila até serem atendidos ou expirarem.
+5. Atualize o cartão para consultar aquele pedido. A ferramenta `vaultcenter_review_status` devolve apenas o identificador, o estado, o prazo e a contagem aprovada. A consulta geral `vaultcenter_request_status` de um projeto fixo também pode devolver nomes e referências aprovados. Nenhuma dessas ferramentas fornece valores ou autoriza comandos.
+
+![Revisão no aplicativo com um de três projetos fictícios selecionado](review-batch.png)
+
+### Instalar nos clientes locais
+
+- **Codex e Claude Code** podem usar o mapa por pasta descrito acima. Reinicie o processo MCP após atualizar os binários. Para a abertura automática, instale `vaultcenter` e `vaultcenter-desktop` da mesma versão na mesma pasta de confiança.
+- **Claude Desktop** pode usar a configuração `mcpServers` com o seletor Linux acima. Se o cliente reiniciar a conexão, acompanhe os pedidos anteriores diretamente no VaultCenter.
+- **ChatGPT Desktop e Codex** com suporte a [plugins locais](https://developers.openai.com/plugins/deploy/desktop-only) podem usar o pacote privado abaixo. Ele pede o projeto pelo Zenity a cada solicitação. Crie primeiro o mapa em `~/.config/vaultcenter/projects.json` com permissão `0600`. Compile os dois executáveis conforme o [guia de compilação](../README.md#compilar). No Linux, use um diretório novo, fora do repositório.
+
+```sh
+market="$HOME/.local/share/vaultcenter-plugins-0.5.0"
+bash scripts/package-widget.sh "$market"
+codex plugin marketplace add "$market"
+codex plugin add vaultcenter@vaultcenter-local
+codex plugin list --marketplace vaultcenter-local
+```
+
+Reabra o cliente e confira se o plugin está habilitado. Se já houver um servidor por pasta, escolha apenas um deles para enviar cada pedido. O pacote contém os binários e as configurações públicas do plugin. Mantenha o mapa privado fora dele. Gere uma nova cópia ao atualizar a versão.
 
 ## Conectar um projeto local
 

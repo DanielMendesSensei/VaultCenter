@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "規批批准",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "我已經核對專案、檔案佮所揀的連結。",
+  "Limpar seleção": "清除選擇",
+  "Mostrar todas ({count})": "全部顯示 ({count})",
+  "Não processado": "猶未處理",
+  "Revisar lote": "規批檢查",
+  "Selecionar sugestões": "揀建議項目",
+  "Somente sugestões": "干焦顯示建議",
   "1 chave no cofre": "金鑰庫中有 1 個金鑰",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "AI 只會收到你核准的名稱和路徑。變更連結會撤銷此環境的指令執行權限。",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "此金鑰庫中無可用的對應金鑰。請代先重新整理清單，再審核要求。",

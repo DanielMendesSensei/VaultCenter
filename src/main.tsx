@@ -12,6 +12,7 @@ import { LocalBackup } from './backup'
 import { KeyView } from './keys'
 import { ImportForm, Projects } from './projects'
 import { Requests, useRequestInbox } from './requests'
+import { startReviewSignal } from './review-signal'
 import { Brand, Empty, Loader, Modal, Notice, ThemeToggle, Trail, readableDate } from './ui'
 import './base.css'
 import './style.css'
@@ -61,12 +62,14 @@ function ActivityLog({ workspace, refreshId }: {workspace:string;refreshId:numbe
   </>
 }
 
+type ReviewSignal = {id:string; received:number}
 type VaultProps = {
   ws:Workspace; spaces:Workspace[]; choose:(w:Workspace) => void; connect:(w:Workspace) => Promise<void>
   theme:ThemeProps; demo:() => void; lock:() => void; leave:() => void; restricted:boolean
+  signal?:ReviewSignal; clearSignal:()=>void
 }
 
-function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restricted }: VaultProps) {
+function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restricted, signal, clearSignal }: VaultProps) {
   const [page, setPage] = useState<Page>('keys')
   const [focus, setFocus] = useState('')
   const [modal, setModal] = useState<'import'|'connect'|'login'|'accounts'|'backup'|'recover'>()
@@ -110,6 +113,23 @@ function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restrict
   const scope = { ws, keys:snapshot?.keys ?? [], projects:snapshot?.projects ?? [], refresh, notify, loaded:!!snapshot }
   const active = navigation().find(n => n.id === page)!
   const open = (next: Page, id = '') => { setPage(next); setFocus(id); setToast(undefined) }
+  // A widget can request attention only. Wait for an authenticated, fresh
+  // inbox response rather than trusting the ID or a cached pending list.
+  useEffect(() => {
+    if (signal && ws.local && !ws.demo) void inbox.reload()
+  }, [signal,ws.local,ws.demo,inbox.reload])
+  useEffect(() => {
+    if (!signal) return
+    if (!ws.local || ws.demo || modal || document.querySelector('dialog[open]') || error || inbox.error) {
+      clearSignal()
+      return
+    }
+    if (!snapshot || inbox.checkedAt < signal.received) return
+    if (inbox.items?.some(item => item.id === signal.id && item.expires * 1000 > Date.now())) {
+      open('requests',signal.id)
+    }
+    clearSignal()
+  }, [signal,ws.local,ws.demo,modal,error,inbox.error,snapshot,inbox.items,inbox.checkedAt])
   const close = () => setModal(undefined)
   function add() {
     if (restricted) leave()
@@ -164,7 +184,7 @@ function Vault({ ws, spaces, choose, theme, demo, lock, connect, leave, restrict
           {(snapshot || !error || page === 'audit' || page === 'settings' || page === 'requests') &&
             (page === 'keys' ? <KeyView scope={scope} focusPath={focus} clearFocus={() => setFocus('')} openProject={p => open('projects',projectId(p))} recover={() => setModal('recover')} importEnv={() => setModal('import')}/> :
              page === 'projects' ? <Projects scope={scope} focus={focus} openKey={path => open('keys',path)}/> :
-             page === 'requests' ? <Requests scope={scope} inbox={inbox}/> :
+             page === 'requests' ? <Requests scope={scope} inbox={inbox} focusId={focus} clearFocus={() => setFocus('')}/> :
              page === 'audit' ? <ActivityLog workspace={ws.workspace} refreshId={refreshId}/> :
              <>
                <div className="heading"><h1>{t('Configurações')}</h1><small>{t('Conexão e proteção de acesso')}</small></div>
@@ -234,6 +254,17 @@ function App() {
   const [spaces, setSpaces] = useState<Workspace[]>([])
   const [ws, setWorkspace] = useState<Workspace>()
   const [restricted, setRestricted] = useState(true)
+  const [signal, setSignal] = useState<ReviewSignal>()
+  useEffect(() => {
+    const receive = (event:Event) => {
+      const id:unknown = (event as CustomEvent).detail
+      if (typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id)
+          && !document.querySelector('dialog[open]')) setSignal({id,received:Date.now()})
+    }
+    window.addEventListener('vaultcenter-review',receive)
+    const stop = startReviewSignal()
+    return () => { stop(); window.removeEventListener('vaultcenter-review',receive) }
+  }, [])
   const { error, setError, run, busy } = useTask()
   const epoch = useRef(0)
   const theme = { dark, toggle:() => { localStorage.setItem('vaultcenter-theme', dark ? 'light' : 'dark'); setDark(!dark) } }
@@ -317,7 +348,7 @@ function App() {
     choose(item)
   }
   const leave = () => { reset('locked'); inspect() }
-  if (screen === 'vault' && ws) return <Vault key={ws.workspace} {...{ ws, spaces, choose, theme, demo, lock, connect, leave, restricted }}/>
+  if (screen === 'vault' && ws) return <Vault key={ws.workspace} {...{ ws, spaces, choose, theme, demo, lock, connect, leave, restricted, signal }} clearSignal={() => setSignal(undefined)}/>
   return <Gate mode={screen === 'vault' ? 'loading' : screen} demo={demo} theme={theme} error={error} busy={busy} retry={inspect}
     submit={password => run(async () => {
       await rpc(screen === 'setup' ? 'setup' : 'unlock', { password })

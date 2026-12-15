@@ -1,4 +1,12 @@
 {
+  "Aprovar lote": "Zatwierdź grupę",
+  "Conferi os projetos, os arquivos e os vínculos selecionados.": "Sprawdzono projekty, pliki i wybrane powiązania.",
+  "Limpar seleção": "Wyczyść wybór",
+  "Mostrar todas ({count})": "Pokaż wszystkie ({count})",
+  "Não processado": "Nie przetworzono",
+  "Revisar lote": "Sprawdź grupę",
+  "Selecionar sugestões": "Wybierz sugestie",
+  "Somente sugestões": "Tylko sugestie",
   "1 chave no cofre": "1 klucz w skarbcu",
   "A IA receberá apenas os nomes e caminhos aprovados. A alteração dos vínculos revoga as autorizações de comandos deste ambiente.": "SI otrzyma tylko nazwy i ścieżki, które zatwierdzisz. Zmiana łączy powoduje cofnięcie uprawnień poleceń dla tego środowiska.",
   "A chave solicitada não está disponível neste cofre. Atualize a lista antes de revisar.": "Żądany klucz jest niedostępny w tym przechowalni. Odśwież listę przed przejrzeniem.",
