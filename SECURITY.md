@@ -14,6 +14,12 @@ O VaultCenter não tem certificação de segurança independente. Teste a recupe
 - A verificação do executável não cobre tudo o que ele carrega. Revise scripts, código do projeto, bibliotecas e dependências. O programa e seus filhos podem transmitir os valores. Revogar uma tarefa bloqueia novas execuções, sem retirar valores já entregues. No Linux, binários ELF são iniciados pelo descritor conferido. Scripts ainda dependem da integridade do caminho.
 - A demonstração fica disponível antes do desbloqueio. Não use nomes ou outros dados privados nela.
 
+## Backup automático opcional
+
+Ao ativar a [série de backups no S3](docs/portable-s3.md), você autoriza um processo local a ler e criptografar o conteúdo de todo o cofre, inclusive versões anteriores, enquanto o chaveiro estiver disponível. A autorização é independente do MCP e fica ativa até a revogação. Um programa com acesso ao chaveiro e aos arquivos do usuário pode obter a chave derivada da série.
+
+O envio usa uma credencial IAM dedicada, guardada no Secret Service. Conceda apenas a gravação no objeto de destino e mantenha o bucket privado e versionado. Cada envio confere a conta e o principal no STS, o proprietário do bucket, o checksum do arquivo e a versão devolvida pelo S3. Quem obtiver a credencial de envio poderá gravar novas versões e gerar custos. Verifique os backups periodicamente e desative a credencial no IAM ao aposentar a instalação.
+
 ## Pedidos da IA
 
 O [MCP](docs/agents.md) aceita pedidos de geração, cadastro, importação e vínculo para o projeto e o ambiente configurados. Nenhuma ferramenta aceita um valor secreto ou um arquivo como entrada. O cliente pode sugerir uma referência dentro do cofre. Trate os pedidos como propostas de origem não verificada. Confira cada destino na janela nativa, mesmo quando reconhecer o nome da variável.

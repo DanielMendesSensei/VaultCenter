@@ -1,0 +1,30 @@
+{
+  "bundle": {
+    "linux": {
+      "deb": {
+        "files": {
+          "/usr/lib/vaultcenter/bin/vaultcenter-backup": "../target/release/vaultcenter-backup",
+          "/usr/lib/vaultcenter/scripts/install-portable-s3.py": "../scripts/install-portable-s3.py",
+          "/usr/lib/vaultcenter/scripts/portable_s3.py": "../scripts/portable_s3.py",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.service": "../scripts/systemd/vaultcenter-s3.service",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.path": "../scripts/systemd/vaultcenter-s3.path",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.timer": "../scripts/systemd/vaultcenter-s3.timer",
+          "/usr/lib/vaultcenter/docs/portable-s3.md": "../docs/portable-s3.md",
+          "/usr/lib/vaultcenter/LICENSE": "../LICENSE"
+        }
+      },
+      "rpm": {
+        "files": {
+          "/usr/lib/vaultcenter/bin/vaultcenter-backup": "../target/release/vaultcenter-backup",
+          "/usr/lib/vaultcenter/scripts/install-portable-s3.py": "../scripts/install-portable-s3.py",
+          "/usr/lib/vaultcenter/scripts/portable_s3.py": "../scripts/portable_s3.py",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.service": "../scripts/systemd/vaultcenter-s3.service",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.path": "../scripts/systemd/vaultcenter-s3.path",
+          "/usr/lib/vaultcenter/scripts/systemd/vaultcenter-s3.timer": "../scripts/systemd/vaultcenter-s3.timer",
+          "/usr/lib/vaultcenter/docs/portable-s3.md": "../docs/portable-s3.md",
+          "/usr/lib/vaultcenter/LICENSE": "../LICENSE"
+        }
+      }
+    }
+  }
+}

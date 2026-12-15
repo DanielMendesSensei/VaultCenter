@@ -1,0 +1,28 @@
+[Unit]
+Description=VaultCenter - backup portátil criptografado no S3
+ConditionPathExists=%h/.local/share/vaultcenter/portable-backup.grant
+StartLimitIntervalSec=60
+StartLimitBurst=12
+
+[Service]
+Type=oneshot
+UMask=0077
+LimitCORE=0
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/python3 -I -B %h/.local/libexec/vaultcenter-s3.py
+TimeoutStartSec=6min
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/state/vaultcenter-s3 %h/Backups/VaultCenter/Automatico
+InaccessiblePaths=-%h/.aws -%h/.ssh -%h/.gnupg
+ProtectControlGroups=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectKernelLogs=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET AF_INET6
+LockPersonality=yes
+SystemCallArchitectures=native

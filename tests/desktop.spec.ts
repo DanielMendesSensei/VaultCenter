@@ -5,7 +5,7 @@ import arabic from '../src/locales/ar.json' with {type:'json'}
 
 // Only the browser-to-Rust boundary is simulated. No AWS login, disk access,
 // OS clipboard, real credentials or subprocesses are needed for this suite.
-type Scenario = 'first' | 'locked' | 'ready' | 'offline' | 'empty' | 'expired' | 'keyring' | 'missing' | 'legacy' | 'grants' | 'requests'
+type Scenario = 'first' | 'locked' | 'ready' | 'offline' | 'empty' | 'expired' | 'keyring' | 'missing' | 'legacy' | 'grants' | 'requests' | 'many-keys'
 
 declare global {
   interface Window { simulatedCalls: string[]; simulatedLanguage: string; simulatedLinks: string[] }
@@ -110,6 +110,11 @@ async function open(page: Page, scenario: Scenario) {
           case 'list': {
             if (data.workspace === local.workspace) {
               if (unavailable) { unavailable=false; throw 'Chaveiro bloqueado.' }
+              if (mode === 'many-keys') return Array.from({length:40}, (_, index) => ({
+                path: '/local/example-application-' + index + '/development/' +
+                  (index % 2 ? 'notifications_signing_key' : 'external_provider_credential_for_background_jobs'),
+                version: 1, updated: 1700000000,
+              }))
               return empty ? [] : [{path:localPath,version,updated:1700000000}]
             }
             if (offline) { offline=false; throw 'Confira a conexão com a AWS.' }
@@ -178,6 +183,34 @@ async function layout(page: Page) {
     .filter(el => el.scrollWidth > el.clientWidth + 2).map(el => el.className || el.nodeName))
   expect(oversize).toEqual([])
 }
+
+test('long paths stay inside their own scrollable inventory rows', async ({page}) => {
+  await open(page, 'many-keys')
+  const rows = page.locator('.inventory-list > button')
+  await expect(rows).toHaveCount(40)
+  for (const size of [page.viewportSize()!, {width:1920, height:1080}]) {
+    await page.setViewportSize(size)
+    await page.evaluate(() => document.fonts.ready)
+    const geometry = await rows.evaluateAll(buttons => {
+      const list = buttons[0].parentElement!
+      const overlap = buttons.filter((button, index) => {
+        const box = button.getBoundingClientRect()
+        const title = button.querySelector('strong')!.getBoundingClientRect()
+        const path = button.querySelector('code')!.getBoundingClientRect()
+        const next = buttons[index+1]?.getBoundingClientRect()
+        return title.top < box.top || path.bottom > box.bottom || path.right > box.right + 1 ||
+          (next && box.bottom > next.top)
+      })
+      return {overlap:overlap.length, scroll:list.scrollHeight > list.clientHeight,
+        fits:list.scrollWidth <= list.clientWidth + 1}
+    })
+    expect(geometry).toEqual({overlap:0,scroll:true,fits:true})
+    await rows.last().click()
+    await expect(rows.last()).toHaveAttribute('aria-pressed','true')
+    await expect(page.locator('.key-head code')).toHaveText((await rows.last().getAttribute('title'))!)
+    await layout(page)
+  }
+})
 
 test('language selection works before unlock and persists without recording form data', async ({page}) => {
   await open(page, 'locked')

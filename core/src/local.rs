@@ -3,6 +3,8 @@
 #[cfg(target_os = "linux")]
 pub mod apps;
 mod backup;
+#[cfg(target_os = "linux")]
+pub mod portable;
 #[cfg(test)]
 mod tests;
 
@@ -131,6 +133,26 @@ impl Vault {
         Self::with_store(dir, &Native)
     }
 
+    fn existing_identity(db: &Connection, keys: &impl KeyStore) -> Result<Option<(String, Key)>> {
+        let row = db
+            .query_row(
+                "SELECT id,verifier FROM identity WHERE singleton=1",
+                [],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, Vec<u8>>(1)?)),
+            )
+            .optional()?;
+        let Some((id, verifier)) = row else {
+            return Ok(None);
+        };
+        ensure!(Uuid::parse_str(&id).is_ok(), DAMAGED);
+        let key = keys.load(&id, false)?;
+        ensure!(
+            unseal(&key, id.as_bytes(), &verifier)?.as_slice() == SERVICE.as_bytes(),
+            DAMAGED
+        );
+        Ok(Some((id, key)))
+    }
+
     fn with_store(dir: &Path, keys: &impl KeyStore) -> Result<Self> {
         let mut db = private_connection(dir, DB)?;
         let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -141,23 +163,8 @@ impl Vault {
                 path TEXT NOT NULL, version INTEGER NOT NULL CHECK(version > 0),
                 updated INTEGER NOT NULL, sealed BLOB NOT NULL, PRIMARY KEY(path,version));"
         )?;
-        let existing = tx
-            .query_row(
-                "SELECT id,verifier FROM identity WHERE singleton=1",
-                [],
-                |r| Ok((r.get::<_, String>(0)?, r.get::<_, Vec<u8>>(1)?)),
-            )
-            .optional()?;
-        let (id, key) = match existing {
-            Some((id, verifier)) => {
-                ensure!(Uuid::parse_str(&id).is_ok(), DAMAGED);
-                let key = keys.load(&id, false)?;
-                ensure!(
-                    unseal(&key, id.as_bytes(), &verifier)?.as_slice() == SERVICE.as_bytes(),
-                    DAMAGED
-                );
-                (id, key)
-            }
+        let (id, key) = match Self::existing_identity(&tx, keys)? {
+            Some(identity) => identity,
             None => {
                 ensure!(
                     !tx.query_row("SELECT EXISTS(SELECT 1 FROM secrets)", [], |r| r

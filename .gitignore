@@ -29,6 +29,7 @@ node_modules/
 *.pfx
 *.credentials
 *.vcbackup
+*.grant
 *.vaultcenter
 *.vcbak
 *.vcbackup.*

@@ -51,7 +51,7 @@ O cliente recebe o identificador, o estado e o prazo. O cartão também mostra a
 
 ## Widget e revisão em lote
 
-O VaultCenter 0.5.0 inclui um [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) no servidor local. O recurso `ui://vaultcenter/review.html` usa o protocolo MCP Apps e aceita a ponte de widgets da OpenAI. Ele funciona sem servidor HTTP, túnel ou conta na nuvem. A exibição depende do cliente e da versão. A configuração local por `stdio` precisa estar no computador que tem o cofre. Ela não conecta um chat remoto ao computador.
+Desde a versão 0.5.0, o VaultCenter inclui um [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) no servidor local. O recurso `ui://vaultcenter/review.html` usa o protocolo MCP Apps e aceita a ponte de widgets da OpenAI. Ele funciona sem servidor HTTP, túnel ou conta na nuvem. A exibição depende do cliente e da versão. A configuração local por `stdio` precisa estar no computador que tem o cofre. Ela não conecta um chat remoto ao computador.
 
 ![Cartão de um pedido fictício com o botão Revisar neste computador](review-widget.png)
 
@@ -70,7 +70,7 @@ O VaultCenter 0.5.0 inclui um [MCP App](https://modelcontextprotocol.io/extensio
 - **ChatGPT Desktop e Codex** com suporte a [plugins locais](https://developers.openai.com/plugins/deploy/desktop-only) podem usar o pacote privado abaixo. Ele pede o projeto pelo Zenity a cada solicitação. Crie primeiro o mapa em `~/.config/vaultcenter/projects.json` com permissão `0600`. Compile os dois executáveis conforme o [guia de compilação](../README.md#compilar). No Linux, use um diretório novo, fora do repositório.
 
 ```sh
-market="$HOME/.local/share/vaultcenter-plugins-0.5.0"
+market="$HOME/.local/share/vaultcenter-plugins-0.6.0"
 bash scripts/package-widget.sh "$market"
 codex plugin marketplace add "$market"
 codex plugin add vaultcenter@vaultcenter-local
