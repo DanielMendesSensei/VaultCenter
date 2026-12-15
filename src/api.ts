@@ -1,3 +1,4 @@
+import { t, currentLocale } from './i18n'
 import { invoke } from '@tauri-apps/api/core'
 import { useRef, useState } from 'react'
 
@@ -42,13 +43,13 @@ export const envPattern = '^[A-Za-z_][A-Za-z0-9_]*$'
 
 export async function rpc<T>(action: string, data: object = {}): Promise<T> {
   try {
-    return await invoke<T>('dispatch', { action, data })
+    return await invoke<T>('dispatch', { action, data, locale: currentLocale() })
   } catch (err) {
-    if (typeof err === 'string' && /vaultcenter bloqueado/i.test(err)) {
+    if (typeof err === 'string' && (err.startsWith('[VAULTCENTER_LOCKED] ') || /vaultcenter bloqueado/i.test(err))) {
       window.dispatchEvent(new Event('vaultcenter:locked'))
     }
     // Only the native dispatcher's sanitized messages may reach the WebView.
-    throw new Error(typeof err === 'string' ? err : 'O aplicativo não conseguiu acessar o serviço local. Abra o VaultCenter pelo desktop.')
+    throw new Error(typeof err === 'string' ? err.replace(/^\[VAULTCENTER_LOCKED\] /, '') : t('O aplicativo não conseguiu acessar o serviço local. Abra o VaultCenter pelo desktop.'))
   }
 }
 
@@ -62,7 +63,7 @@ export function useTask() {
     setError('')
     setBusy(true)
     try { await operation() }
-    catch (err) { setError(err instanceof Error ? err.message : 'A operação não foi concluída. Tente novamente.') }
+    catch (err) { setError(err instanceof Error ? err.message : t('A operação não foi concluída. Tente novamente.')) }
     finally { running.current = false; setBusy(false) }
   }
   return { run, busy, error, setError }
@@ -81,8 +82,8 @@ export function keyTitle(path: string) {
 }
 
 export function projectTitle(p: Project, demo: boolean) {
-  if (demo && p.project === 'capas') return 'Gerador de capas'
-  if (demo && p.project === 'transcritor') return 'Transcritor'
+  if (demo && p.project === 'capas') return t('Gerador de capas')
+  if (demo && p.project === 'transcritor') return t('Transcritor')
   return p.project
 }
 export function basePath(prefix: string) {
@@ -90,16 +91,16 @@ export function basePath(prefix: string) {
 }
 
 export function account(ws: Workspace) {
-  return ws.demo ? 'Demonstração' : ws.local ? 'Neste dispositivo' : 'AWS •••• ' + ws.account.slice(-4)
+  return ws.demo ? t('Demonstração') : ws.local ? t('Neste dispositivo') : 'AWS •••• ' + ws.account.slice(-4)
 }
 
 export function spaceTitle(ws: Workspace) {
-  return ws.demo ? 'Demonstração' : ws.local ? 'Cofre local' : ws.workspace
+  return ws.demo ? t('Demonstração') : ws.local ? t('Cofre local') : ws.workspace
 }
 
 export function destination(ws: Workspace) {
-  return ws.local ? 'Cofre local neste dispositivo' : ws.demo ? 'Demonstração' :
-    ws.workspace + ' · ' + ws.region + ' · conta final ' + ws.account.slice(-4)
+  return ws.local ? t('Cofre local neste dispositivo') : ws.demo ? t('Demonstração') :
+    t('{workspace} · {region} · conta final {digits}', {workspace:ws.workspace, region:ws.region, digits:ws.account.slice(-4)})
 }
 
 export function bindingsFor(projects: Project[], path: string) {

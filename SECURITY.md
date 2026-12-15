@@ -38,7 +38,9 @@ O [MCP](docs/agents.md) aceita pedidos de geração, cadastro, importação e v�
 
 Na verificação local da versão 0.3.0 em 15/12/2026, o `cargo audit` leu três alertas de manutenção no `Cargo.lock` para `zbus_names`, `zvariant` e `zvariant_derive`. A árvore de dependências do build Linux x86-64 usa `dbus-secret-service` e exclui essas três bibliotecas. Confira novamente ao mudar de plataforma ou habilitar o backend assíncrono do chaveiro.
 
-O fluxo `checks.yml` fixa as ações por commit, consulta npm e RustSec e testa a integração com um chaveiro descartável. Para uma tag de versão `v*` compatível com o pacote, o fluxo prepara os arquivos Linux e um job separado assina as atestações de procedência pelo GitHub Actions. O fluxo não publica uma release automaticamente. Um build feito na sua máquina não recebe essa atestação.
+Os pacotes oficiais são compilados e testados localmente. A publicação de uma tag ou de um pull request não dispara builds. O arquivo `SHA256SUMS` acompanha a distribuição para Linux. Baixe-o junto dos pacotes e execute `sha256sum --check --ignore-missing SHA256SUMS` na pasta dos downloads. Compare o nome e o resultado de cada arquivo baixado.
+
+Para quem mantém um fork com GitHub Actions disponível, o fluxo opcional `checks.yml` só aceita disparo manual. Ele fixa as ações por commit, consulta npm e RustSec e testa um chaveiro descartável. Uma execução manual na tag da versão também pode produzir uma atestação. A publicação local não recebe essa atestação. Confira a origem descrita nas notas da versão.
 
 Para um pacote distribuído com atestação, confira o arquivo e a tag esperada pelo GitHub CLI. Substitua os campos pelos da versão que baixou.
 

@@ -50,6 +50,16 @@ fn propose(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
     )?;
     let p = project(store, w, data)?;
     ensure!(field(data, "revision")? == p.revision, INVALID);
+    propose_for(store, w, &p, data, None)
+}
+
+pub(crate) fn propose_for(
+    store: &mut Store,
+    w: &Workspace,
+    p: &Project,
+    data: &Value,
+    pinned_id: Option<&str>,
+) -> Result<Value> {
     let kind = field(data, "kind")?;
     let name = match kind {
         "generate" | "save" | "bind" => {
@@ -80,11 +90,15 @@ fn propose(store: &mut Store, w: &Workspace, data: &Value) -> Result<Value> {
         None => None,
         _ => bail!(INVALID),
     };
-    store.enqueue(&w.workspace, &p, kind, name, reference)
+    store.enqueue(&w.workspace, p, kind, name, reference, pinned_id)
 }
 
 fn view(req: &Request, w: &Workspace) -> Result<Value> {
     let mut out = json!(req);
+    if req.new_project() {
+        ensure!(w.local && req.env == "dev", INVALID);
+        out["newProject"] = json!(true);
+    }
     if matches!(req.kind.as_str(), "generate" | "save") {
         let name = req.name.as_deref().context(INVALID)?;
         let path = new_path(w, &req.project, &req.env, name);
@@ -290,8 +304,8 @@ async fn decision(
     }
     let req = store.pending(&w.workspace, id)?;
     let review = view(&req, w)?;
-    let p = project(store, w, &review)?;
-    req.verify_dir(&p)?;
+    let p = store.request_project(&req)?;
+    check_bindings(w, &p.bindings)?;
     if action == "requestReview" {
         return Ok(review);
     }

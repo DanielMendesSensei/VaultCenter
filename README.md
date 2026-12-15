@@ -6,6 +6,10 @@
 
 O VaultCenter é um aplicativo desktop em Rust e Tauri para organizar segredos de desenvolvimento. **O cofre local funciona offline e usa o chaveiro do sistema.** A conexão à AWS é opcional. Importe um `.env`, vincule a mesma chave a vários projetos e acompanhe qual versão cada um usou.
 
+## Idiomas e informações do aplicativo
+
+Escolha o idioma na tela de entrada ou em **Configurações**. O aplicativo usa o idioma do sistema na primeira abertura e inclui [50 opções de idioma](docs/languages.md) para uso offline. Em **Configurações → Sobre o VaultCenter**, confira a versão, a licença MIT, o código-fonte e o site do autor, [Daniel Mendes](https://senseidanielmendes.com/). No Linux, os links usam o navegador padrão via `gio` do GLib.
+
 ## Comece no seu computador
 
 1. Abra o VaultCenter e crie uma senha de pelo menos 12 caracteres. Se já usava a versão 0.1, entre com a mesma senha.
@@ -56,6 +60,8 @@ vaultcenter -w demo -p transcritor -e dev run -- simular
 ```
 
 A [CLI](docs/cli.md) também cria um `vault.toml` com referências portáveis. Para conectar uma IA, [configure o MCP de um projeto e ambiente](docs/agents.md). O servidor oferece diagnóstico e, se você habilitar, a execução de uma tarefa fixa já autorizada.
+
+Para usar o mesmo cliente com várias pastas, há um [mapa privado de projetos](docs/agents.md#usar-vários-projetos-locais-com-uma-configuração). Nesse modo, o servidor fica limitado ao cofre local de desenvolvimento, sem executar comandos. Em clientes sem pasta fixa, o seletor opcional do Linux exige o Zenity. O primeiro pedido de cada projeto mostra o diretório e pede autorização no aplicativo antes do cadastro.
 
 ### Pedidos da IA
 

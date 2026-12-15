@@ -1,3 +1,4 @@
+import { t, dateLocales, isMachineTranslated, previewEnglish, useLanguage } from './i18n'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { AlertCircle, Check, ChevronRight, LoaderCircle, Moon, Sun, X, type LucideIcon } from 'lucide-react'
 
@@ -6,7 +7,7 @@ export function Brand() {
 }
 
 export function ThemeToggle({ dark, toggle }: { dark: boolean; toggle: () => void }) {
-  const label = dark ? 'Usar tema claro' : 'Usar tema escuro'
+  const label = dark ? t('Usar tema claro') : t('Usar tema escuro')
   return <button type="button" className="icon-button" aria-label={label} title={label} onClick={toggle}>
     {dark ? <Sun size={17}/> : <Moon size={17}/>}
   </button>
@@ -37,18 +38,24 @@ export function Modal({ title, children, close, busy = false, wide = false }: {
   title: string; children: ReactNode; close: () => void; busy?: boolean; wide?: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const { language, original } = useLanguage()
   const label = useId()
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
     element.querySelector<HTMLElement>('[data-focus]')?.focus()
-    return () => element.close()
+    return () => { element.close(); previewEnglish(false) }
   }, [])
   return <dialog ref={dialog} className={wide ? 'wide' : ''} aria-labelledby={label}
     onCancel={event => { event.preventDefault(); if (!busy) close() }}>
     <header className="between">
       <h2 id={label}>{title}</h2>
-      <button type="button" className="icon-button" disabled={busy} onClick={close} aria-label="Fechar"><X size={18}/></button>
+      <div className="row compact">
+        {(original || isMachineTranslated(language.code)) &&
+          <button type="button" className="mini ghost" lang={original?.code ?? 'en'} disabled={busy}
+            onClick={() => previewEnglish(!original)}>{original?.name ?? 'English'}</button>}
+        <button type="button" className="icon-button" disabled={busy} onClick={close} aria-label={t('Fechar')}><X size={18}/></button>
+      </div>
     </header>
     {children}
   </dialog>
@@ -59,7 +66,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 }
 
 export function PasswordField({busy}: {busy: boolean}) {
-  return <Field label="Senha local">
+  return <Field label={t('Senha local')}>
     <input data-focus name="password" type="password" autoComplete="off" required disabled={busy}/>
   </Field>
 }
@@ -75,8 +82,8 @@ export function Actions({ busy, label, close, disabled, children }: {
   busy: boolean; label: string; close: () => void; disabled?: boolean; children?: ReactNode
 }) {
   return <footer className="actions">{children}
-    <button type="button" onClick={close} disabled={busy}>Cancelar</button>
-    <button type="submit" className="primary" disabled={disabled || busy}>{busy ? <Loader>Aguarde</Loader> : label}</button>
+    <button type="button" onClick={close} disabled={busy}>{t('Cancelar')}</button>
+    <button type="submit" className="primary" disabled={disabled || busy}>{busy ? <Loader>{t('Aguarde')}</Loader> : label}</button>
   </footer>
 }
 
@@ -85,10 +92,10 @@ export function Trail({ value }: { value: string }) {
 }
 
 export function readableDate(input?: number | string | null, withTime = false) {
-  if (input == null) return 'Sem registro'
+  if (input == null) return t('Sem registro')
   const d = new Date(typeof input === 'number' && input < 1e12 ? input * 1000 : input)
-  if (Number.isNaN(d.getTime())) return 'Sem registro'
-  return new Intl.DateTimeFormat('pt-BR', withTime
+  if (Number.isNaN(d.getTime())) return t('Sem registro')
+  return new Intl.DateTimeFormat(dateLocales(), withTime
     ? { dateStyle: 'short', timeStyle: 'short' }
     : { day: '2-digit', month: 'short', year: 'numeric' }).format(d)
 }

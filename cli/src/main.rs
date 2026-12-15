@@ -1,3 +1,4 @@
+mod chooser;
 mod manifest;
 mod mcp;
 mod options;
@@ -14,7 +15,7 @@ use std::{
     process::ExitCode,
 };
 use tokio::runtime::Runtime;
-use vaultcenter_core::{access, dispatch};
+use vaultcenter_core::{access, dispatch, project_map::MappedProject};
 use zeroize::Zeroizing;
 
 fn main() -> ExitCode {
@@ -216,12 +217,50 @@ fn run(args: Cli) -> Result<u8> {
         .worker_threads(2)
         .enable_all()
         .build()?;
+    if let Action::Mcp {
+        project_map: Some(path),
+        choose_project,
+        command,
+    } = &args.action
+    {
+        ensure!(
+            args.workspace.is_none()
+                && args.project.is_none()
+                && args.env == "dev"
+                && command.is_empty(),
+            "O mapa escolhe um projeto local de desenvolvimento sem execução de comandos."
+        );
+        if *choose_project {
+            let chooser = chooser::Chooser::new(path)?;
+            mcp::serve(io::stdin().lock(), io::stdout().lock(), false, chooser)?;
+            return Ok(0);
+        }
+        let mapped = MappedProject::resolve(path)?;
+        let scope = Scope {
+            workspace: mapped.as_ref().map(|p| p.workspace().into()),
+            project: mapped.as_ref().map(|p| p.project().into()),
+            env: "dev".into(),
+        };
+        let bound = Session {
+            rt,
+            scope,
+            command: Vec::new(),
+            revision: mapped
+                .as_ref()
+                .map(|p| p.revision().into())
+                .unwrap_or_default(),
+            prefix: mapped.as_ref().map(|p| p.prefix().into()),
+            mapped,
+        };
+        mcp::serve(io::stdin().lock(), io::stdout().lock(), false, bound)?;
+        return Ok(0);
+    }
     let scope = Scope {
         workspace: rt.block_on(default_workspace(&args.action, args.workspace))?,
         project: args.project,
         env: args.env,
     };
-    if let Action::Mcp { command } = args.action {
+    if let Action::Mcp { command, .. } = args.action {
         // Fail closed on missing/unknown scope, before reading any client data.
         let revision = rt.block_on(scope.registered())?["revision"]
             .as_str()
@@ -241,6 +280,7 @@ fn run(args: Cli) -> Result<u8> {
             command,
             revision,
             prefix,
+            mapped: None,
         };
         mcp::serve(
             io::stdin().lock(),
@@ -530,10 +570,22 @@ struct Session {
     command: Vec<String>,
     revision: String,
     prefix: Option<String>,
+    mapped: Option<MappedProject>,
 }
 
 impl mcp::BoundProject for Session {
+    fn share_bindings(&self) -> bool {
+        true
+    }
+
+    fn registered(&self) -> bool {
+        self.scope.project.is_some() && self.mapped.as_ref().is_none_or(MappedProject::registered)
+    }
+
     fn check(&mut self) -> Option<mcp::Report> {
+        if let Some(mapped) = &self.mapped {
+            mapped.verify().ok()?;
+        }
         self.rt.block_on(async {
             let row = self.scope.registered().await.ok()?;
             if row["revision"] != self.revision {
@@ -576,6 +628,9 @@ impl mcp::BoundProject for Session {
     }
 
     fn request(&mut self, name: &str) -> bool {
+        if self.mapped.as_ref().is_some_and(|p| p.verify().is_err()) {
+            return false;
+        }
         self.rt
             .block_on(request(&self.scope, name, Some(&self.revision)))
             .is_ok_and(|v| v["ok"] == true)
@@ -586,6 +641,17 @@ impl mcp::BoundProject for Session {
     }
 
     fn propose_or_check(&mut self, request: mcp::Request<'_>) -> Option<Value> {
+        if let Some(mapped) = &self.mapped {
+            return match request {
+                mcp::Request::Propose {
+                    kind,
+                    name,
+                    reference,
+                } => mapped.propose(kind, name, reference),
+                mcp::Request::Status(id) => mapped.status(id),
+            }
+            .ok();
+        }
         let mut data = self.scope.payload().ok()?;
         let action = match request {
             mcp::Request::Propose {

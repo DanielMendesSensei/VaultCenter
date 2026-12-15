@@ -1,7 +1,7 @@
 //! The MCP peer can propose a change, but only the unlocked desktop can
 //! decide it. Build consent from a fresh catalogue snapshot, not a WebView
 //! copy. The core checks this exact snapshot again after native consent.
-use super::{confirm, confirmation, destination, get, Gate};
+use super::{confirm, confirmation, destination, get, Gate, Locale};
 use anyhow::{bail, ensure, Context, Result};
 use serde_json::{json, Value};
 use vaultcenter_core::{dispatch, provider};
@@ -31,12 +31,13 @@ fn validate_fields(action: &str, data: &Value) -> Result<()> {
 
 // Only non-secret, allowlisted fields reach the native dialog. Caller-supplied
 // paths represent the owner's selection and must be displayed in full.
-fn message(
+fn localized_message(
     action: &str,
     data: &Value,
     review: &Value,
     workspace: &Value,
     has_value: bool,
+    locale: Locale,
 ) -> Result<String> {
     ensure!(
         get(review, "workspace")? == get(data, "workspace")?
@@ -70,8 +71,19 @@ fn message(
     } else {
         ensure!(data.get("file").is_none(), INVALID);
     }
-    let mut description = format!("Pedido da IA · {label}");
+    let mut description = format!(
+        "{} · {}",
+        locale.label("Pedido da IA"),
+        locale.notice(label)
+    );
     if action == "approveRequest" {
+        if let Some(new_project) = review.get("newProject") {
+            if new_project.as_bool().context(INVALID)? {
+                ensure!(workspace["local"] == true, INVALID);
+                description.push('\n');
+                description.push_str(&locale.notice("O novo projeto também será cadastrado no cofre local com a pasta e o ambiente exibidos."));
+            }
+        }
         let bindings = data["bindings"].as_object().context(INVALID)?;
         let prefix = get(workspace, "prefix")?;
         ensure!(
@@ -95,9 +107,10 @@ fn message(
             );
         }
         target["bindings"] = data["bindings"].clone();
-        description.push_str("\nAlterar vínculos revoga as permissões dos comandos. A IA receberá nomes e caminhos aprovados, sem os valores.");
+        description.push('\n');
+        description.push_str(&locale.notice("Alterar vínculos revoga as permissões dos comandos. A IA receberá nomes e caminhos aprovados, sem os valores."));
     }
-    Ok(confirmation(&description, &target, workspace))
+    Ok(confirmation(&description, &target, workspace, locale))
 }
 
 pub(super) async fn handle(
@@ -106,6 +119,7 @@ pub(super) async fn handle(
     action: &str,
     mut data: Value,
     secret: Option<Zeroizing<String>>,
+    locale: Locale,
 ) -> Result<Value> {
     // Authentication has consumed this field, leaving a null placeholder.
     if let Some(fields) = data.as_object_mut() {
@@ -117,9 +131,10 @@ pub(super) async fn handle(
         let scope = json!({"workspace": data["workspace"], "id": data["id"]});
         let review = dispatch("requestReview", scope).await?;
         let workspace = destination(action, &data).await?;
-        let description = message(action, &data, &review, &workspace, secret.is_some())?;
+        let description =
+            localized_message(action, &data, &review, &workspace, secret.is_some(), locale)?;
         gate.verify(ticket)?;
-        confirm(description).await?;
+        confirm(description, locale).await?;
         gate.verify(ticket)?;
         data["review"] = review;
         if let Some(mut value) = secret {
@@ -135,6 +150,23 @@ pub(super) async fn handle(
 mod tests {
     use super::*;
 
+    fn message(
+        action: &str,
+        data: &Value,
+        review: &Value,
+        workspace: &Value,
+        has_value: bool,
+    ) -> Result<String> {
+        localized_message(
+            action,
+            data,
+            review,
+            workspace,
+            has_value,
+            Locale::default(),
+        )
+    }
+
     fn scope() -> Value {
         json!({"workspace":"private","id":"test-id"})
     }
@@ -149,6 +181,40 @@ mod tests {
             "id":"test-id", "revision":"original", "dir":"/trusted/project",
             "kind":kind, "name":"APP_KEY", "defaultPath":"/local/editor/dev/APP_KEY"
         })
+    }
+
+    #[test]
+    fn new_project_consent_uses_only_the_fresh_local_review() {
+        let mut input = scope();
+        input["bindings"] = json!({"APP_KEY":"/local/editor/dev/APP_KEY"});
+        let mut request = review("generate");
+        request["newProject"] = json!(true);
+        let en = Locale::new(Some("en"));
+        let ws = workspace();
+        let text = localized_message("approveRequest", &input, &request, &ws, false, en).unwrap();
+        for phrase in [
+            "AI request",
+            "new project",
+            "local vault",
+            "Directory: /trusted/project",
+            "Environment: dev",
+            "APP_KEY → /local/editor/dev/APP_KEY",
+        ] {
+            assert!(text.contains(phrase), "{phrase}");
+        }
+        let mut cloud = ws.clone();
+        cloud["local"] = json!(false);
+        assert!(message("approveRequest", &input, &request, &cloud, false).is_err());
+        request["newProject"] = json!("true");
+        assert!(message("approveRequest", &input, &request, &ws, false).is_err());
+        request["newProject"] = json!(false);
+        assert!(
+            !localized_message("approveRequest", &input, &request, &ws, false, en)
+                .unwrap()
+                .contains("new project")
+        );
+        input["newProject"] = json!(true);
+        assert!(validate_fields("approveRequest", &input).is_err());
     }
 
     #[test]
@@ -250,7 +316,7 @@ mod tests {
             } else {
                 scope()
             };
-            let err = handle(&gate, 0, action, data.clone(), None)
+            let err = handle(&gate, 0, action, data.clone(), None, Locale::default())
                 .await
                 .unwrap_err();
             assert_eq!(err.to_string(), super::super::LOCKED);

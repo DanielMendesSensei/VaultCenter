@@ -49,10 +49,15 @@ impl Sandbox {
         args: &[&str],
         input: String,
     ) -> Vec<Value> {
-        let mut child = self
-            .cmd()
-            .args(["-w", workspace, "-p", project, "-e", "dev", "mcp"])
-            .args(args)
+        Self::exchange(
+            self.cmd()
+                .args(["-w", workspace, "-p", project, "-e", "dev", "mcp"])
+                .args(args),
+            input,
+        )
+    }
+    fn exchange(command: &mut Command, input: String) -> Vec<Value> {
+        let mut child = command
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
@@ -82,6 +87,209 @@ impl Sandbox {
         text.lines()
             .map(|line| serde_json::from_str(line).unwrap())
             .collect()
+    }
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn chooser_has_no_implicit_scope_or_catalogue_access_without_a_local_selection() {
+    use std::os::unix::fs::PermissionsExt;
+    let s = Sandbox(tempdir().unwrap());
+    let root = s.0.path().canonicalize().unwrap();
+    let map = root.join("map.json");
+    fs::write(
+        &map,
+        json!([{"dir":root,"project":"super-private"}]).to_string(),
+    )
+    .unwrap();
+    fs::set_permissions(&map, fs::Permissions::from_mode(0o600)).unwrap();
+    let args = [
+        "mcp",
+        "--project-map",
+        map.to_str().unwrap(),
+        "--choose-project",
+    ];
+    let mut cmd = s.cmd();
+    cmd.args(args)
+        .env_remove("DISPLAY")
+        .env_remove("WAYLAND_DISPLAY");
+    let replies = Sandbox::exchange(
+        &mut cmd,
+        init()
+            + &line(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}))
+            + &call(3, "vaultcenter_generate", json!({"name":"MODEL_KEY"}))
+            + &call(
+                4,
+                "vaultcenter_request_status",
+                json!({"id":"44444444-3333-4222-a111-000000000000"}),
+            )
+            + &call(5, "vaultcenter_bind", json!({"name":"ALIAS","dir":root}))
+            + &call(
+                6,
+                "vaultcenter_save",
+                json!({"name":"TOKEN","project":"super-private"}),
+            )
+            + &call(7, "vaultcenter_run", json!({}))
+            + &call(8, "vaultcenter_status", json!({}))
+            + &call(9, "vaultcenter_request_access", json!({"name":"TOKEN"})),
+    );
+    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 5);
+    for r in &replies[2..4] {
+        assert_eq!(
+            r["result"]["structuredContent"]["error"],
+            "request_unavailable"
+        );
+    }
+    assert!(replies[4..].iter().all(|r| r["error"]["code"] == -32602));
+    assert!(!root.join("data").exists());
+    assert!(!s.invoke(&["mcp", "--choose-project"]).status.success());
+    assert!(!s
+        .cmd()
+        .args(args)
+        .args(["--", "true"])
+        .output()
+        .unwrap()
+        .status
+        .success());
+}
+
+#[cfg(unix)]
+#[test]
+fn mapped_mcp_pins_the_deepest_root_and_never_registers_a_project() {
+    use std::os::unix::fs::{symlink, PermissionsExt};
+    let s = Sandbox(tempdir().unwrap());
+    let root = s.0.path().canonicalize().unwrap();
+    let top = root.join("app");
+    let nested = top.join("api");
+    let sub = nested.join("src");
+    let adjacent = root.join("app-other");
+    fs::create_dir_all(&sub).unwrap();
+    fs::create_dir(&adjacent).unwrap();
+    let map = root.join("private.json");
+    let args = ["mcp", "--project-map", map.to_str().unwrap()];
+    let entries = json!([{"dir":nested,"project":"backend"},{"dir":top,"project":"frontend"}]);
+    fs::write(&map, entries.to_string()).unwrap();
+    fs::set_permissions(&map, fs::Permissions::from_mode(0o600)).unwrap();
+    let exchange = |dir: &std::path::Path, msgs: String| {
+        Sandbox::exchange(s.cmd().current_dir(dir).args(args), init() + &msgs)
+    };
+    let list = line(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}));
+    let generate = call(3, "vaultcenter_generate", json!({"name":"TOKEN"}));
+    let disabled = exchange(
+        &adjacent,
+        list.clone()
+            + &generate
+            + &call(4, "vaultcenter_status", json!({}))
+            + &call(5, "vaultcenter_run", json!({}))
+            + &call(6, "vaultcenter_request_access", json!({"name":"TOKEN"})),
+    );
+    assert_eq!(disabled[1]["result"]["tools"], json!([]));
+    assert!(disabled[2..].iter().all(|r| r["error"]["code"] == -32602));
+    assert!(!root.join("data").exists());
+    // An exact root blocks inheritance from a broader parent. A separate
+    // missing checkout cannot interfere with the remaining routes.
+    fs::write(
+        &map,
+        json!([
+            {"dir":root.join("missing"),"project":"absent"},
+            {"dir":top,"project":"frontend"},
+            {"dir":nested,"project":"backend","exact":true}
+        ])
+        .to_string(),
+    )
+    .unwrap();
+    assert_eq!(
+        exchange(&sub, list.clone())[1]["result"]["tools"],
+        json!([])
+    );
+    assert!(!root.join("data").exists());
+    assert_eq!(
+        exchange(&nested, list.clone())[1]["result"]["tools"]
+            .as_array()
+            .unwrap()
+            .len(),
+        5
+    );
+    fs::write(&map, entries.to_string()).unwrap();
+    // Neither a local project file nor protocol arguments may override scope.
+    fs::write(sub.join("vault.toml"), "project = 'frontend'").unwrap();
+    let replies = exchange(
+        &sub,
+        list + &generate
+            + &call(4, "vaultcenter_save", json!({"name":"MODEL_KEY"}))
+            + &call(5, "vaultcenter_bind", json!({"name":"ALIAS"}))
+            + &call(6, "vaultcenter_import", json!({}))
+            + &call(
+                7,
+                "vaultcenter_generate",
+                json!({"name":"TOKEN","project":"frontend"}),
+            )
+            + &call(8, "vaultcenter_import", json!({"dir":top}))
+            + &call(9, "vaultcenter_run", json!({}))
+            + &call(10, "vaultcenter_status", json!({}))
+            + &call(11, "vaultcenter_request_access", json!({"name":"TOKEN"})),
+    );
+    assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 5);
+    for r in &replies[2..6] {
+        assert_eq!(r["result"]["structuredContent"]["status"], "pending");
+    }
+    assert!(replies[6..].iter().all(|r| r["error"]["code"] == -32602));
+    let receipt = &replies[2]["result"]["structuredContent"];
+    let status = call(
+        12,
+        "vaultcenter_request_status",
+        json!({"id":receipt["id"]}),
+    );
+    assert_eq!(
+        exchange(&nested, status.clone())[1]["result"]["structuredContent"],
+        *receipt
+    );
+    assert_eq!(exchange(&top, status.clone())[1]["result"]["isError"], true);
+    assert_ne!(
+        exchange(&top, generate)[1]["result"]["structuredContent"]["id"],
+        receipt["id"]
+    );
+    // A different root with the same slug also cannot read the other receipt.
+    fs::write(&map, json!([{"dir":top,"project":"backend"}]).to_string()).unwrap();
+    assert_eq!(exchange(&top, status)[1]["result"]["isError"], true);
+    assert_eq!(s.json(&["projects"]), json!([]));
+    fs::write(&map, entries.to_string()).unwrap();
+    for extra in [
+        &["-p", "other"][..],
+        &["-w", "local"],
+        &["-e", "prod"],
+        &["--", "true"],
+    ] {
+        assert!(!s
+            .cmd()
+            .current_dir(&top)
+            .args(args)
+            .args(extra)
+            .output()
+            .unwrap()
+            .status
+            .success());
+    }
+    let link = root.join("link");
+    symlink(&map, &link).unwrap();
+    assert!(!s
+        .invoke(&["mcp", "--project-map", link.to_str().unwrap()])
+        .status
+        .success());
+    fs::set_permissions(&map, fs::Permissions::from_mode(0o644)).unwrap();
+    assert!(!s.invoke(&args).status.success());
+    fs::set_permissions(&map, fs::Permissions::from_mode(0o600)).unwrap();
+    for invalid in [
+        json!([{"dir":top,"project":"a"},{"dir":top,"project":"b"}]),
+        json!([{"dir":top,"project":"a"},{"dir":nested,"project":"a"}]),
+        json!([{"dir":top,"project":"a","workspace":"aws"}]),
+        json!([{"dir":top,"project":"a","exact":"false"}]),
+        json!([{"dir":top,"project":"../a"}]),
+        json!([{"dir":"relative","project":"a"}]),
+        json!([{"dir":nested.join(".."),"project":"a"}]),
+    ] {
+        fs::write(&map, invalid.to_string()).unwrap();
+        assert!(!s.invoke(&args).status.success());
     }
 }
 
@@ -171,6 +379,36 @@ fn mcp_local_approval_inbox() {
         s.scoped_mcp("local", "other", &[], init() + &status)[1]["result"]["isError"],
         true
     );
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let root = dir.canonicalize().unwrap();
+        let child = root.join("nested");
+        fs::create_dir(&child).unwrap();
+        let map = root.join("private.json");
+        fs::write(&map, json!([{"dir":root,"project":"editor"}]).to_string()).unwrap();
+        fs::set_permissions(&map, fs::Permissions::from_mode(0o600)).unwrap();
+        let args = ["mcp", "--project-map", map.to_str().unwrap()];
+        let replies = Sandbox::exchange(
+            s.cmd().current_dir(&child).args(args),
+            init()
+                + &line(json!({"jsonrpc":"2.0","id":2,"method":"tools/list"}))
+                + &status
+                + &call(10, "vaultcenter_run", json!({})),
+        );
+        assert_eq!(replies[1]["result"]["tools"].as_array().unwrap().len(), 7);
+        assert_eq!(replies[2]["result"]["structuredContent"], *first);
+        assert_eq!(replies[3]["error"]["code"], -32602);
+        fs::write(&map, json!([{"dir":child,"project":"editor"}]).to_string()).unwrap();
+        assert!(!s
+            .cmd()
+            .current_dir(&child)
+            .args(args)
+            .output()
+            .unwrap()
+            .status
+            .success());
+    }
 
     let mut unsafe_requests = line(json!({"jsonrpc":"2.0","method":"tools/call","params":{
         "name":"vaultcenter_save","arguments":{"name":"IGNORED"}

@@ -81,7 +81,7 @@ fn check_directory(dir: &Path) -> Result<()> {
     Ok(())
 }
 
-fn check_file(md: &fs::Metadata) -> Result<()> {
+pub(crate) fn check_file(md: &fs::Metadata) -> Result<()> {
     ensure!(md.is_file(), "Arquivo privado inválido. Não use links.");
     #[cfg(unix)]
     {
