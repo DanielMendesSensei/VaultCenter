@@ -3,6 +3,7 @@
 site_name: VaultCenter
 site_description: Segredos de desenvolvimento no seu computador ou no AWS Parameter Store, com aprovação do dono.
 site_author: Daniel Mendes
+site_url: https://vaultcenter.pages.dev/
 repo_url: https://github.com/DanielMendesSensei/VaultCenter
 repo_name: DanielMendesSensei/VaultCenter
 edit_uri: ""
