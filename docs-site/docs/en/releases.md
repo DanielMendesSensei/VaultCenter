@@ -1,6 +1,16 @@
 # Releases
 
-VaultCenter follows semantic versioning. The packages for each published version are on the [GitHub releases page](https://github.com/DanielMendesSensei/VaultCenter/releases), together with the `SHA256SUMS` file. All the versions below were released on December 15, 2026.
+VaultCenter follows semantic versioning. The packages for each published version are on the [GitHub releases page](https://github.com/DanielMendesSensei/VaultCenter/releases), together with the `SHA256SUMS` file. Version 0.7.1 was released on December 16, 2026; the other versions below were released on December 15, 2026.
+
+## 0.7.1 {#0-7-1}
+
+MCP App fix.
+
+- The review card works again in Claude and Codex. In versions 0.6.0 and 0.7.0, the client blocked the card's script because the script hash in the Content Security Policy (CSP) was out of date.
+- The card is now called MCP App and follows the app's design system.
+- A new test compares the script hash with the CSP and with the published version, so the defect does not come back.
+
+The card ships inside `vaultcenter`. After you update, restart the AI client so that the MCP process loads the new version.
 
 ## 0.7.0 {#0-7-0}
 

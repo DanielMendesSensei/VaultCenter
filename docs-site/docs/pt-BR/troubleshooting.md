@@ -34,7 +34,7 @@ Pedidos pendentes expiram em 15 minutos. Peça de novo ao agente e abra **Pedido
 
 ## O cartão aparece sem botões {#o-cartao-aparece-sem-botoes}
 
-Nas versões 0.6.0 e 0.7.0, o cartão do MCP App fica parado em "Review in VaultCenter", sem **Revisar neste computador**. O cliente bloqueia o script do cartão porque o hash dele na política de segurança (CSP) do cartão ficou desatualizado nessas versões. O pedido continua válido: abra **Cofre local → Pedidos da IA** no app e aprove por lá. A correção entra na próxima versão.
+Nas versões 0.6.0 e 0.7.0, o cartão do MCP App fica parado em "Review in VaultCenter", sem **Revisar neste computador**. O cliente bloqueia o script do cartão porque o hash dele na política de segurança (CSP) do cartão ficou desatualizado nessas versões. A versão 0.7.1 corrige o defeito: atualize o VaultCenter e reinicie o cliente de IA. Até atualizar, o pedido continua válido: abra **Cofre local → Pedidos da IA** no app e aprove por lá.
 
 ## O seletor de projeto não aparece {#o-seletor-de-projeto-nao-aparece}
 

@@ -34,7 +34,7 @@ Pending requests expire in 15 minutes. Ask the agent again and open **AI request
 
 ## The card appears without buttons {#o-cartao-aparece-sem-botoes}
 
-In versions 0.6.0 and 0.7.0, the MCP App card stays stuck on "Review in VaultCenter", without **Review on this computer**. The client blocks the card's script because the script hash in the card's Content Security Policy (CSP) was out of date in those versions. The request is still valid: open **Local vault → AI requests** in the app and approve it there. The fix ships in the next release.
+In versions 0.6.0 and 0.7.0, the MCP App card stays stuck on "Review in VaultCenter", without **Review on this computer**. The client blocks the card's script because the script hash in the card's Content Security Policy (CSP) was out of date in those versions. Version 0.7.1 fixes it: update VaultCenter and restart the AI client. Until you update, the request is still valid: open **Local vault → AI requests** in the app and approve it there.
 
 ## The project picker does not appear {#o-seletor-de-projeto-nao-aparece}
 

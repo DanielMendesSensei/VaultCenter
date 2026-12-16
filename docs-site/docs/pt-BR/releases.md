@@ -1,6 +1,16 @@
 # Versões
 
-O VaultCenter segue versionamento semântico. Os pacotes de cada versão publicada estão na [página de versões do GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), com o arquivo `SHA256SUMS`. Todas as versões abaixo saíram em 15/12/2026.
+O VaultCenter segue versionamento semântico. Os pacotes de cada versão publicada estão na [página de versões do GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), com o arquivo `SHA256SUMS`. A 0.7.1 saiu em 16/12/2026; as demais versões abaixo saíram em 15/12/2026.
+
+## 0.7.1 {#0-7-1}
+
+Correção do MCP App.
+
+- O cartão de revisão volta a funcionar no Claude e no Codex. Nas versões 0.6.0 e 0.7.0, o cliente bloqueava o script do cartão porque o hash dele na política de segurança (CSP) estava desatualizado.
+- O cartão passa a se chamar MCP App e segue o design system do app.
+- Um teste novo compara o hash do script com a CSP e com a versão publicada, para o defeito não voltar.
+
+O cartão vem dentro do `vaultcenter`. Depois de atualizar, reinicie o cliente de IA para o processo MCP carregar a versão nova.
 
 ## 0.7.0 {#0-7-0}
 
