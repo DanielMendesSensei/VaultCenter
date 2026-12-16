@@ -12,6 +12,9 @@ request that sent you here. Work from the repository root.
   your language. When a bold label such as `**Cofre local → Pedidos da IA**` appears, look up
   each Portuguese part as a key and use its value, so readers find the same words on screen.
   For a label that is not a key, translate naturally and keep the same term on every page.
+  In a right-to-left language (`"rtl": true` in `src/locales/languages.json`), write the
+  arrow of these menu paths as `←`: Unicode does not mirror `→`, so it would point back to
+  the first item.
   The catalogs also show the register (formal or informal address) to use.
 - A finished English translation is in `docs-site/docs/en/`. You may read it to understand a
   sentence, but translate from the Portuguese source.

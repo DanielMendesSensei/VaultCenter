@@ -37,7 +37,7 @@ O português do Brasil é a língua de origem. As páginas ficam em `docs-site/d
 uv venv docs-site/.venv
 uv pip install --python docs-site/.venv/bin/python -r docs-site/requirements.txt
 docs-site/.venv/bin/python docs-site/tools/build_config.py
-docs-site/.venv/bin/mkdocs serve -f docs-site/mkdocs.yml
+docs-site/.venv/bin/python docs-site/tools/build_site.py serve -f docs-site/mkdocs.yml
 ```
 
 O `build_config.py` gera o `mkdocs.yml` e inclui só os idiomas com todas as páginas traduzidas. Ao mudar uma página em português, atualize as traduções ou avise no pull request quais ficaram para trás. Mantenha os identificadores de título (`{#...}`), os blocos de código e os caminhos sem tradução.
