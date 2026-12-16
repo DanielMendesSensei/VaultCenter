@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if config.extra.ai_notice %}
+    <div class="vc-notice" role="note">
+      {% include ".icons/lucide/languages.svg" %}
+      <span>{{ config.extra.ai_notice }}</span>
+    </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}

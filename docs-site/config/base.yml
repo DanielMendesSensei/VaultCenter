@@ -1,0 +1,123 @@
+# Shared MkDocs settings. tools/build_config.py writes mkdocs.yml from this file
+# and the per-language files in i18n/. Paths are relative to docs-site/.
+site_name: VaultCenter
+site_description: Segredos de desenvolvimento no seu computador ou no AWS Parameter Store, com aprovação do dono.
+site_author: Daniel Mendes
+repo_url: https://github.com/DanielMendesSensei/VaultCenter
+repo_name: DanielMendesSensei/VaultCenter
+edit_uri: ""
+copyright: VaultCenter · MIT · <a href="https://senseidanielmendes.com/">Daniel Mendes</a>
+docs_dir: docs
+site_dir: site
+
+theme:
+  name: material
+  custom_dir: overrides
+  language: pt-BR
+  font: false
+  logo: assets/images/logo.png
+  favicon: assets/images/logo.png
+  icon:
+    repo: lucide/github
+  palette:
+    - media: "(prefers-color-scheme)"
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-auto
+        name: Tema do sistema
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Tema claro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Tema escuro
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra_css:
+  - assets/css/vaultcenter.css
+extra_javascript:
+  - assets/js/language.js
+
+extra:
+  generator: false
+  social:
+    - icon: lucide/github
+      link: https://github.com/DanielMendesSensei/VaultCenter
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      options:
+        custom_icons:
+          - !relative $config_dir/overrides/.icons
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: info
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
+
+nav:
+  - index.md
+  - Primeiros passos:
+      - install.md
+      - ai-setup.md
+      - quickstart.md
+      - concepts.md
+  - Guias:
+      - local-vault.md
+      - aws.md
+      - rotation.md
+      - temporary-sessions.md
+      - s3-backup.md
+      - local-apps.md
+  - Integrações:
+      - cli.md
+      - agents.md
+      - providers.md
+  - Referência:
+      - security.md
+      - troubleshooting.md
+      - languages.md
+      - releases.md
+      - contributing.md
