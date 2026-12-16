@@ -37,7 +37,7 @@ Brazilian Portuguese is the source language. The pages live in `docs-site/docs/p
 uv venv docs-site/.venv
 uv pip install --python docs-site/.venv/bin/python -r docs-site/requirements.txt
 docs-site/.venv/bin/python docs-site/tools/build_config.py
-docs-site/.venv/bin/mkdocs serve -f docs-site/mkdocs.yml
+docs-site/.venv/bin/python docs-site/tools/build_site.py serve -f docs-site/mkdocs.yml
 ```
 
 `build_config.py` generates `mkdocs.yml` and includes only the languages that have every page translated. When you change a page in Portuguese, update the translations or say in the pull request which ones are now out of date. Keep heading identifiers (`{#...}`), code blocks and paths untranslated.

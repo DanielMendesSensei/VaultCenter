@@ -165,7 +165,1591 @@ plugins:
                 toggle:
                   icon: material/weather-night
                   name: "Dark theme"
+        - locale: zh-Hans
+          name: "简体中文"
+          build: true
+          site_description: "把开发密钥保存在你的电脑上，或放在 AWS Parameter Store 中，并由所有者批准使用。"
+          nav_translations:
+            "Primeiros passos": "入门"
+            "Guias": "指南"
+            "Integrações": "集成"
+            "Referência": "参考"
+          extra:
+            ai_notice: "本页由 AI 翻译，尚未经过母语者审校。如有不清楚之处，请用语言选择器阅读英文或葡萄牙语版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跟随系统主题"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "浅色主题"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色主题"
+        - locale: hi
+          name: "हिन्दी"
+          build: true
+          site_description: "आपके कंप्यूटर पर या AWS Parameter Store में डेवलपमेंट सीक्रेट, मालिक की मंज़ूरी के साथ।"
+          nav_translations:
+            "Primeiros passos": "शुरुआत करें"
+            "Guias": "गाइड"
+            "Integrações": "इंटीग्रेशन"
+            "Referência": "संदर्भ"
+          extra:
+            ai_notice: "इस पेज का अनुवाद AI से किया गया है और अभी हिन्दी भाषियों ने इसकी समीक्षा नहीं की है। कुछ अस्पष्ट लगे तो भाषा चयनकर्ता से इसे अंग्रेज़ी या पुर्तगाली में पढ़ें।"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "सिस्टम थीम"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "हल्की थीम"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "गहरी थीम"
+        - locale: es
+          name: "Español"
+          build: true
+          site_description: "Secretos de desarrollo en tu equipo o en AWS Parameter Store, con la aprobación del propietario."
+          nav_translations:
+            "Primeiros passos": "Primeros pasos"
+            "Guias": "Guías"
+            "Integrações": "Integraciones"
+            "Referência": "Referencia"
+          extra:
+            ai_notice: "Esta página se ha traducido con IA y todavía no la han revisado hablantes nativos. Si algo no queda claro, usa el selector de idioma para leerla en inglés o en portugués."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Tema del sistema"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Tema claro"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Tema oscuro"
+        - locale: ar
+          name: "العربية"
+          build: true
+          site_description: "أسرار التطوير على حاسوبك أو في AWS Parameter Store، بموافقة المالك."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكاملات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "ترجمت هذه الصفحة بالذكاء الاصطناعي ولم يراجعها متحدثون أصليون بعد. وإذا كان شيء غير واضح، فاستخدم محدّد اللغة لقراءتها بالإنجليزية أو بالبرتغالية."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سمة النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "السمة الفاتحة"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "السمة الداكنة"
+        - locale: fr
+          name: "Français"
+          build: true
+          site_description: "Des secrets de développement sur votre ordinateur ou dans AWS Parameter Store, avec l’approbation du propriétaire."
+          nav_translations:
+            "Primeiros passos": "Premiers pas"
+            "Guias": "Guides"
+            "Integrações": "Intégrations"
+            "Referência": "Référence"
+          extra:
+            ai_notice: "Cette page a été traduite par IA et n’a pas encore été relue par des locuteurs natifs. Si un passage n’est pas clair, utilisez le sélecteur de langue pour la lire en anglais ou en portugais."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Thème du système"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Thème clair"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Thème sombre"
+        - locale: bn
+          name: "বাংলা"
+          build: true
+          site_description: "আপনার কম্পিউটারে বা AWS Parameter Store-এ ডেভেলপমেন্টের সিক্রেট, মালিকের অনুমোদনসহ।"
+          nav_translations:
+            "Primeiros passos": "শুরু করা"
+            "Guias": "গাইড"
+            "Integrações": "ইন্টিগ্রেশন"
+            "Referência": "রেফারেন্স"
+          extra:
+            ai_notice: "এই পৃষ্ঠাটি AI দিয়ে অনূদিত এবং এখনো মাতৃভাষী পাঠকেরা পর্যালোচনা করেননি। কিছু অস্পষ্ট লাগলে ভাষা নির্বাচক দিয়ে ইংরেজি বা পর্তুগিজ সংস্করণ পড়ুন।"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "সিস্টেমের থিম"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "হালকা থিম"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "গাঢ় থিম"
         - locale: pt-BR
           name: "Português (Brasil)"
           default: true
           build: true
+        - locale: ru
+          name: "Русский"
+          build: true
+          site_description: "Секреты разработки на вашем компьютере или в AWS Parameter Store, с подтверждением владельца."
+          nav_translations:
+            "Primeiros passos": "Первые шаги"
+            "Guias": "Руководства"
+            "Integrações": "Интеграции"
+            "Referência": "Справочник"
+          extra:
+            ai_notice: "Эта страница переведена с помощью ИИ и пока не проверялась носителями языка. Если что-то непонятно, переключите язык в селекторе и прочитайте страницу на английском или португальском."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Системная тема"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Светлая тема"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Тёмная тема"
+        - locale: id
+          name: "Bahasa Indonesia"
+          build: true
+          site_description: "Rahasia pengembangan di komputer Anda atau di AWS Parameter Store, dengan persetujuan pemiliknya."
+          nav_translations:
+            "Primeiros passos": "Memulai"
+            "Guias": "Panduan"
+            "Integrações": "Integrasi"
+            "Referência": "Referensi"
+          extra:
+            ai_notice: "Halaman ini diterjemahkan dengan AI dan belum ditinjau oleh penutur asli. Jika ada yang kurang jelas, gunakan pemilih bahasa untuk membacanya dalam bahasa Inggris atau Portugis."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Tema sistem"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Tema terang"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Tema gelap"
+        - locale: ur
+          name: "اردو"
+          build: true
+          site_description: "آپ کے کمپیوٹر یا AWS Parameter Store میں ڈیولپمنٹ کے راز، مالک کی منظوری کے ساتھ۔"
+          nav_translations:
+            "Primeiros passos": "آغاز"
+            "Guias": "رہنما"
+            "Integrações": "انضمام"
+            "Referência": "حوالہ"
+          extra:
+            ai_notice: "اس صفحے کا ترجمہ AI سے کیا گیا ہے اور اردو بولنے والوں نے ابھی اس کا جائزہ نہیں لیا۔ اگر کوئی بات واضح نہ ہو تو زبان کے انتخاب سے انگریزی یا پرتگالی میں پڑھیں۔"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سسٹم کی تھیم"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "روشن تھیم"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "گہری تھیم"
+        - locale: de
+          name: "Deutsch"
+          build: true
+          site_description: "Entwicklungsgeheimnisse auf Ihrem Computer oder im AWS Parameter Store, mit Genehmigung des Eigentümers."
+          nav_translations:
+            "Primeiros passos": "Erste Schritte"
+            "Guias": "Anleitungen"
+            "Integrações": "Integrationen"
+            "Referência": "Referenz"
+          extra:
+            ai_notice: "Diese Seite wurde mit KI übersetzt und noch nicht von Muttersprachlern geprüft. Wenn etwas unklar ist, lesen Sie die Seite über die Sprachauswahl auf Englisch oder Portugiesisch."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Systemdesign"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Helles Design"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Dunkles Design"
+        - locale: ja
+          name: "日本語"
+          build: true
+          site_description: "開発用のシークレットを、お使いのコンピューターまたは AWS Parameter Store に保存し、所有者の承認で管理します。"
+          nav_translations:
+            "Primeiros passos": "はじめに"
+            "Guias": "ガイド"
+            "Integrações": "連携"
+            "Referência": "リファレンス"
+          extra:
+            ai_notice: "このページは AI で翻訳されており、まだネイティブスピーカーによる確認を受けていません。わかりにくい点があれば、言語セレクターで英語またはポルトガル語に切り替えてお読みください。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "システムのテーマ"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ライトテーマ"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ダークテーマ"
+        - locale: pcm
+          name: "Naijá"
+          build: true
+          site_description: "Development secrets for your computer or for AWS Parameter Store, with di owner approval."
+          nav_translations:
+            "Primeiros passos": "How to start"
+            "Guias": "Guides"
+            "Integrações": "Integrations"
+            "Referência": "Reference"
+          extra:
+            ai_notice: "AI translate dis page and native speakers never check am yet. If something no clear, use di language selector to read am for English or Portuguese."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "System theme"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Light theme"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Dark theme"
+        - locale: arz
+          name: "مصرى"
+          build: true
+          site_description: "أسرار التطوير على جهازك أو في AWS Parameter Store، بموافقة صاحبها."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكاملات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "الصفحة دي اتترجمت بالذكاء الاصطناعي ولسه ماراجعهاش متحدثون أصليون. لو فيه حاجة مش واضحة، استخدم محدّد اللغة عشان تقراها بالإنجليزي أو بالبرتغالي."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سمة النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "السمة الفاتحة"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "السمة الداكنة"
+        - locale: mr
+          name: "मराठी"
+          build: true
+          site_description: "तुमच्या संगणकावर किंवा AWS Parameter Store मध्ये डेव्हलपमेंट सीक्रेट्स, मालकाच्या मंजुरीसह."
+          nav_translations:
+            "Primeiros passos": "सुरुवात करा"
+            "Guias": "मार्गदर्शक"
+            "Integrações": "इंटिग्रेशन्स"
+            "Referência": "संदर्भ"
+          extra:
+            ai_notice: "या पृष्ठाचे भाषांतर AI ने केले आहे आणि मराठी भाषकांनी अजून त्याचे पुनरावलोकन केलेले नाही. काही अस्पष्ट वाटल्यास भाषा निवडकातून ते इंग्रजी किंवा पोर्तुगीजमध्ये वाचा."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "सिस्टम थीम"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "फिकट थीम"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "गडद थीम"
+        - locale: vi
+          name: "Tiếng Việt"
+          build: true
+          site_description: "Bí mật phát triển trên máy tính của bạn hoặc trong AWS Parameter Store, với sự phê duyệt của chủ sở hữu."
+          nav_translations:
+            "Primeiros passos": "Bắt đầu"
+            "Guias": "Hướng dẫn"
+            "Integrações": "Tích hợp"
+            "Referência": "Tham chiếu"
+          extra:
+            ai_notice: "Trang này được dịch bằng AI và chưa được người bản ngữ rà soát. Nếu có chỗ chưa rõ, hãy dùng bộ chọn ngôn ngữ để đọc bản tiếng Anh hoặc tiếng Bồ Đào Nha."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Giao diện theo hệ thống"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Giao diện sáng"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Giao diện tối"
+        - locale: te
+          name: "తెలుగు"
+          build: true
+          site_description: "మీ కంప్యూటర్‌లో లేదా AWS Parameter Store లో డెవలప్‌మెంట్ రహస్యాలు, యజమాని ఆమోదంతో."
+          nav_translations:
+            "Primeiros passos": "ప్రారంభ దశలు"
+            "Guias": "గైడ్‌లు"
+            "Integrações": "ఇంటిగ్రేషన్లు"
+            "Referência": "రెఫరెన్స్"
+          extra:
+            ai_notice: "ఈ పేజీ AI తో అనువదించబడింది, తెలుగు మాట్లాడేవారు ఇంకా సమీక్షించలేదు. ఏదైనా అస్పష్టంగా ఉంటే, భాషా సెలెక్టర్‌తో ఇంగ్లీషులో లేదా పోర్చుగీస్‌లో చదవండి."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "సిస్టమ్ థీమ్"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "లైట్ థీమ్"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "డార్క్ థీమ్"
+        - locale: ha
+          name: "Hausa"
+          build: true
+          site_description: "Sirran ci gaba a kwamfutarka ko a AWS Parameter Store, da amincewar mai shi."
+          nav_translations:
+            "Primeiros passos": "Matakan farko"
+            "Guias": "Jagorori"
+            "Integrações": "Haɗe-haɗe"
+            "Referência": "Bayani"
+          extra:
+            ai_notice: "An fassara wannan shafi da AI kuma masu magana da Hausa na asali ba su duba shi ba tukuna. Idan wani abu bai fito fili ba, yi amfani da mai zaɓen harshe don karanta shi da Turanci ko Portuguese."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Jigon tsarin"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Jigon haske"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Jigon duhu"
+        - locale: tr
+          name: "Türkçe"
+          build: true
+          site_description: "Geliştirme sırasındaki gizli değerleriniz bilgisayarınızda ya da AWS Parameter Store'da, sahibinin onayıyla."
+          nav_translations:
+            "Primeiros passos": "İlk adımlar"
+            "Guias": "Kılavuzlar"
+            "Integrações": "Entegrasyonlar"
+            "Referência": "Başvuru"
+          extra:
+            ai_notice: "Bu sayfa yapay zekâyla çevrildi ve henüz anadili Türkçe olanlar tarafından incelenmedi. Anlaşılmayan bir yer olursa dil seçiciyle İngilizce veya Portekizce özgün metni okuyabilirsiniz."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Sistem teması"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Açık tema"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Koyu tema"
+        - locale: pnb
+          name: "پنجابی (شاہ مکھی)"
+          build: true
+          site_description: "اپنے کمپیوٹر جاں AWS Parameter Store وچ ڈویلپمنٹ دے راز، مالک دی منظوری نال۔"
+          nav_translations:
+            "Primeiros passos": "شروعات"
+            "Guias": "گائیڈاں"
+            "Integrações": "جوڑ"
+            "Referência": "حوالہ"
+          extra:
+            ai_notice: "ایہ پنا AI نال ترجمہ کیتا گیا اے تے ہالے مقامی بولݨ والیاں نے ایہدا جائزہ نہیں لیا۔ جے کوئی گل سمجھ نہ آوے تاں بولی چݨن والے نال ایہنوں انگریزی جاں پرتگالی وچ پڑھو۔"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سسٹم دی تھیم"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ہلکی تھیم"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "گوڑھی تھیم"
+        - locale: sw
+          name: "Kiswahili"
+          build: true
+          site_description: "Siri za uundaji wa programu kwenye kompyuta yako au kwenye AWS Parameter Store, kwa idhini ya mmiliki."
+          nav_translations:
+            "Primeiros passos": "Hatua za kwanza"
+            "Guias": "Miongozo"
+            "Integrações": "Miunganisho"
+            "Referência": "Marejeleo"
+          extra:
+            ai_notice: "Ukurasa huu umetafsiriwa kwa AI na bado haujakaguliwa na wasemaji asilia wa Kiswahili. Kama kuna kitu kisichoeleweka, tumia kichaguzi cha lugha kusoma kwa Kiingereza au Kireno."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Mandhari ya mfumo"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Mandhari angavu"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Mandhari nyeusi"
+        - locale: tl
+          name: "Tagalog"
+          build: true
+          site_description: "Mga development secret sa computer mo o sa AWS Parameter Store, may pag-apruba ng may-ari."
+          nav_translations:
+            "Primeiros passos": "Mga unang hakbang"
+            "Guias": "Mga gabay"
+            "Integrações": "Mga integration"
+            "Referência": "Sanggunian"
+          extra:
+            ai_notice: "Isinalin ng AI ang pahinang ito at hindi pa ito nasusuri ng mga katutubong nagsasalita. Kung may hindi malinaw, gamitin ang language selector para basahin ito sa English o Portuges."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Tema ng system"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Maliwanag na tema"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Madilim na tema"
+        - locale: ta
+          name: "தமிழ்"
+          build: true
+          site_description: "உங்கள் கணினியிலோ AWS Parameter Store-இலோ மேம்பாட்டு ரகசியங்கள், உரிமையாளரின் அங்கீகாரத்துடன்."
+          nav_translations:
+            "Primeiros passos": "தொடங்குதல்"
+            "Guias": "வழிகாட்டிகள்"
+            "Integrações": "ஒருங்கிணைப்புகள்"
+            "Referência": "குறிப்பு"
+          extra:
+            ai_notice: "இந்தப் பக்கம் AI மூலம் மொழிபெயர்க்கப்பட்டது, தாய்மொழிப் பேச்சாளர்களால் இன்னும் மதிப்பாய்வு செய்யப்படவில்லை. ஏதேனும் தெளிவாக இல்லையென்றால், மொழித் தேர்வியைப் பயன்படுத்தி ஆங்கிலத்திலோ போர்த்துகீசியத்திலோ படியுங்கள்."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "கணினியின் தீம்"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "வெளிர் தீம்"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "இருண்ட தீம்"
+        - locale: yue
+          name: "粵語"
+          build: true
+          site_description: "將開發用嘅密鑰存放喺你部電腦或者 AWS Parameter Store，並由擁有者批准。"
+          nav_translations:
+            "Primeiros passos": "開始使用"
+            "Guias": "指南"
+            "Integrações": "整合"
+            "Referência": "參考"
+          extra:
+            ai_notice: "呢頁係用 AI 翻譯，仲未經母語人士審核。如果有啲位睇唔明，可以用語言選單閱讀英文或者葡萄牙文版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跟隨系統主題"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "淺色主題"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色主題"
+        - locale: wuu
+          name: "吴语"
+          build: true
+          site_description: "拿开发密钥存勒侬个电脑浪，或者放勒 AWS Parameter Store 里，由所有者批准使用。"
+          nav_translations:
+            "Primeiros passos": "快速上手"
+            "Guias": "指南"
+            "Integrações": "集成"
+            "Referência": "参考"
+          extra:
+            ai_notice: "搿页是用 AI 翻译个，还朆经过母语者审校。要是有看勿懂个地方，可以用语言选择器看英语或者葡萄牙语版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跟牢系统主题"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "浅色主题"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色主题"
+        - locale: fa
+          name: "فارسی"
+          build: true
+          site_description: "اطلاعات محرمانهٔ توسعه روی رایانهٔ شما یا در AWS Parameter Store، با تأیید مالک."
+          nav_translations:
+            "Primeiros passos": "شروع کار"
+            "Guias": "راهنماها"
+            "Integrações": "یکپارچه‌سازی‌ها"
+            "Referência": "مرجع"
+          extra:
+            ai_notice: "این صفحه با هوش مصنوعی ترجمه شده و هنوز فارسی‌زبانان آن را بازبینی نکرده‌اند. اگر مطلبی روشن نبود، با انتخابگر زبان آن را به انگلیسی یا پرتغالی بخوانید."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "پوستهٔ سیستم"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "پوستهٔ روشن"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "پوستهٔ تیره"
+        - locale: ko
+          name: "한국어"
+          build: true
+          site_description: "내 컴퓨터 또는 AWS Parameter Store에 보관하는 개발용 시크릿, 소유자의 승인과 함께."
+          nav_translations:
+            "Primeiros passos": "시작하기"
+            "Guias": "가이드"
+            "Integrações": "연동"
+            "Referência": "참조"
+          extra:
+            ai_notice: "이 페이지는 AI로 번역되었으며 아직 원어민의 검토를 받지 않았습니다. 이해하기 어려운 부분이 있으면 언어 선택기에서 영어나 포르투갈어로 읽어 보세요."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "시스템 테마"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "밝은 테마"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "어두운 테마"
+        - locale: th
+          name: "ไทย"
+          build: true
+          site_description: "ข้อมูลลับสำหรับการพัฒนาในคอมพิวเตอร์ของคุณหรือใน AWS Parameter Store โดยมีเจ้าของเป็นผู้อนุมัติ"
+          nav_translations:
+            "Primeiros passos": "เริ่มต้นใช้งาน"
+            "Guias": "คู่มือ"
+            "Integrações": "การเชื่อมต่อ"
+            "Referência": "เอกสารอ้างอิง"
+          extra:
+            ai_notice: "หน้านี้แปลด้วย AI และยังไม่ได้รับการตรวจทานจากเจ้าของภาษา หากมีส่วนที่ไม่ชัดเจน ให้ใช้ตัวเลือกภาษาเพื่ออ่านเป็นภาษาอังกฤษหรือโปรตุเกส"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "ธีมตามระบบ"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ธีมสว่าง"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ธีมมืด"
+        - locale: jv
+          name: "Basa Jawa"
+          build: true
+          site_description: "Rahasia pangembangan ing komputer sampeyan utawa ing AWS Parameter Store, nganggo persetujuan pemilike."
+          nav_translations:
+            "Primeiros passos": "Miwiti"
+            "Guias": "Pandhuan"
+            "Integrações": "Integrasi"
+            "Referência": "Referensi"
+          extra:
+            ai_notice: "Kaca iki diterjemahake nganggo AI lan durung dipriksa penutur asli. Yen ana sing kurang jelas, gunakna pamilih basa kanggo maca ing basa Inggris utawa Portugis."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Tema sistem"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Tema padhang"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Tema peteng"
+        - locale: it
+          name: "Italiano"
+          build: true
+          site_description: "Segreti di sviluppo sul tuo computer o in AWS Parameter Store, con l'approvazione del proprietario."
+          nav_translations:
+            "Primeiros passos": "Primi passi"
+            "Guias": "Guide"
+            "Integrações": "Integrazioni"
+            "Referência": "Riferimento"
+          extra:
+            ai_notice: "Questa pagina è stata tradotta con l'IA e non è ancora stata rivista da madrelingua. Se qualcosa non è chiaro, usa il selettore della lingua per leggerla in inglese o in portoghese."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Tema di sistema"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Tema chiaro"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Tema scuro"
+        - locale: gu
+          name: "ગુજરાતી"
+          build: true
+          site_description: "તમારા કમ્પ્યુટર પર કે AWS Parameter Storeમાં ડેવલપમેન્ટના ગુપ્ત મૂલ્યો, માલિકની મંજૂરી સાથે."
+          nav_translations:
+            "Primeiros passos": "શરૂઆત કરો"
+            "Guias": "માર્ગદર્શિકાઓ"
+            "Integrações": "સંકલનો"
+            "Referência": "સંદર્ભ"
+          extra:
+            ai_notice: "આ પાનાનો અનુવાદ AI દ્વારા થયો છે અને હજી ગુજરાતી ભાષીઓએ તેની સમીક્ષા કરી નથી. કંઈ સ્પષ્ટ ન લાગે તો ભાષા પસંદગીકર્તાથી તેને અંગ્રેજી કે પોર્ટુગીઝમાં વાંચો."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "સિસ્ટમ થીમ"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "હળવી થીમ"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ઘેરી થીમ"
+        - locale: apc
+          name: "العربية الشامية"
+          build: true
+          site_description: "أسرار التطوير على جهازك أو في AWS Parameter Store، وبموافقة صاحبها."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكامل مع الأدوات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "هالصفحة انترجمت بالذكاء الاصطناعي ولسّا ما راجعها متحدثين أصليين. إذا في شي مش واضح، استخدم محدّد اللغة مشان تقراها بالإنجليزي أو بالبرتغالي."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سمة النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "السمة الفاتحة"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "السمة الداكنة"
+        - locale: am
+          name: "አማርኛ"
+          build: true
+          site_description: "የልማት ሚስጥሮች በኮምፒውተርዎ ላይ ወይም በAWS Parameter Store ውስጥ፣ በባለቤቱ ፈቃድ።"
+          nav_translations:
+            "Primeiros passos": "የመጀመሪያ እርምጃዎች"
+            "Guias": "መመሪያዎች"
+            "Integrações": "ውህደቶች"
+            "Referência": "ማጣቀሻ"
+          extra:
+            ai_notice: "ይህ ገጽ በAI የተተረጎመ ሲሆን በአፍ መፍቻ ተናጋሪዎች ገና አልተገመገመም። ግልጽ ያልሆነ ነገር ካለ ዋናውን ጽሑፍ በእንግሊዝኛ ወይም በፖርቱጋልኛ ለማንበብ የቋንቋ መምረጫውን ይጠቀሙ።"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "የስርዓት ገጽታ"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ብሩህ ገጽታ"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ጨለማ ገጽታ"
+        - locale: kn
+          name: "ಕನ್ನಡ"
+          build: true
+          site_description: "ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಅಥವಾ AWS Parameter Store ನಲ್ಲಿ ಡೆವಲಪ್‌ಮೆಂಟ್ ರಹಸ್ಯ ಮೌಲ್ಯಗಳು, ಮಾಲೀಕರ ಅನುಮೋದನೆಯೊಂದಿಗೆ."
+          nav_translations:
+            "Primeiros passos": "ಆರಂಭಿಕ ಹಂತಗಳು"
+            "Guias": "ಮಾರ್ಗದರ್ಶಿಗಳು"
+            "Integrações": "ಏಕೀಕರಣಗಳು"
+            "Referência": "ಉಲ್ಲೇಖ"
+          extra:
+            ai_notice: "ಈ ಪುಟವನ್ನು AI ಮೂಲಕ ಅನುವಾದಿಸಲಾಗಿದೆ ಮತ್ತು ಇನ್ನೂ ಕನ್ನಡ ಮಾತೃಭಾಷಿಕರು ಪರಿಶೀಲಿಸಿಲ್ಲ. ಏನಾದರೂ ಅಸ್ಪಷ್ಟವಾಗಿದ್ದರೆ ಭಾಷಾ ಆಯ್ಕೆಕಾರಕದಿಂದ ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಪೋರ್ಚುಗೀಸ್‌ನಲ್ಲಿ ಓದಿ."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "ಸಿಸ್ಟಮ್ ಥೀಮ್"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ತಿಳಿ ಥೀಮ್"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ಗಾಢ ಥೀಮ್"
+        - locale: bho
+          name: "भोजपुरी"
+          build: true
+          site_description: "डेवलपमेंट के गुप्त मान रउआ कंप्यूटर पर भा AWS Parameter Store में, मालिक के मंजूरी संगे।"
+          nav_translations:
+            "Primeiros passos": "शुरुआत"
+            "Guias": "गाइड"
+            "Integrações": "इंटीग्रेशन"
+            "Referência": "संदर्भ"
+          extra:
+            ai_notice: "ई पन्ना के अनुवाद AI से भइल बा आ अबहीं भोजपुरी बोले वाला एकर समीक्षा नइखन कइले। कुछ साफ ना लागे त भाषा चयनकर्ता से एकरा के अंग्रेजी भा पुर्तगाली में पढ़ीं।"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "सिस्टम के थीम"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "हल्का थीम"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "गहिर थीम"
+        - locale: apd
+          name: "العربية السودانية"
+          build: true
+          site_description: "أسرار التطوير في كمبيوترك أو في AWS Parameter Store، بموافقة صاحبها."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكاملات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "الصفحة دي اتترجمت بالذكاء الاصطناعي ولسه ما راجعها متحدثون أصليون. لو في حاجة ما واضحة، استخدم محدّد اللغة عشان تقراها بالإنجليزي أو بالبرتغالي."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سمة النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "السمة الفاتحة"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "السمة الداكنة"
+        - locale: yo
+          name: "Yorùbá"
+          build: true
+          site_description: "Àṣírí ìdàgbàsókè lórí kọ̀ǹpútà rẹ tàbí nínú AWS Parameter Store, pẹ̀lú ìfọwọ́sí olówó."
+          nav_translations:
+            "Primeiros passos": "Bí a ṣe ń bẹ̀rẹ̀"
+            "Guias": "Àwọn ìtọ́sọ́nà"
+            "Integrações": "Àwọn ìsopọ̀"
+            "Referência": "Ìtọ́kasí"
+          extra:
+            ai_notice: "A túmọ̀ ojú ìwé yìí pẹ̀lú AI, àwọn onímọ̀ èdè Yorùbá kò tíì yẹ̀ ẹ́ wò. Bí nǹkan kan kò bá yé ọ, lo ìyàn èdè láti kà á ní èdè Gẹ̀ẹ́sì tàbí Potogí."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Àwọ̀ ẹ̀rọ"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Àwọ̀ ìmọ́lẹ̀"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Àwọ̀ òkùnkùn"
+        - locale: cjy
+          name: "晋语"
+          build: true
+          site_description: "把开发用嘞密钥存在你嘞电脑上，或者放到 AWS Parameter Store 里，由所有者批准才能用。"
+          nav_translations:
+            "Primeiros passos": "快速上手"
+            "Guias": "指南"
+            "Integrações": "集成"
+            "Referência": "参考"
+          extra:
+            ai_notice: "这一页是用 AI 翻译嘞，还没有母语者审校过。看不懂嘞地方，可以用语言选择器看英语或者葡萄牙语版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跟随系统主题"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "浅色主题"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色主题"
+        - locale: nan
+          name: "閩南語"
+          build: true
+          site_description: "佇你的電腦抑是 AWS Parameter Store 保管開發用的祕密資料，由主人核准。"
+          nav_translations:
+            "Primeiros passos": "開始使用"
+            "Guias": "使用指南"
+            "Integrações": "整合"
+            "Referência": "參考資料"
+          extra:
+            ai_notice: "這頁是用 AI 翻譯的，猶未予母語人士審閱過。若有看無的所在，會使用語言選單改看英文抑是葡萄牙文版。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "綴系統主題"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "光色主題"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "暗色主題"
+        - locale: pl
+          name: "Polski"
+          build: true
+          site_description: "Sekrety deweloperskie na Twoim komputerze lub w AWS Parameter Store, za zgodą właściciela."
+          nav_translations:
+            "Primeiros passos": "Pierwsze kroki"
+            "Guias": "Przewodniki"
+            "Integrações": "Integracje"
+            "Referência": "Informacje referencyjne"
+          extra:
+            ai_notice: "Ta strona została przetłumaczona z pomocą AI i nie została jeszcze sprawdzona przez native speakerów. Jeśli coś jest niejasne, przełącz język w selektorze, aby przeczytać ją po angielsku lub portugalsku."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Motyw systemowy"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Motyw jasny"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Motyw ciemny"
+        - locale: my
+          name: "မြန်မာဘာသာ"
+          build: true
+          site_description: "သင့်ကွန်ပျူတာ သို့မဟုတ် AWS Parameter Store ပေါ်ရှိ ဆော့ဖ်ဝဲ ဖွံ့ဖြိုးရေးအတွက် လျှို့ဝှက်တန်ဖိုးများ၊ ပိုင်ရှင်၏ ခွင့်ပြုချက်ဖြင့်။"
+          nav_translations:
+            "Primeiros passos": "စတင်အသုံးပြုခြင်း"
+            "Guias": "လမ်းညွှန်များ"
+            "Integrações": "ပေါင်းစပ်မှုများ"
+            "Referência": "ကိုးကား"
+          extra:
+            ai_notice: "ဤစာမျက်နှာကို AI ဖြင့် ဘာသာပြန်ထားပြီး မူလဘာသာစကားပြောသူများ မစစ်ဆေးရသေးပါ။ ရှင်းရှင်းလင်းလင်း မဖတ်နိုင်ပါက ဘာသာစကားရွေးချယ်စနစ်ဖြင့် အင်္ဂလိပ် သို့မဟုတ် ပေါ်တူဂီဘာသာဖြင့် ဖတ်ပါ။"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "စနစ်၏ theme"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "အလင်း theme"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "အမှောင် theme"
+        - locale: arq
+          name: "الدارجة الجزائرية"
+          build: true
+          site_description: "أسرار التطوير في حاسوبك ولا في AWS Parameter Store، بموافقة المالك."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكاملات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "هاذ الصفحة مترجمة بالذكاء الاصطناعي وما راجعوهاش بعد ناس يحكيو هاذ اللغة بالفطرة. إذا كاش حاجة ماهيش واضحة، استعمل محدّد اللغة باش تقراها بالإنجليزية ولا بالبرتغالية."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "سمة النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "السمة الفاتحة"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "السمة الداكنة"
+        - locale: hak
+          name: "客家話"
+          build: true
+          site_description: "將開發用个機密值存放在你个電腦頂背，或者存放在 AWS Parameter Store，並由擁有者核准使用。"
+          nav_translations:
+            "Primeiros passos": "開始使用"
+            "Guias": "指南"
+            "Integrações": "整合"
+            "Referência": "參考資料"
+          extra:
+            ai_notice: "這頁係用 AI 翻譯个，還吂經過客家話母語者審校。係講有看毋明白个所在，請用語言選擇器看英文或者葡萄牙語版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跈系統佈景主題"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "淺色佈景主題"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色佈景主題"
+        - locale: ln
+          name: "Lingála"
+          build: true
+          site_description: "Bisekele ya mosala na komputɛr na yo to na AWS Parameter Store, na ndimisi ya mokonzi."
+          nav_translations:
+            "Primeiros passos": "Mikano ya liboso"
+            "Guias": "Batambwisi"
+            "Integrações": "Boyokani"
+            "Referência": "Référence"
+          extra:
+            ai_notice: "Lokasa oyo ebongolami na AI mpe bato oyo balobaka Lingála bátalaki yango naino te. Soki eloko emonani polele te, salelá sélécteur ya lokota mpo na kotánga yango na Lingɛlɛ to na Portugɛ."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Thème ya système"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Thème ya polele"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Thème ya molili"
+        - locale: ary
+          name: "الدارجة المغربية"
+          build: true
+          site_description: "أسرار التطوير فالكمبيوتر ديالك ولا فـ AWS Parameter Store، بموافقة المالك."
+          nav_translations:
+            "Primeiros passos": "الخطوات الأولى"
+            "Guias": "الأدلة"
+            "Integrações": "التكاملات"
+            "Referência": "المرجع"
+          extra:
+            ai_notice: "هاد الصفحة تترجمات بالذكاء الاصطناعي وباقي ما راجعوهاش متحدثين أصليين. إلا كاين شي حاجة ماشي واضحة، استعمل محدد اللغة باش تقراها بالإنجليزية ولا بالبرتغالية."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "ثيم النظام"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "الثيم الفاتح"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "الثيم الداكن"
+        - locale: or
+          name: "ଓଡ଼ିଆ"
+          build: true
+          site_description: "ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟରରେ କିମ୍ବା AWS Parameter Store ରେ ଡେଭେଲପମେଣ୍ଟ ଗୁପ୍ତ ମୂଲ୍ୟ, ମାଲିକଙ୍କ ଅନୁମୋଦନ ସହ।"
+          nav_translations:
+            "Primeiros passos": "ଆରମ୍ଭ କରନ୍ତୁ"
+            "Guias": "ଗାଇଡ୍"
+            "Integrações": "ଇଣ୍ଟିଗ୍ରେସନ୍"
+            "Referência": "ସୂଚୀ"
+          extra:
+            ai_notice: "ଏହି ପୃଷ୍ଠା AI ଦ୍ୱାରା ଅନୁବାଦ ହୋଇଛି ଏବଂ ଏପର୍ଯ୍ୟନ୍ତ ଓଡ଼ିଆ ମାତୃଭାଷୀମାନେ ଏହାକୁ ସମୀକ୍ଷା କରିନାହାଁନ୍ତି। କିଛି ଅସ୍ପଷ୍ଟ ଲାଗିଲେ, ଭାଷା ଚୟନକାରୀ ବ୍ୟବହାର କରି ଏହାକୁ ଇଂରାଜୀ କିମ୍ବା ପର୍ତ୍ତୁଗୀଜ୍‌ରେ ପଢ଼ନ୍ତୁ।"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "ସିଷ୍ଟମ୍ ଥିମ୍"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ହାଲୁକା ଥିମ୍"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ଗାଢ଼ ଥିମ୍"
+        - locale: uk
+          name: "Українська"
+          build: true
+          site_description: "Секрети розробки на вашому комп’ютері або в AWS Parameter Store, зі схваленням власника."
+          nav_translations:
+            "Primeiros passos": "Перші кроки"
+            "Guias": "Посібники"
+            "Integrações": "Інтеграції"
+            "Referência": "Довідник"
+          extra:
+            ai_notice: "Цю сторінку перекладено за допомогою ШІ, і її ще не перевіряли носії мови. Якщо щось незрозуміло, скористайтеся вибором мови, щоб прочитати її англійською або португальською."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "Системна тема"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "Світла тема"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "Темна тема"
+        - locale: hsn
+          name: "湘语"
+          build: true
+          site_description: "把开发用个机密存得你自家个电脑上，或者放得 AWS Parameter Store 里，由所有者批准才能用。"
+          nav_translations:
+            "Primeiros passos": "入门"
+            "Guias": "指南"
+            "Integrações": "集成"
+            "Referência": "参考"
+          extra:
+            ai_notice: "这一页是 AI 翻译个，还没得母语者审校过。要是有看不懂个地方，用语言选择器去看英文或者葡萄牙语版本。"
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "跟系统主题走"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "浅色主题"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "深色主题"
+        - locale: ml
+          name: "മലയാളം"
+          build: true
+          site_description: "നിങ്ങളുടെ കമ്പ്യൂട്ടറിലോ AWS Parameter Store-ലോ ഉള്ള ഡെവലപ്‌മെന്റ് സീക്രട്ടുകൾ, ഉടമയുടെ അംഗീകാരത്തോടെ."
+          nav_translations:
+            "Primeiros passos": "തുടങ്ങാം"
+            "Guias": "ഗൈഡുകൾ"
+            "Integrações": "സംയോജനങ്ങൾ"
+            "Referência": "റഫറൻസ്"
+          extra:
+            ai_notice: "ഈ പേജ് AI ഉപയോഗിച്ച് പരിഭാഷപ്പെടുത്തിയതാണ്, മലയാളം മാതൃഭാഷയായവർ ഇതുവരെ ഇത് പരിശോധിച്ചിട്ടില്ല. എന്തെങ്കിലും വ്യക്തമല്ലെങ്കിൽ, ഭാഷാ തിരഞ്ഞെടുപ്പ് ഉപയോഗിച്ച് ഇംഗ്ലീഷിലോ പോർച്ചുഗീസിലോ വായിക്കുക."
+          theme:
+            palette:
+              - media: "(prefers-color-scheme)"
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/brightness-auto
+                  name: "സിസ്റ്റം തീം"
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-sunny
+                  name: "ലൈറ്റ് തീം"
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: custom
+                accent: custom
+                toggle:
+                  icon: material/weather-night
+                  name: "ഡാർക്ക് തീം"
