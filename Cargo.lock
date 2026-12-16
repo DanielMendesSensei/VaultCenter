@@ -5525,13 +5525,14 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "anyhow",
  "clap",
  "rpassword",
  "serde",
  "serde_json",
+ "sha2 0.10.9",
  "tempfile",
  "tokio",
  "toml 0.8.23",
@@ -5541,7 +5542,7 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter-core"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "anyhow",
  "argon2",
@@ -5570,7 +5571,7 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter-desktop"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "anyhow",
  "arboard",
