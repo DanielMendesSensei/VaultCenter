@@ -212,6 +212,49 @@ mod tests {
         }
     }
 
+    fn base64(bytes: &[u8]) -> String {
+        const TABLE: &[u8; 64] =
+            b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        let mut out = String::new();
+        for chunk in bytes.chunks(3) {
+            let n = chunk
+                .iter()
+                .enumerate()
+                .fold(0u32, |n, (i, b)| n | (*b as u32) << (16 - 8 * i));
+            for i in 0..4 {
+                if i <= chunk.len() {
+                    out.push(TABLE[(n >> (18 - 6 * i) & 63) as usize] as char);
+                } else {
+                    out.push('=');
+                }
+            }
+        }
+        out
+    }
+
+    // 0.6.0 and 0.7.0 shipped a card whose script the CSP blocked, because the
+    // version inside the script changed and the hash did not.
+    #[test]
+    fn inline_script_matches_csp_hash_and_release() {
+        use sha2::{Digest, Sha256};
+        assert_eq!(base64(b"VaultCenter"), "VmF1bHRDZW50ZXI=");
+        assert_eq!(HTML.matches("<script").count(), 1);
+        let script = HTML
+            .split_once("<script>")
+            .and_then(|(_, rest)| rest.split_once("</script>"))
+            .map(|(body, _)| body)
+            .expect("review.html has one inline script");
+        let hash = base64(&Sha256::digest(script.as_bytes()));
+        assert!(
+            HTML.contains(&format!("script-src 'sha256-{hash}'")),
+            "Set the CSP of review.html to script-src 'sha256-{hash}'"
+        );
+        assert!(HTML.contains(&format!(
+            "appInfo:{{name:\"VaultCenter\",version:\"{}\"}}",
+            env!("CARGO_PKG_VERSION")
+        )));
+    }
+
     #[test]
     fn only_a_matching_pending_review_may_notify_and_no_fields_leak() {
         for state in [
