@@ -37,3 +37,7 @@ node_modules
 /.serena/
 /.idea/
 /.vscode/
+
+# MkDocs
+docs-site/.venv/
+docs-site/site/

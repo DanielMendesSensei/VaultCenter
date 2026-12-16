@@ -2,7 +2,7 @@
 
 <h1 align="center">VaultCenter</h1>
 <p align="center">Uma chave para vários projetos, no seu computador ou no AWS Parameter Store.</p>
-<p align="center"><a href="https://github.com/DanielMendesSensei/VaultCenter/releases">Downloads</a> · <a href="docs/cli.md">Terminal</a> · <a href="docs/agents.md">MCP</a> · <a href="docs/aws.md">AWS e IAM</a> · <a href="SECURITY.md">Segurança</a></p>
+<p align="center"><a href="https://github.com/DanielMendesSensei/VaultCenter/releases">Downloads</a> · <a href="https://vaultcenter.pages.dev/">Documentação</a> · <a href="docs/cli.md">Terminal</a> · <a href="docs/agents.md">MCP</a> · <a href="docs/aws.md">AWS e IAM</a> · <a href="SECURITY.md">Segurança</a></p>
 
 O VaultCenter é um aplicativo desktop em Rust e Tauri para organizar segredos de desenvolvimento. **O cofre local funciona offline e usa o chaveiro do sistema.** A conexão à AWS é opcional. Importe um `.env`, vincule a mesma chave a vários projetos e acompanhe qual versão cada um usou.
 
