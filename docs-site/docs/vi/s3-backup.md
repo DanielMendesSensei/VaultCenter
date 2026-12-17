@@ -6,7 +6,7 @@ title: Sao lưu lên S3
 
 Dịch vụ theo dõi kho khóa cục bộ trong lúc người dùng còn đăng nhập. Sau một lần ghi vào SQLite, nó chờ hai giây, so sánh trạng thái với lần gửi đã được xác nhận gần nhất và tạo một bản sao khi có thay đổi. Việc kiểm tra cũng chạy sau khi đăng nhập và khoảng mỗi năm phút. Các thay đổi nhanh có thể chỉ tạo một bản sao chứa nhiều phiên bản của các khóa.
 
-Tập tin vẫn giữ định dạng `VCBACK01`. Hãy dùng cùng cụm từ khôi phục của bản sao mà bạn đã chọn khi kích hoạt chuỗi sao lưu. Để khôi phục, tải phiên bản mong muốn và mở **Phục hồi sao lưu** trong một kho khóa trống. Bản sao chứa các tham chiếu, giá trị và lịch sử phiên bản. Các tệp kê khai dự án và quyền chạy được lưu riêng. Dịch vụ không sao chép cơ sở dữ liệu SQLite, dữ liệu xác thực hay các mục của vòng chìa khóa lên AWS.
+Tập tin vẫn giữ định dạng `VCBACK01`. Hãy dùng cùng cụm từ khôi phục của bản sao mà bạn đã chọn khi kích hoạt chuỗi sao lưu. Để khôi phục, tải phiên bản mong muốn và mở **Khôi phục bản sao lưu** trong một kho khóa trống. Bản sao chứa các tham chiếu, giá trị và lịch sử phiên bản. Các tệp kê khai dự án và quyền chạy được lưu riêng. Dịch vụ không sao chép cơ sở dữ liệu SQLite, dữ liệu xác thực hay các mục của vòng chìa khóa lên AWS.
 
 ## Cài đặt lần đầu {#primeira-instalacao}
 

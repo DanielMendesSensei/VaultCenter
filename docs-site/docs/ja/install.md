@@ -40,29 +40,29 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian と Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "完全版パッケージ (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` が `PATH` に入っていることを確認してください。デスクトップ版は `vaultcenter-desktop` で起動します。
 
-`0.7.1` は、ダウンロードしたバージョンに置き換えてください。インストールしたら、アプリケーションメニューから VaultCenter を開き、[はじめに](quickstart.md)に進みます。
+`0.7.2` は、ダウンロードしたバージョンに置き換えてください。インストールしたら、アプリケーションメニューから VaultCenter を開き、[はじめに](quickstart.md)に進みます。
 
 !!! note "RPM と DEB パッケージの CLI"
-    システムのパッケージは CLI を `/usr/lib/vaultcenter/bin` に置きます。ここは `PATH` に入っていません。ターミナルで `vaultcenter` を使うには、ホームフォルダーにリンクを作成します。
+    システムのパッケージは CLI を `/usr/lib/vaultcenter/bin` に置きます。ここは `PATH` に入っていません。ターミナルで `vaultcenter` を使うには、ホームフォルダーにシンボリックリンクを作成します。
 
     ```sh
     ln -s /usr/lib/vaultcenter/bin/vaultcenter "$HOME/.local/bin/vaultcenter"
@@ -70,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## アップデートする {#atualizar}
 
-新しいパッケージを、以前のものの上からインストールします。カタログ、パスワード、プロジェクト、リンクはそのまま残ります。大きなアップデートの前には、[暗号化バックアップ](local-vault.md#criar-uma-copia)を作成してください。各バージョンのリリースノートは[リリース](releases.md)にあります。
+新しいパッケージを、以前のものの上からインストールします。カタログ、パスワード、プロジェクト、紐付けはそのまま残ります。大きなアップデートの前には、[暗号化バックアップ](local-vault.md#criar-uma-copia)を作成してください。各バージョンのリリースノートは[リリース](releases.md)にあります。
 
 ## ファイルの場所 {#onde-ficam-os-arquivos}
 

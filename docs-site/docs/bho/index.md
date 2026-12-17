@@ -24,7 +24,7 @@ VaultCenter रउआ के डेवलपमेंट वाला गुप�
 </figure>
 </div>
 
-<span class="vc-status">संस्करण 0.7.1 · Linux x86-64 · MIT लाइसेंस</span>
+<span class="vc-status">संस्करण 0.7.2 · Linux x86-64 · MIT लाइसेंस</span>
 
 ## का-का हो सकेला {#o-que-da-para-fazer}
 

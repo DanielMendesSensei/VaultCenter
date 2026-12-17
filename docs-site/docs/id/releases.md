@@ -1,6 +1,16 @@
 # Rilis
 
-VaultCenter mengikuti penomoran versi semantik. Paket setiap versi yang dirilis ada di [halaman rilis GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), dengan berkas `SHA256SUMS`. Versi 0.7.1 dirilis pada 16/12/2026; versi lain di bawah dirilis pada 15/12/2026.
+VaultCenter mengikuti penomoran versi semantik. Paket setiap versi yang dirilis ada di [halaman rilis GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), dengan berkas `SHA256SUMS`. Versi 0.7.2 dirilis pada 17/12/2026 dan versi 0.7.1 pada 16/12/2026; versi lain di bawah dirilis pada 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Bahasa aplikasi dan MCP App.
+
+- Kartu MCP App kini tampil dalam 50 bahasa aplikasi. Kartu mengikuti bahasa klien AI dan ditulis dari kanan ke kiri dalam bahasa yang memerlukannya.
+- Label antarmuka diperbaiki dalam 46 bahasa. Ada kata dengan arti lain yang berasal dari terjemahan mesin, dan satu konsep punya dua atau tiga nama.
+- Contoh pada kolom Proyek, perintah `aws login`, berkas `desktop.phc`, dan nomor versi tidak lagi diterjemahkan.
+
+Terjemahan ini belum ditinjau oleh penutur asli. Kartu datang di dalam `vaultcenter`. Setelah memperbarui, mulai ulang klien AI agar proses MCP memuat versi baru.
 
 ## 0.7.1 {#0-7-1}
 

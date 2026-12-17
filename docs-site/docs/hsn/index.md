@@ -24,7 +24,7 @@ VaultCenter 把开发用个机密存在你自家个电脑上，由系统密钥�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.1 · Linux x86-64 · MIT 许可证</span>
+<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 许可证</span>
 
 ## 能做么子 {#o-que-da-para-fazer}
 

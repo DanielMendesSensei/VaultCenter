@@ -10,8 +10,8 @@ Yalnız çalışanlar için yerel kasa yeterlidir. Anahtarları bir ekiple payla
 
 1. [Projenin önekiyle sınırlı erişime](#exemplo-de-politica-de-leitura) sahip bir AWS CLI v2 profili yapılandırın. Kasa seçiciyi açın ve bir hesap bağlamayı seçin. Profili ve bölgeyi seçin.
 2. STS'in tanıdığı hesabı kontrol edin. Kasaya bir ad verin ve bir klasör girin, örneğin `/equipe/dev`. Kişisel hesap ve kuruluş hesabı için farklı kasalar kullanın.
-3. **Anahtarlar** bölümünde mevcut bir parametreyi seçin ya da bir `SecureString` oluşturun. **Projeler** bölümünde klasörü ve çevreyi kaydedin. Yolu programın beklediği adla ilişkilendirmek için **Bağlantı**'yı kullanın.
-4. Bir dosyadan geçmek için **.env dosyasını ithal et**'i açın. Adları, yinelenenleri ve hedefleri inceleyin. Özgün dosya korunur ve içe aktarma, farklı bir değerin üzerine yazmayı reddeder.
+3. **Anahtarlar** bölümünde mevcut bir parametreyi seçin ya da bir `SecureString` oluşturun. **Projeler** bölümünde klasörü ve ortamı kaydedin. Yolu programın beklediği adla ilişkilendirmek için **Bağla** düğmesini kullanın.
+4. Bir dosyadan geçmek için **.env dosyasını içe aktar** seçeneğini açın. Adları, yinelenenleri ve hedefleri inceleyin. Özgün dosya korunur ve içe aktarma, farklı bir değerin üzerine yazmayı reddeder.
 5. Güvendiğiniz bir komutu yetkilendirin ve çalıştırın. Süreç, değişkenleri ortamında, sonraki çalıştırmada ise güncellenmiş sürümleri alır.
 
 Tek bir parametre, aynı kasadaki birden fazla projeye hizmet edebilir.

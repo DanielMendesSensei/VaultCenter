@@ -24,7 +24,7 @@ VaultCenter तुमच्या संगणकावरील डेव्ह
 </figure>
 </div>
 
-<span class="vc-status">आवृत्ती 0.7.1 · Linux x86-64 · MIT परवाना</span>
+<span class="vc-status">आवृत्ती 0.7.2 · Linux x86-64 · MIT परवाना</span>
 
 ## तुम्ही काय करू शकता {#o-que-da-para-fazer}
 

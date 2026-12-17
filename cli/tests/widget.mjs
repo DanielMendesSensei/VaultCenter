@@ -4,11 +4,15 @@ import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const html = await readFile(new URL('../src/mcp/review.html', import.meta.url), 'utf8')
+const start = html.indexOf('const strings = ') + 'const strings = '.length
+const strings = Function('"use strict"; return (' + html.slice(start, html.indexOf('\n  };\n', start) + 4) + ')')()
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH })
 const receipt = { id: '11111111-1111-4111-8111-111111111111', status: 'pending', expires: Math.floor(Date.now() / 1000) + 900 }
 const errors = []
 
-async function testCard(bridge, width, theme, locale) {
+async function testCard(bridge, width, theme, locale, code, dir = 'ltr') {
+  const t = strings[code]
+  assert(t, 'review.html has no strings for ' + code)
   const page = await browser.newPage({ offline: true, viewport: { width, height: 700 }, locale })
   page.on('pageerror', err => errors.push(err.message))
   page.on('request', () => errors.push('Unexpected network access'))
@@ -52,7 +56,11 @@ async function testCard(bridge, width, theme, locale) {
   const card = bridge === 'mcp' ? page.frameLocator('iframe') : page
   await card.locator('#review').waitFor()
   assert.equal(await card.locator('html').getAttribute('data-theme'), theme)
-  assert.equal(await card.locator('html').getAttribute('lang'), locale.slice(0, 2))
+  assert.equal(await card.locator('html').getAttribute('lang'), code)
+  assert.equal(await card.locator('html').getAttribute('dir'), dir)
+  assert.equal(await card.locator('#caption').textContent(), t.action)
+  assert.equal(await card.locator('#heading').textContent(), t.pending)
+  assert.match(await card.locator('#expiry').textContent(), /\d/)
   assert.equal(await card.locator('html').evaluate(el => el.scrollWidth <= el.clientWidth), true)
   assert.equal(await card.locator('input,textarea,form,a').count(), 0)
   assert.equal(await page.evaluate(() => window.calls.length), 0)
@@ -63,16 +71,24 @@ async function testCard(bridge, width, theme, locale) {
     { name: 'vaultcenter_review', arguments: { id: receipt.id } },
     { name: 'vaultcenter_review_status', arguments: { id: receipt.id } },
   ])
-  assert.match(await card.locator('#hint').textContent(), /^7 /)
+  assert.equal(await card.locator('#hint').textContent(), t.many.replace('{count}', '7'))
+  assert.equal(await card.locator('#heading').textContent(), t.approved)
   assert.doesNotMatch(await card.locator('body').innerText(), /SECRET_NAME|not-for-this-ui/)
   assert.equal(await card.locator('#review').isVisible(), false)
   await page.close()
 }
 
 try {
-  await testCard('mcp', 620, 'light', 'pt-BR')
-  await testCard('mcp', 320, 'dark', 'en-US')
-  await testCard('openai', 390, 'dark', 'pt-BR')
+  await testCard('mcp', 620, 'light', 'pt-BR', 'pt-BR')
+  await testCard('mcp', 320, 'dark', 'en-US', 'en')
+  await testCard('openai', 390, 'dark', 'pt-BR', 'pt-BR')
+  // Same matching as the desktop app (src/i18n.ts): region falls back to the
+  // language, the script picks among varieties, and unknown languages get English.
+  await testCard('mcp', 390, 'light', 'de-DE', 'de')
+  await testCard('mcp', 320, 'dark', 'ar-EG', 'ar', 'rtl')
+  await testCard('openai', 390, 'light', 'zh-CN', 'zh-Hans')
+  await testCard('mcp', 390, 'light', 'pnb-PK', 'pnb', 'rtl')
+  await testCard('mcp', 390, 'dark', 'nl-NL', 'en')
   assert.deepEqual(errors, [])
   console.log('MCP Apps and OpenAI bridge fixtures passed offline.')
 } finally {

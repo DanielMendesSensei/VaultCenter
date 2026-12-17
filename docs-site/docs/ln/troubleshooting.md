@@ -4,11 +4,11 @@ Mikakatano ya mbala mingi, elakisi nini mpe osala nini. Soki likambo na yo ezali
 
 ## Chaveiro ezali te {#chaveiro-indisponivel}
 
-Esika ya kobomba bafungola ebombaka fungola ya kobomba mabombi na chaveiro ya système. Na Linux, yango esɛngi session ya graphique na Secret Service, lokola GNOME Keyring.
+Kofre ya local ebombaka fungola ya kobomba mabombi na chaveiro ya système. Na Linux, yango esɛngi session ya graphique na Secret Service, lokola GNOME Keyring.
 
 1. Talá soki okɔtaki na session ya graphique, na SSH kaka te.
 2. Fungolá chaveiro mpe meká lisusu.
-3. Soki eloko ya chaveiro ebungi, longola katalogi te mpe tiá app lisusu te: yango ezongisi fungola te. Batelá folda ya kala mpe zongisá sauvegarde na installation ya bokabwani, ndenge [motambwisi ya esika ya kobomba bafungola](local-vault.md#recuperar-em-outro-computador) emonisi.
+3. Soki eloko ya chaveiro ebungi, longola katalogi te mpe tiá app lisusu te: yango ezongisi fungola te. Batelá folda ya kala mpe zongisá sauvegarde na installation ya bokabwani, ndenge [motambwisi ya kofre ya local](local-vault.md#recuperar-em-outro-computador) emonisi.
 
 ## App efungwami te: kopi ya glibc {#o-app-nao-abre-versao-da-glibc}
 
@@ -30,11 +30,11 @@ Makambo mpenza ezali na [Bajɛnti mpe MCP](agents.md#usar-varios-projetos-locais
 
 ## Masɛngi ya AI ebungi {#o-pedido-da-ia-sumiu}
 
-Masɛngi oyo ezali kozela esilaka nsima ya miniti 15. Sɛngá lisusu ajɛnti mpe fungolá **Masɛngi ya AI** na kofre oyo ebongi. Soki carte ya botali emonani te na lisolo, salelá **Esika ya kobomba bafungola → Masɛngi ya AI → Tala lisanga**.
+Masɛngi oyo ezali kozela esilaka nsima ya miniti 15. Sɛngá lisusu ajɛnti mpe fungolá **Masɛngi ya AI** na kofre oyo ebongi. Soki carte ya botali emonani te na lisolo, salelá **Kofre ya local → Masɛngi ya AI → Talá lisusu lisanga**.
 
 ## Carte emonani na bouton te {#o-cartao-aparece-sem-botoes}
 
-Na bakopi 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na bakopi yango. Kopi 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Esika ya kobomba bafungola → Masɛngi ya AI** na app mpe ndimá kuna.
+Na bakopi 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá lisusu na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na bakopi yango. Kopi 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Kofre ya local → Masɛngi ya AI** na app mpe ndimá kuna.
 
 ## Sélécteur ya mosala emonani te {#o-seletor-de-projeto-nao-aparece}
 
@@ -66,4 +66,4 @@ Kotinda ebongolaka ntalo ekeseni oyo ebombami já na esika ya kokende te. Poná 
 
 ## Mobongoli moko emonani mabe {#uma-traducao-parece-errada}
 
-Mibongoli ya app mpe ya mikanda oyo esalemaki na AI mpe ekoleki naino na bato oyo balobaka lokota te. Na ba dialogue ya app, bouton **English** emonisi makomi ya référence. Liboso ya kondima eloko, talá folda, mabele ya mosala, likambo mpe esika ya kokende. Bobongisi endimami; tala [Minɔkɔ](languages.md#como-contribuir).
+Mibongoli ya app mpe ya mikanda oyo esalemaki na AI mpe ekoleki naino na bato oyo balobaka lokota te. Na ba dialogue ya app, bouton **English** emonisi makomi ya référence. Liboso ya kondima eloko, talá folda, environnement, likambo mpe esika ya kokende. Bobongisi endimami; tala [Minɔkɔ](languages.md#como-contribuir).

@@ -78,8 +78,8 @@ Karta używa kolorów, czcionki i ikon aplikacji i podąża za jasnym lub ciemny
 - **ChatGPT Desktop i Codex** z obsługą [wtyczek lokalnych](https://developers.openai.com/plugins/deploy/desktop-only) używają pakietu `vaultcenter-widget` ze strony wydań, który zawiera MCP App jako wtyczkę. Przy każdym żądaniu pyta o projekt przez Zenity. Najpierw utwórz mapę w `~/.config/vaultcenter/projects.json` z uprawnieniem `0600` i sprawdź pakiet przez `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
@@ -145,7 +145,7 @@ Zainstaluj [CLI](cli.md), uruchom raz `vaultcenter demo` i zarejestruj serwer lo
 }
 ```
 
-Poproś agenta o wywołanie `vaultcenter_status`. Demo zaczyna od jednej zmiennej. Uruchom `vaultcenter -w demo save /demo/shared/openai --expected-version 1` w nowym profilu demo, aby zasymulować wymianę. Następna diagnostyka wskaże nieaktualne odniesienie. `vaultcenter_run` aktualizuje wersję syntetyczną. Pięć narzędzi kolejki zatwierdzania pojawia się tylko w obszarach lokalnych lub AWS.
+Poproś agenta o wywołanie `vaultcenter_status`. Demo zaczyna od jednej zmiennej. Uruchom `vaultcenter -w demo save /demo/shared/openai --expected-version 1` w nowym profilu demo, aby zasymulować rotację. Następna diagnostyka wskaże nieaktualne odniesienie. `vaultcenter_run` aktualizuje wersję syntetyczną. Pięć narzędzi kolejki zatwierdzania pojawia się tylko w obszarach lokalnych lub AWS.
 
 ## Inne narzędzia {#outras-ferramentas}
 

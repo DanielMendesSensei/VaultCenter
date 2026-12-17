@@ -4,13 +4,13 @@ title: Bajɛnti mpe MCP
 
 # VaultCenter mpo na bajɛnti na nzela ya MCP
 
-Serveur ezali kosolola [MCP na stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Yo otiaka espace, mosala, mabele ya mosala mpe, soki esengeli, mosala moko kaka na configuration ya client. AI ekoki kosɛnga mbongwana na baliyanganisi. Ndimisi esalemaka na application. Tindá elembo ya kokɔta na lisolo te ata mbala moko.
+Serveur ezali kosolola [MCP na stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Yo otiaka espace, mosala, environnement mpe, soki esengeli, mosala moko kaka na configuration ya client. AI ekoki kosɛnga mbongwana na baliyanganisi. Ndimisi esalemaka na application. Tindá elembo ya kokɔta na lisolo te ata mbala moko.
 
 [Kobongola fungola](rotation.md) mpe [bisika ya STS](temporary-sessions.md) esɛngaka ndimisi ya local libanda ya MCP. Ajɛnti akoki kobongisa manaka, kobimisa session ya AWS to kozwa fungola ya mokambi te. Mosala oyo endimami liboso esalelaka kopi ya sikoyo na mbala oyo ekoya. Talá programɛ mpe ba dépendance na yango liboso ya kopesa nzela yango.
 
 ## Salelá misala ebele ya local na configuration moko {#usar-varios-projetos-locais-com-uma-configuracao}
 
-Soki client ebandisi processus ya MCP na folda ya mosala, komisá serveur na `vaultcenter mcp --project-map /caminho/absoluto/projetos.json`. Ndenge oyo esalelaka kaka esika ya kobomba bafungola, na mabele `dev`, na kosala ba commande te. Serveur ekoboya `-w`, `-p`, mabele mosusu mpe misala nsima ya `--`.
+Soki client ebandisi processus ya MCP na folda ya mosala, komisá serveur na `vaultcenter mcp --project-map /caminho/absoluto/projetos.json`. Ndenge oyo esalelaka kaka kofre ya local, na mabele `dev`, na kosala ba commande te. Serveur ekoboya `-w`, `-p`, mabele mosusu mpe misala nsima ya `--`.
 
 Bombá mwango na folda ya moko libanda ya ba dépôt. Na Unix, fichier esengeli kozala ya mosaleli na yo, na ndingisa `0600`, mpe fichier ya pɛtɛ na lien te. Salelá banzela ya mobimba ya ndenge, lokola ya `pwd -P`, mpe identifiant moko kaka mpo na folda moko na moko. Tiá kaka misisa oyo olingi kondima. Monene ya fichier ezali 1 MiB.
 
@@ -61,12 +61,12 @@ Uta kopi 0.5.0, VaultCenter ezali na [MCP App](https://modelcontextprotocol.io/e
 
 Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele to ya molili ya client. Emonisi etat ya masɛngi, ntango mpe motángo endimami, bankombo ya ba variable, banzela to ntalo te ata mbala moko.
 
-![Carte ya MCP App na masɛngi ya lokuta ezali kozela mpe bouton Talá na komputɛr oyo](../assets/images/review-widget.png)
+![Carte ya MCP App na masɛngi ya lokuta ezali kozela mpe bouton Talá lisusu na komputɛr oyo](../assets/images/review-widget.png)
 
 1. Sɛngá kotinda na mosala to liyanganisi ya référence oyo ezali já. Masɛngi esilaka nsima ya miniti 15. Lakisá AI VaultCenter mpe sɛngá ete afungola fichier te to amonisa contenu na yango te.
-2. Na carte, fina **Talá na komputɛr oyo**. Soki client emonisi kaka makomi, sɛngá ete abenga `vaultcenter_review` na identifiant ya masɛngi to fungolá **Esika ya kobomba bafungola → Masɛngi ya AI → Tala lisanga**. Fungolá kofre na fenɛtɛlɛ natif. Talá mosala oyo emonisami mpe masɛngi mosusu oyo ezali kati.
+2. Na carte, fina **Talá lisusu na komputɛr oyo**. Soki client emonisi kaka makomi, sɛngá ete abenga `vaultcenter_review` na identifiant ya masɛngi to fungolá **Kofre ya local → Masɛngi ya AI → Talá lisusu lisanga**. Fungolá kofre na fenɛtɛlɛ natif. Talá mosala oyo emonisami mpe masɛngi mosusu oyo ezali kati.
 3. Botali ekangisaka kino misala 20 ya local ekeseni na `dev`. Mpo na kotinda moko na moko, app ezali komeka `.env` ya mosisa mpe, soki ezali te, fichier moko kaka oyo esilaka na `.env`. Soki ozali na ntembe, poná fichier na application. Salelá **Poná makanisi** mpe talá bankombo. Liyanganisi na référence ya polele esɛngi ete ofina esika ya mosala to ya variable. Mpo na kopona référence mosusu to koluka bafungola ndenge moko na kofre, salelá botali ya moko na moko.
-4. Fina **Kozongela**, talá misala oyo ekotikala libanda, bafichier mpe bisika ya kokende. Talá ndimisi, komá mot de passe ya local mpe poná **Ndima nyonso elongo**. Talá dialogue ya système. Mosala ekangami na libunga ya liboso ya kokoma mpe ebatelaka oyo endimami já. Masɛngi libanda ya liste etikalaka na liste kino esalemi to esila.
+4. Fina **Talá lisusu**, talá misala oyo ekotikala libanda, bafichier mpe bisika ya kokende. Talá ndimisi, komá mot de passe ya local mpe poná **Ndima nyonso elongo**. Talá dialogue ya système. Mosala ekangami na libunga ya liboso ya kokoma mpe ebatelaka oyo endimami já. Masɛngi libanda ya liste etikalaka na liste kino esalemi to esila.
 5. Bongisá carte mpo na kotala masɛngi yango. Esaleli `vaultcenter_review_status` epesaka kaka identifiant, etat, ntango mpe motángo endimami. Botali ya mobimba `vaultcenter_request_status` ya mosala oyo ekangami ekoki mpe kopesa bankombo mpe ba référence endimami. Esaleli moko te epesi ntalo to endimi ba commande.
 
 ![Botali na application na mosala moko na misato ya lokuta oyo epesami](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele t
 - **ChatGPT Desktop mpe Codex** na lisungi ya [ba plugin ya local](https://developers.openai.com/plugins/deploy/desktop-only) esalelaka paki `vaultcenter-widget` ya lokasa ya bakopi, oyo ememaka MCP App lokola plugin. Esɛngaka mosala na Zenity na masɛngi nyonso. Salá liboso mwango na `~/.config/vaultcenter/projects.json` na ndingisa `0600` mpe talá paki na `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
@@ -88,7 +88,7 @@ Fungolá lisusu client mpe talá soki plugin esalaka. Soki serveur na folda ezal
 
 ## Kokangisa mosala ya local {#conectar-um-projeto-local}
 
-Komisá mosala mpe mabele ya mosala na application to salá `vaultcenter -p editor -e dev init` na folda ya mosala. Bongisá client MCP na nzela ya mobimba ya binaire oyo etiami. Ndakisa esalelaka esika ya kobomba bafungola ya ebandeli, na nzela ya mosala te.
+Komisá mosala mpe environnement na application to salá `vaultcenter -p editor -e dev init` na folda ya mosala. Bongisá client MCP na nzela ya mobimba ya binaire oyo etiami. Ndakisa esalelaka kofre ya local ya ebandeli, na nzela ya mosala te.
 
 ```json
 {
@@ -108,7 +108,7 @@ Salelá mosaleli moko mpe folda ya makambo ya application. Mpo na espace ya AWS 
 Na ndakisa, sɛngá AI asala `JWT_SECRET` na VaultCenter mpe azela ndimisi na yo. Mpo na elembo oyo service mosusu ebimisi, sɛngá ete asɛnga komisa variable na nkombo.
 
 1. AI ezwaka identifiant, etat ya masɛngi mpe ntango na bisekondi ya Unix. Masɛngi ekoki koya ntango application ekangami.
-2. Fungolá espace oyo ebongi na application, kɔtá na **Masɛngi ya AI** mpe talá likambo, mosala, folda, mabele ya mosala mpe baliyanganisi. Mpo na koboya, salelá **Boya**.
+2. Fungolá espace oyo ebongi na application, kɔtá na **Masɛngi ya AI** mpe talá likambo, mosala, folda, environnement mpe baliyanganisi. Mpo na koboya, salelá **Boya**.
 3. Mpo na kobomba elembo ya libanda, komá ntalo na champ oyo ebatelami ya app. Mpo na kotinda, poná fichier na kati ya mosala mpe poná ba variable na aperçu. Mpo na kokangisa, poná fungola oyo ezali já to talá référence oyo epesami.
 4. Talá esika ya kokende mpe ndimá na mot de passe na yo mpe dialogue ya système. AI ekoki kotala recu na identifiant. Kaka botali ya masɛngi endimami na session ya mosala oyo ekangami ezali na bankombo mpe banzela ya baliyanganisi endimami.
 
@@ -118,9 +118,9 @@ Na ndakisa, sɛngá AI asala `JWT_SECRET` na VaultCenter mpe azela ndimisi na yo
 | `vaultcenter_save` | `{"name":"MODEL_KEY"}` | Ebombaka mpe ekangisaka ntalo oyo yo opesi na app. |
 | `vaultcenter_import` | `{}` | Etindaka mpe ekangisaka oyo oponi na app. Ajɛnti alakisaka nzela ya fichier te mpe azwaka aperçu te. |
 | `vaultcenter_bind` | `{"name":"API_KEY"}` | Ekangisaka fungola ya espace moko. AI ekoki kopesa makanisi ya référence oyo eyebani, na ndakisa `{"name":"API_KEY","reference":"/local/shared/api"}`. |
-| `vaultcenter_request_status` | `{"id":"44444444-3333-4222-a111-000000000000"}` | Etalaka masɛngi na espace, mosala mpe mabele ya mosala moko. Endimaka to ebongoli masɛngi te. |
+| `vaultcenter_request_status` | `{"id":"44444444-3333-4222-a111-000000000000"}` | Etalaka masɛngi na espace, mosala mpe environnement moko. Endimaka to ebongoli masɛngi te. |
 
-Mpo na kosala, kobomba to kokangisa fungola, poná nkombo ya variable oyo ezali naino na mabele yango te. Kotinda ebatelaka baliyanganisi oyo ezali já mpe epesaka nzela ya kosalela lisusu ba référence oyo ezali na ntalo moko. Na esika ya kobomba bafungola, aperçu ekokanisaka kino bafungola 60 mpo na kolakisa oyo ezali mbala mibale. Na espace ya AWS, aperçu etalaka na kofre te mpo na koluka ntalo ndenge moko.
+Mpo na kosala, kobomba to kokangisa fungola, poná nkombo ya variable oyo ezali naino na mabele yango te. Kotinda ebatelaka baliyanganisi oyo ezali já mpe epesaka nzela ya kosalela lisusu ba référence oyo ezali na ntalo moko. Na kofre ya local, aperçu ekokanisaka kino bafungola 60 mpo na kolakisa oyo ezali mbala mibale. Na espace ya AWS, aperçu etalaka na kofre te mpo na koluka ntalo ndenge moko.
 
 Na ecran ya nsima, variable ya liboso esalelaka fungola oyo ezali já, ya mibale esalaka fungola mpe ya misato etikali libanda ya kotinda. Client MCP ezwaka kaka baliyanganisi mibale oyo oponi nsima ya ndimisi.
 

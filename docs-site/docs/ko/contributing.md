@@ -6,7 +6,7 @@ VaultCenter는 [MIT 라이선스](https://github.com/DanielMendesSensei/VaultCen
 
 | 폴더 | 내용 |
 | --- | --- |
-| `core/` | Rust 코어: 로컬 보관함, 암호화, AWS, 인증, 요청, 교체, 백업. |
+| `core/` | Rust 코어: 로컬 보관함, 암호화, AWS, 권한, 요청, 교체, 백업. |
 | `cli/` | `vaultcenter` CLI, MCP 서버, 그리고 `vaultcenter-app`, `vaultcenter-backup`, `vaultcenter-rotate`, `vaultcenter-session` 바이너리. |
 | `src-tauri/` | Tauri 2 기반 데스크톱 앱. |
 | `src/` | React 인터페이스, 언어 카탈로그, 스타일. |

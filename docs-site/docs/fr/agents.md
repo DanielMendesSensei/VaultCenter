@@ -66,7 +66,7 @@ La carte reprend les couleurs, la police et les icônes de l’application et su
 1. Demandez une importation par projet ou le lien d’une référence existante. La demande expire au bout de 15 minutes. Indiquez VaultCenter à l’IA et demandez-lui de ne pas ouvrir le fichier ni d’en afficher le contenu.
 2. Sur la carte, cliquez sur **Vérifier sur cet ordinateur**. Si le client n’affiche que du texte, demandez d’appeler `vaultcenter_review` avec l’identifiant de la demande, ou ouvrez **Coffre local → Demandes de l’IA → Vérifier le lot**. Déverrouillez le coffre dans la fenêtre native. Vérifiez le projet mis en évidence et les autres demandes incluses.
 3. La vérification regroupe jusqu’à 20 projets locaux distincts en `dev`. Pour chaque importation, l’application essaie le `.env` de la racine et, à défaut, un unique fichier se terminant par `.env`. En cas de doute, choisissez le fichier dans l’application. Utilisez **Sélectionner les suggestions** et vérifiez les noms. Un lien avec une référence explicite exige que vous cochiez la case du projet ou de la variable. Pour choisir une autre référence ou rechercher des clés identiques dans le coffre, utilisez la vérification individuelle.
-4. Cliquez sur **Examiner**, vérifiez les projets qui resteront exclus, les fichiers et les destinations. Cochez la confirmation, saisissez le mot de passe local et sélectionnez **Approuver le lot**. Vérifiez la boîte de dialogue du système. L’opération s’arrête à la première erreur d’écriture et conserve ce qui a déjà été approuvé. Les demandes hors de la sélection restent dans la file jusqu’à leur traitement ou leur expiration.
+4. Cliquez sur **Vérifier**, vérifiez les projets qui resteront exclus, les fichiers et les destinations. Cochez la confirmation, saisissez le mot de passe local et sélectionnez **Approuver le lot**. Vérifiez la boîte de dialogue du système. L’opération s’arrête à la première erreur d’écriture et conserve ce qui a déjà été approuvé. Les demandes hors de la sélection restent dans la file jusqu’à leur traitement ou leur expiration.
 5. Actualisez la carte pour consulter cette demande. L’outil `vaultcenter_review_status` ne renvoie que l’identifiant, l’état, l’échéance et le compte approuvé. La consultation générale `vaultcenter_request_status` d’un projet fixe peut aussi renvoyer les noms et références approuvés. Aucun de ces outils ne fournit de valeurs ni n’autorise de commandes.
 
 ![Vérification dans l’application avec un projet fictif sélectionné sur trois](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ La carte reprend les couleurs, la police et les icônes de l’application et su
 - **ChatGPT Desktop et Codex** avec prise en charge des [plugins locaux](https://developers.openai.com/plugins/deploy/desktop-only) utilisent le paquet `vaultcenter-widget` de la page des versions, qui fournit la MCP App comme plugin. Il demande le projet via Zenity à chaque requête. Créez d’abord la carte dans `~/.config/vaultcenter/projects.json` avec la permission `0600` et vérifiez le paquet avec `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

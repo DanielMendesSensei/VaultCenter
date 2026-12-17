@@ -24,7 +24,7 @@ Láti kó gbogbo fáìlì wọlé, lo **Kó fáìlì .env wọlé**. Ohun èlò 
 ## So kọ́kọ́rọ́ mọ́ iṣẹ́ àkànṣe {#ligar-a-chave-a-um-projeto}
 
 1. Nínú **Àwọn iṣẹ́ àkànṣe**, forúkọ àpò iṣẹ́ àkànṣe àti àyíká sílẹ̀, ní ìwọ̀nba `dev`.
-2. Tẹ **Ìjápọ̀** kí o sì so orúkọ tí ètò náà ń retí, bíi `MODEL_KEY`, mọ́ ọ̀nà `/local/shared/model`.
+2. Tẹ **Ṣẹ̀dá ìsopọ̀** kí o sì so orúkọ tí ètò náà ń retí, bíi `MODEL_KEY`, mọ́ ọ̀nà `/local/shared/model`.
 3. Tún un ṣe nínú iṣẹ́ àkànṣe mìíràn, tí o bá fẹ́. Iṣẹ́ àkànṣe kọ̀ọ̀kan lè lo orúkọ yàtọ̀ fún kọ́kọ́rọ́ kan náà.
 
 | Iṣẹ́ àkànṣe | Àyípadà tí a gbà | Orísun |
@@ -47,17 +47,17 @@ vaultcenter -p editor run -- /opt/tools/editor check
 
 ## Ṣẹ̀dá afẹyinti àkọ́kọ́ {#criar-o-primeiro-backup}
 
-Ṣí **Ètò → Ṣiṣe afẹyinti**, jẹ́rìí ọ̀rọ̀ aṣínà, kí o sì yan gbólóhùn ìgbàpadà tí kò dín ní àmì 16. Fi fáìlì `.vcbackup` pamọ́ sórí ẹ̀rọ mìíràn àti gbólóhùn náà sí ibòmíràn.
+Ṣí **Ètò → Ṣẹ̀dá afẹyinti**, jẹ́rìí ọ̀rọ̀ aṣínà, kí o sì yan gbólóhùn ìgbàpadà tí kò dín ní àmì 16. Fi fáìlì `.vcbackup` pamọ́ sórí ẹ̀rọ mìíràn àti gbólóhùn náà sí ibòmíràn.
 
 !!! danger "Ọ̀rọ̀ aṣínà nìkan kò lè gba nǹkan padà"
     Àwọn iye gbẹ́kẹ̀lé kọ́kọ́rọ́ tí ó wà nínú ibi ìpamọ́ kọ́kọ́rọ́ ẹ̀rọ. Tí ibi ìpamọ́ kọ́kọ́rọ́ àtilẹ̀wá bá sọnù tí kò sì sí afẹyinti tí a lè gbàpadà, ọ̀rọ̀ aṣínà VaultCenter kò lè mú àwọn iye padà wá. [Ìtọ́sọ́nà àpótí ààbò lórí ẹ̀rọ](local-vault.md#criar-uma-copia) ṣàlàyé bí a ṣe ń dán ìgbàpadà wò.
 
 ## Dán an wò pẹ̀lú dátà àpẹẹrẹ {#experimentar-com-dados-de-exemplo}
 
-Lórí ojú ìwé àkọ́kọ́, yan **Gbiyanju pẹlu awọn data ayẹwo**. Ìfihàn náà ń lo àwọn iye àgbéléwò, kì í pe AWS, kì í ṣí àwọn fáìlì àṣírí, kì í sì í bẹ̀rẹ̀ ètò kankan.
+Lórí ojú ìwé àkọ́kọ́, yan **Gbìyànjú pẹ̀lú dátà àpẹẹrẹ**. Ìfihàn náà ń lo àwọn iye àgbéléwò, kì í pe AWS, kì í ṣí àwọn fáìlì àṣírí, kì í sì í bẹ̀rẹ̀ ètò kankan.
 
 1. Yan **OpenAI**. Àwọn iṣẹ́ àkànṣe méjèèjì ń lo kọ́kọ́rọ́ kan náà pẹ̀lú orúkọ yàtọ̀ síra.
-2. Tẹ **Ṣe àfarawé pàṣípààrọ̀**. Ẹ̀yà kọ́kọ́rọ́ náà ń lọ sókè, àwọn iṣẹ́ àkànṣe méjèèjì sì di àwọn tí a samisi bí àtijọ́.
+2. Tẹ **Ṣe àfarawé pípààrọ̀ kọ́kọ́rọ́**. Ẹ̀yà kọ́kọ́rọ́ náà ń lọ sókè, àwọn iṣẹ́ àkànṣe méjèèjì sì di àwọn tí a samisi bí àtijọ́.
 3. Tẹ **Tún bẹ̀rẹ̀** lórí iṣẹ́ àkànṣe kan péré. Ṣe àfiwé àwọn ẹ̀yà kí o sì ṣí **Ìtàn** láti ṣe àfarawé ìmúpadàbọ̀sípò.
 
 Ìfihàn náà ń pa ipò mọ́ láàrín àwọn àkókò iṣẹ́. Ọ̀ràn kan náà wà nínú tẹ́mínà:

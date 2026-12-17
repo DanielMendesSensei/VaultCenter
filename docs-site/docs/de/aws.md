@@ -10,8 +10,8 @@ Der lokale Tresor genügt, wenn Sie allein arbeiten. Um Schlüssel mit einem Tea
 
 1. Richten Sie ein AWS-CLI-v2-Profil mit [auf das Projektpräfix beschränktem Zugriff](#exemplo-de-politica-de-leitura) ein. Öffnen Sie die Tresorauswahl und wählen Sie, ein Konto zu verbinden. Wählen Sie das Profil und die Region.
 2. Prüfen Sie das Konto, das STS erkannt hat. Geben Sie dem Tresor einen Namen und einen Ordner an, zum Beispiel `/equipe/dev`. Verwenden Sie getrennte Tresore für das persönliche Konto und das der Organisation.
-3. Wählen Sie unter **Schlüssel** einen vorhandenen Parameter oder erstellen Sie einen `SecureString`. Registrieren Sie unter **Projekte** den Ordner und die Umgebung. Verwenden Sie **Link**, um den Pfad dem vom Programm erwarteten Namen zuzuordnen.
-4. Zum Migrieren aus einer Datei öffnen Sie **Importieren der .env-Datei**. Prüfen Sie Namen, Duplikate und Ziele. Die Originaldatei bleibt erhalten, und der Import weigert sich, einen abweichenden Wert zu ersetzen.
+3. Wählen Sie unter **Schlüssel** einen vorhandenen Parameter oder erstellen Sie einen `SecureString`. Registrieren Sie unter **Projekte** den Ordner und die Umgebung. Verwenden Sie **Verknüpfen**, um den Pfad dem vom Programm erwarteten Namen zuzuordnen.
+4. Zum Migrieren aus einer Datei öffnen Sie **.env-Datei importieren**. Prüfen Sie Namen, Duplikate und Ziele. Die Originaldatei bleibt erhalten, und der Import weigert sich, einen abweichenden Wert zu ersetzen.
 5. Autorisieren Sie einen vertrauenswürdigen Befehl und führen Sie ihn aus. Der Prozess erhält die Variablen in seiner Umgebung und bei der nächsten Ausführung die aktualisierten Versionen.
 
 Ein einzelner Parameter kann im selben Tresor mehr als ein Projekt versorgen.

@@ -6,7 +6,7 @@ title: Serep ing S3
 
 Layanan ngetutake brankas lokal nalika pangguna mlebu. Sawise panulisan ing SQLite, layanan ngenteni rong detik, mbandhingake kahanan karo kiriman pungkasan sing wis dikonfirmasi, lan nggawe salinan yen ana owah-owahan. Pamriksan uga mlaku sawise login lan kira-kira saben limang menit. Owah-owahan sing cepet bisa ngasilake mung siji salinan nganggo pirang-pirang versi kunci.
 
-File tetep nganggo format `VCBACK01`. Gunakna frasa pemulihan sing padha karo salinan sing sampeyan pilih nalika ngaktifake seri. Kanggo mulihake, undhuhen versi sing dikarepake lan bukak **Nguripake cadangan** ing brankas kosong. Salinan ngemot referensi, nilai, lan riwayat versi. Manifes proyek lan ijin eksekusi disimpen kapisah. Layanan ora nyalin basis data SQLite, data autentikasi, utawa entri gantungan kunci menyang AWS.
+File tetep nganggo format `VCBACK01`. Gunakna frasa pemulihan sing padha karo salinan sing sampeyan pilih nalika ngaktifake seri. Kanggo mulihake, undhuhen versi sing dikarepake lan bukak **Pulihake serep** ing brankas kosong. Salinan ngemot referensi, nilai, lan riwayat versi. Manifes proyek lan ijin eksekusi disimpen kapisah. Layanan ora nyalin basis data SQLite, data autentikasi, utawa entri gantungan kunci menyang AWS.
 
 ## Instalasi pisanan {#primeira-instalacao}
 

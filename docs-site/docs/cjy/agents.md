@@ -64,7 +64,7 @@ title: 智能体与 MCP
 ![MCP App 卡片，显示一条虚构嘞待处理申请，还有“在本机审核”按钮](../assets/images/review-widget.png)
 
 1. 申请按项目导入，或者关联一个现成嘞引用。申请 15 分钟后过期。让 AI 指向 VaultCenter，并让它不要打开文件，也不要显示文件内容。
-2. 在卡片上点 **在本机审核**。客户端要是只显示文字，就让它用申请标识去调 `vaultcenter_review`，或者打开 **本机密钥库 → AI 申请 → 整批查看**。在原生窗口里解锁密钥库。核对高亮嘞项目和同批嘞其他申请。
+2. 在卡片上点 **在本机审核**。客户端要是只显示文字，就让它用申请标识去调 `vaultcenter_review`，或者打开 **本机密钥库 → AI 申请 → 整批审核**。在原生窗口里解锁密钥库。核对高亮嘞项目和同批嘞其他申请。
 3. 审核最多收 `dev` 里 20 个不同嘞本地项目。每个导入，应用先试根目录嘞 `.env`，没有嘞话，再找唯一一个以 `.env` 结尾嘞文件。拿不准嘞话，在应用里选文件。用 **选建议项**，再核对名称。带显式引用嘞关联，得由你勾上项目或者变量嘞复选框。要选另一个引用，或者在密钥库里找相同嘞密钥，用单个审核。
 4. 点 **审核**，核对哪些项目会被落下、哪些文件和去处。勾上确认，输入本机密码，选 **整批批准**。看系统对话框。操作在第一次写入失败嘞时候停下，已经批准嘞保留。没选上嘞申请留在队列里，直到被处理或者过期。
 5. 刷新卡片，查那一条申请。工具 `vaultcenter_review_status` 只返回标识、状态、期限和批准嘞计数。固定项目嘞总体查询 `vaultcenter_request_status` 还可能返回批准过嘞名称和引用。这些工具都不提供值，也不授权命令。
@@ -78,8 +78,8 @@ title: 智能体与 MCP
 - 支持[本地插件](https://developers.openai.com/plugins/deploy/desktop-only)嘞 **ChatGPT Desktop 和 Codex**，用发布页上嘞 `vaultcenter-widget` 包，它把 MCP App 当插件带上。每回申请它都通过 Zenity 问项目。先在 `~/.config/vaultcenter/projects.json` 里建好映射，权限设成 `0600`，再用 `SHA256SUMS` 核对这个包。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
@@ -157,7 +157,7 @@ codex plugin list --marketplace vaultcenter-local
 
 申请里用 `MODEL_KEY` 这样嘞标识符。旧嘞工具 `vaultcenter_request_access` 只在活动里建一条记录。要提出需要在应用里批准嘞改动，用队列嘞工具。
 
-## 绑定一个任务 {#vincular-uma-tarefa}
+## 关联一个任务 {#vincular-uma-tarefa}
 
 选一个时间有限、不需要交互输入嘞程序。核对仓库、可执行文件、脚本和依赖。命令通过环境变量拿到值，继承这些值嘞子进程也一样。它还是可以按操作系统嘞权限访问文件和网络。
 

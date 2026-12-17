@@ -1,6 +1,16 @@
 # Matoleo
 
-VaultCenter hufuata uwekaji wa matoleo wa kisemantiki. Vifurushi vya kila toleo lililochapishwa viko kwenye [ukurasa wa matoleo wa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pamoja na faili ya `SHA256SUMS`. Toleo la 0.7.1 lilitoka tarehe 16/12/2026; matoleo mengine yaliyo hapa chini yalitoka tarehe 15/12/2026.
+VaultCenter hufuata uwekaji wa matoleo wa kisemantiki. Vifurushi vya kila toleo lililochapishwa viko kwenye [ukurasa wa matoleo wa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pamoja na faili ya `SHA256SUMS`. Toleo la 0.7.2 lilitoka tarehe 17/12/2026 na toleo la 0.7.1 tarehe 16/12/2026; matoleo mengine yaliyo hapa chini yalitoka tarehe 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Lugha za programu na za MCP App.
+
+- Kadi ya MCP App sasa inaonekana katika lugha 50 za programu. Inafuata lugha ya mteja wa AI na inaandika kutoka kulia kwenda kushoto katika lugha zinazohitaji hivyo.
+- Lebo za kiolesura zimerekebishwa katika lugha 46. Kulikuwa na maneno yenye maana tofauti, yaliyotokana na tafsiri ya mashine, na dhana moja ilikuwa na majina mawili au matatu.
+- Mfano wa sehemu ya Mradi, amri ya `aws login`, faili ya `desktop.phc` na nambari ya toleo havitafsiriwi tena.
+
+Tafsiri bado hazijakaguliwa na wazungumzaji asilia. Kadi inakuja ndani ya `vaultcenter`. Baada ya kusasisha, anzisha upya mteja wa AI ili mchakato wa MCP upakie toleo jipya.
 
 ## 0.7.1 {#0-7-1}
 

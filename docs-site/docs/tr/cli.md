@@ -4,7 +4,7 @@ title: Terminal
 
 # Terminalde VaultCenter
 
-`vaultcenter` ikili dosyası, masaüstü uygulamasıyla aynı kataloğu, parolayı ve bağlantıları kullanır. `-w` verilmezse hedef yerel kasadır. Korumalı işlemlerde parola, terminalde yankısız okunur. İlk korumalı kullanım parolayı yapılandırmanıza izin verir. Meta veriler ve geçerli yetkilendirmesi olan görevlerin çalıştırılması, pencere kilitliyken de kullanılabilir.
+`vaultcenter` ikili dosyası, masaüstü uygulamasıyla aynı kataloğu, parolayı ve bağlamaları kullanır. `-w` verilmezse hedef yerel kasadır. Korumalı işlemlerde parola, terminalde yankısız okunur. İlk korumalı kullanım parolayı yapılandırmanıza izin verir. Meta veriler ve geçerli yetkilendirmesi olan görevlerin çalıştırılması, pencere kilitliyken de kullanılabilir.
 
 Tam paket iki isteğe bağlı program içerir. Önceden onaylanmış politikaları işlemek ve bir OpenAI hizmet hesabını yönetmek için [`vaultcenter-rotate`](rotation.md) kullanın. Bir görevi geçici AWS kimlik bilgileriyle yetkilendirmek için [`vaultcenter-session`](temporary-sessions.md) kullanın. RPM ve DEB paketlerinde bu programlar `/usr/lib/vaultcenter/bin` içindedir.
 
@@ -36,7 +36,7 @@ vaultcenter -w demo -p transcritor -e dev run -- simular
 
 `demo` profili yalnızca kurgusal sürümleri ve verileri saklar. `simular` komutu, süreç başlatmadan tüketilen sürümü günceller. Demo, `save` girdisini yok sayar ve gizli değer dosyalarının okunmasını ve dışa aktarılmasını reddeder.
 
-Her komut `--help` kabul eder. Sonuç başına bir JSON satırı için `--json` kullanın. Varsayılan çevre `dev`'dir. AWS hesaplarını ve demoyu `-w` ile, projeyi `-p` ile açıkça seçin. Geçerli dizin hiçbir zaman kendi başına bir hesap belirlemez.
+Her komut `--help` kabul eder. Sonuç başına bir JSON satırı için `--json` kullanın. Varsayılan ortam `dev`'dir. AWS hesaplarını ve demoyu `-w` ile, projeyi `-p` ile açıkça seçin. Geçerli dizin hiçbir zaman kendi başına bir hesap belirlemez.
 
 ## Bir hesap bağlayın {#conectar-uma-conta}
 
@@ -51,7 +51,7 @@ vaultcenter workspaces
 vaultcenter -w equipe list
 ```
 
-VaultCenter kimliği STS'te doğrular ve referansları seçilen önekle sınırlar. AWS profili ve IAM politikası da bu ayrımı izlemelidir. Kişisel hesaplar, şirketler ve farklı erişim düzeyleri gerektiren çevreler için farklı çalışma alanları kullanın.
+VaultCenter kimliği STS'te doğrular ve referansları seçilen önekle sınırlar. AWS profili ve IAM politikası da bu ayrımı izlemelidir. Kişisel hesaplar, şirketler ve farklı erişim düzeyleri gerektiren ortamlar için farklı çalışma alanları kullanın.
 
 ## Bir anahtar oluşturun ve paylaşın {#criar-e-compartilhar-uma-chave}
 
@@ -61,7 +61,7 @@ VaultCenter kimliği STS'te doğrular ve referansları seçilen önekle sınırl
 vaultcenter -w equipe save /equipe/dev/shared/model
 ```
 
-Her projenin klasöründe, çevre başına bir kez `init` kullanın. Aşağıda ilk blok düzenleyicinin klasörü, ikincisi dizinleyicinin klasörü için geçerlidir.
+Her projenin klasöründe, ortam başına bir kez `init` kullanın. Aşağıda ilk blok düzenleyicinin klasörü, ikincisi dizinleyicinin klasörü için geçerlidir.
 
 ```sh
 vaultcenter -w equipe -p editor init
@@ -75,7 +75,7 @@ vaultcenter -w equipe -p indexador bind API_KEY=/equipe/dev/shared/model
 vaultcenter -w equipe -p indexador doctor
 ```
 
-Uygulamalar aynı parametre için farklı adlar kullanabilir. `bind` referansları birleştirir. Mevcut bir bağlantının yolunu değiştirmek için kaynağı inceleyin ve `bind --replace NOME=/caminho` kullanın. Yalnızca yerel bağlantıyı kaldırmak için `unbind NOME` kullanın. Klasörde veya bağlantılarda yapılan bir değişiklik, o çevrenin çalıştırma yetkilendirmelerini geçersiz kılar.
+Uygulamalar aynı parametre için farklı adlar kullanabilir. `bind` referansları birleştirir. Mevcut bir bağlamanın yolunu değiştirmek için kaynağı inceleyin ve `bind --replace NOME=/caminho` kullanın. Yalnızca yerel bağlamayı kaldırmak için `unbind NOME` kullanın. Klasörde veya bağlamalarda yapılan bir değişiklik, o ortamın çalıştırma yetkilendirmelerini geçersiz kılar.
 
 Farklı yollara zaten kaydedilmiş yinelenenleri incelemek için `vaultcenter -w equipe compare --confirm` kullanın. Onay, o hesapta bağlı en fazla 60 parametrenin şifresi çözülmüş hâlde okunmasına izin verir. Karşılaştırma bellekte yapılır ve yalnızca eşit yol gruplarını döndürür. Hiçbir referans kendiliğinden değiştirilmez.
 
@@ -104,7 +104,7 @@ vaultcenter -w equipe -p editor run -- /opt/tools/editor check
 vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
 ```
 
-Onay, parolayı ve terminalde bir doğrulamayı ister. Varsayılan olarak 60 dakika, 1 ile 1440 dakika arasında geçerlidir. Çağrı, `--` sonrasındaki komutu ve argümanları tam olarak tekrarlamalıdır. Çekirdek revizyonu, klasörü, bağlantıları ve çalıştırılabilir dosyanın SHA-256 değerini kontrol eder. Bir yorumlayıcının yüklediği betikler ve bağımlılıklar sizin sorumluluğunuzda kalır.
+Onay, parolayı ve terminalde bir doğrulamayı ister. Varsayılan olarak 60 dakika, 1 ile 1440 dakika arasında geçerlidir. Çağrı, `--` sonrasındaki komutu ve argümanları tam olarak tekrarlamalıdır. Çekirdek revizyonu, klasörü, bağlamaları ve çalıştırılabilir dosyanın SHA-256 değerini kontrol eder. Bir yorumlayıcının yüklediği betikler ve bağımlılıklar sizin sorumluluğunuzda kalır.
 
 Üç akış da etkileşimli bir terminale bağlıysa program bu terminali alır. Herhangi bir akış yönlendirilmişse [ajanların](agents.md) girdisiz ve çıktısız, beş dakika sınırlı kısıtlı kipi geçerli olur. `run` komutu, program 0 ile 255 arasında bir çıkış kodu verdiğinde onu döndürür.
 
@@ -125,7 +125,7 @@ Tanılama, kullanılabilir parametreleri VaultCenter'ın kaydettiği son çalı�
 
 ## Yalnızca referansları taşıyın {#transportar-apenas-referencias}
 
-Geçerli klasörde yeni bir `vault.toml` oluşturmak için `vaultcenter -w equipe -p editor manifest write` komutunu çalıştırın. Manifest, projenin kayıtlı çevrelerini içerir. Tek çevreli bir proje için dosya şöyle olabilir.
+Geçerli klasörde yeni bir `vault.toml` oluşturmak için `vaultcenter -w equipe -p editor manifest write` komutunu çalıştırın. Manifest, projenin kayıtlı ortamlarını içerir. Tek ortamlı bir proje için dosya şöyle olabilir.
 
 ```toml
 [project]
@@ -143,7 +143,7 @@ vaultcenter -w equipe -p editor -e dev manifest apply
 vaultcenter -w equipe -p editor -e dev manifest apply --confirm
 ```
 
-İkinci satır, **o çevrenin** yerel bağlantılarını, o anda dosyada bulunanlarla değiştirir. Hiçbir komut manifesti kendiliğinden okumaz. Çalıştırmayı yetkilendirmeden önce görevi yeniden inceleyin.
+İkinci satır, **o ortamın** yerel bağlamalarını, o anda dosyada bulunanlarla değiştirir. Hiçbir komut manifesti kendiliğinden okumaz. Çalıştırmayı yetkilendirmeden önce görevi yeniden inceleyin.
 
 ## Komut başvurusu {#referencia-de-comandos}
 
@@ -153,7 +153,7 @@ Tüm komutlar için geçerli seçenekler:
 | --- | --- |
 | `-w`, `--workspace` | Kasayı seçer. Verilmezse yerel kasa geçerlidir. AWS ve demo için seçim her zaman açıktır. |
 | `-p`, `--project` | VaultCenter'da kayıtlı proje. |
-| `-e`, `--env` | Projenin çevresi. Varsayılan `dev`'dir. |
+| `-e`, `--env` | Projenin ortamı. Varsayılan `dev`'dir. |
 | `--json` | Betikler için sonuç başına bir JSON satırı. |
 
 | Komut | Ne yapar |
@@ -169,10 +169,10 @@ Tüm komutlar için geçerli seçenekler:
 | `save CAMINHO [--expected-version N] [--stdin]` | Bir anahtar oluşturur veya yeni bir sürüm kaydeder. Değeri yankısız okur. |
 | `history CAMINHO` | Sürümleri değerler olmadan listeler. |
 | `restore CAMINHO --version N --expected-version M --confirm` | Eski bir sürümü yeni sürüm olarak kopyalar. |
-| `projects` | Projeleri ve bağlantıları listeler. |
+| `projects` | Projeleri ve bağlamaları listeler. |
 | `init` | Geçerli klasörü `-w`, `-p` ve `-e` için kaydeder. |
-| `bind NOME=/caminho... [--replace]` | Bağlantı ekler. Değişiklikler, çevrenin yetkilendirmelerini iptal eder. |
-| `unbind NOME...` | Anahtarı silmeden yerel bağlantıyı kaldırır. |
+| `bind NOME=/caminho... [--replace]` | Bağlama ekler. Değişiklikler, ortamın yetkilendirmelerini iptal eder. |
+| `unbind NOME...` | Anahtarı silmeden yerel bağlamayı kaldırır. |
 | `manifest write` / `manifest apply [--confirm]` | Geçerli klasörün `vault.toml` dosyasını yazar veya uygular. |
 | `scan` | Geçerli klasördeki `.env` dosyalarını açmadan listeler. |
 | `import [ARQUIVO] [--map NOME=/caminho...] [--apply]` | İçe aktarma önizlemesini gösterir. Yalnızca `--map` ve `--apply` ile yazar. |

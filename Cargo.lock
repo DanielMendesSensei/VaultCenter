@@ -5525,7 +5525,7 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -5542,7 +5542,7 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter-core"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "argon2",
@@ -5571,7 +5571,7 @@ dependencies = [
 
 [[package]]
 name = "vaultcenter-desktop"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "anyhow",
  "arboard",

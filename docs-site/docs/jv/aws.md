@@ -10,7 +10,7 @@ Brankas lokal wis cukup kanggo sing nyambut gawe dhewe. Kanggo nuduhake kunci ka
 
 1. Setel profil AWS CLI v2 nganggo [aksès winates ing prefiks proyek](#exemplo-de-politica-de-leitura). Bukak pamilih brankas lan pilih nyambungake akun. Pilih profil lan wilayah.
 2. Priksa akun sing diidentifikasi STS. Wenehana jeneng brankas lan lebokna folder, contone `/equipe/dev`. Gunakna brankas beda kanggo akun pribadi lan akun organisasi.
-3. Ing **Kunci**, pilih parameter sing wis ana utawa gawe `SecureString`. Ing **Proyek**, daftarna folder lan lingkungan. Gunakna **Link** kanggo nggandhengake jalur karo jeneng sing dibutuhake program.
+3. Ing **Kunci**, pilih parameter sing wis ana utawa gawe `SecureString`. Ing **Proyek**, daftarna folder lan lingkungan. Gunakna **Gandhengake** kanggo nggandhengake jalur karo jeneng sing dibutuhake program.
 4. Kanggo pindhah saka file, bukak **Impor file .env**. Priksa jeneng, duplikat, lan tujuan. File asli dijaga, lan impor ora gelem ngganti nilai sing beda.
 5. Idinana perintah sing dipercaya lan jalanna. Proses nampa variabel ing lingkungan lan, ing eksekusi sabanjure, versi sing wis dianyari.
 

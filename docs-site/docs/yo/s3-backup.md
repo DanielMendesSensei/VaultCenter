@@ -6,7 +6,7 @@ title: Afẹyinti sí S3
 
 Iṣẹ́ náà ń tẹ̀lé àpótí ààbò lórí ẹ̀rọ níwọ̀n ìgbà tí olùlò bá ti wọlé. Lẹ́yìn ìkọ̀wé nínú SQLite, ó ń dúró ìṣẹ́jú-àáyá méjì, ó ń fi ipò wé ìfiránṣẹ́ tó kẹ́yìn tí a jẹ́rìí, ó sì ń ṣẹ̀dá ẹ̀dà nígbà tí ìyípadà bá wà. Ìṣàyẹ̀wò náà tún ń ṣiṣẹ́ lẹ́yìn ìwọlé àti ní nǹkan bí ìṣẹ́jú márùn-ún kọ̀ọ̀kan. Àwọn ìyípadà kíákíá lè ṣẹ̀dá ẹ̀dà kan ṣoṣo pẹ̀lú ọ̀pọ̀ ẹ̀yà àwọn kọ́kọ́rọ́.
 
-Fáìlì náà ṣì wà ní ìgbékalẹ̀ `VCBACK01`. Lo gbólóhùn ìgbàpadà kan náà ti ẹ̀dà tí o yàn nígbà tí o mú ìtẹ̀léra náà ṣiṣẹ́. Láti mú padà, gba ẹ̀yà tí o fẹ́ kí o sì ṣí **Ṣe àtúnṣe sí ìdìbò** nínú àpótí ààbò òfìfo. Ẹ̀dà náà ní àwọn ìtọ́kasí, àwọn iye àti ìtàn àwọn ẹ̀yà. Àwọn àkọsílẹ̀ iṣẹ́ àkànṣe àti àwọn àṣẹ ìṣiṣẹ́ wà lọ́tọ̀. Iṣẹ́ náà kì í ṣẹ̀dà ibi ìpamọ́ dátà SQLite, dátà ìfìdí múlẹ̀ tàbí àwọn àkọsílẹ̀ ibi ìpamọ́ kọ́kọ́rọ́ sí AWS.
+Fáìlì náà ṣì wà ní ìgbékalẹ̀ `VCBACK01`. Lo gbólóhùn ìgbàpadà kan náà ti ẹ̀dà tí o yàn nígbà tí o mú ìtẹ̀léra náà ṣiṣẹ́. Láti mú padà, gba ẹ̀yà tí o fẹ́ kí o sì ṣí **Gba afẹyinti padà** nínú àpótí ààbò òfìfo. Ẹ̀dà náà ní àwọn ìtọ́kasí, àwọn iye àti ìtàn àwọn ẹ̀yà. Àwọn àkọsílẹ̀ iṣẹ́ àkànṣe àti àwọn àṣẹ ìṣiṣẹ́ wà lọ́tọ̀. Iṣẹ́ náà kì í ṣẹ̀dà ibi ìpamọ́ dátà SQLite, dátà ìfìdí múlẹ̀ tàbí àwọn àkọsílẹ̀ ibi ìpamọ́ kọ́kọ́rọ́ sí AWS.
 
 ## Fífi sórí ẹ̀rọ àkọ́kọ́ {#primeira-instalacao}
 

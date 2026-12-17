@@ -1,6 +1,16 @@
 # 版本
 
-VaultCenter 遵循语义化版本。每个已发布版本个安装包都放得 [GitHub 个发布页](https://github.com/DanielMendesSensei/VaultCenter/releases)，带着 `SHA256SUMS` 文件。0.7.1 发布于 2026 年 12 月 16 日；下面其他版本都发布于 2026 年 12 月 15 日。
+VaultCenter 遵循语义化版本。每个已发布版本个安装包都放得 [GitHub 个发布页](https://github.com/DanielMendesSensei/VaultCenter/releases)，带着 `SHA256SUMS` 文件。0.7.2 发布于 2026 年 12 月 17 日，0.7.1 发布于 2026 年 12 月 16 日；下面其他版本都发布于 2026 年 12 月 15 日。
+
+## 0.7.2 {#0-7-2}
+
+应用跟 MCP App 个语言。
+
+- MCP App 个卡片现在用应用个 50 种语言显示。它跟到 AI 客户端个语言走，在需要个语言里从右到左写。
+- 界面标签在 46 种语言里改正哒。有些词是机器翻译来个，意思不对；有些概念有两三个名字。
+- “项目”字段个示例、`aws login` 命令、`desktop.phc` 文件跟版本号，不再翻译哒。
+
+这些翻译还没得母语者审校过。卡片是跟 `vaultcenter` 一起带个。更新之后，重启 AI 客户端，MCP 进程才会加载新版本。
 
 ## 0.7.1 {#0-7-1}
 

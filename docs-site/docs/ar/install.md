@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian وUbuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "الحزمة الكاملة (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     تأكد من أن `~/.local/bin` ضمن `PATH`. ويُفتح سطح المكتب بالأمر `vaultcenter-desktop`.
 
-استبدل `0.7.1` بالإصدار الذي نزّلته. وبعد التثبيت افتح VaultCenter من قائمة التطبيقات واتبع [الخطوات الأولى](quickstart.md).
+استبدل `0.7.2` بالإصدار الذي نزّلته. وبعد التثبيت افتح VaultCenter من قائمة التطبيقات واتبع [الخطوات الأولى](quickstart.md).
 
 !!! note "واجهة سطر الأوامر في حزمتي RPM وDEB"
     تضع حزم النظام واجهة سطر الأوامر في `/usr/lib/vaultcenter/bin`، خارج `PATH`. لاستخدام `vaultcenter` في الطرفية، أنشئ رابطًا في مجلدك الشخصي:

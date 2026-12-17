@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian आ Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "पूरा पैकेज (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     देख लीं कि `~/.local/bin` `PATH` में बा। डेस्कटॉप `vaultcenter-desktop` से खुलेला।
 
-`0.7.1` के ऊ संस्करण से बदल लीं जे रउआ उतारले बानी। इंस्टॉल भइला के बाद ऐप के मेनू से VaultCenter खोलीं आ [शुरुआत](quickstart.md) के कदम पर चलीं।
+`0.7.2` के ऊ संस्करण से बदल लीं जे रउआ उतारले बानी। इंस्टॉल भइला के बाद ऐप के मेनू से VaultCenter खोलीं आ [शुरुआत](quickstart.md) के कदम पर चलीं।
 
 !!! note "RPM आ DEB पैकेज में CLI"
     सिस्टम के पैकेज CLI के `/usr/lib/vaultcenter/bin` में रखेलें, जे `PATH` से बाहर बा। टर्मिनल में `vaultcenter` चलावे खातिर आपन होम फोल्डर में एगो लिंक बना लीं:

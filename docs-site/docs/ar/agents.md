@@ -61,7 +61,7 @@ title: الوكلاء وMCP
 
 تستخدم البطاقة ألوان التطبيق وخطه وأيقوناته وتتبع السمة الفاتحة أو الداكنة للعميل. وهي تعرض حالة الطلب والمهلة والعدد المعتمد، ولا تعرض أسماء المتغيرات ولا المسارات ولا القيم أبدًا.
 
-![بطاقة MCP App مع طلب وهمي معلّق وزر مراجعة على هذا الحاسوب](../assets/images/review-widget.png)
+![بطاقة MCP App مع طلب وهمي معلّق وزر المراجعة على هذا الحاسوب](../assets/images/review-widget.png)
 
 1. اطلب استيرادًا لمشروع أو ربط مرجع موجود. تنتهي صلاحية الطلب بعد 15 دقيقة. وجّه الذكاء الاصطناعي إلى VaultCenter واطلب منه ألا يفتح الملف ولا يعرض محتواه.
 2. في البطاقة، انقر **المراجعة على هذا الحاسوب**. وإذا عرض العميل نصًا فقط، فاطلب استدعاء `vaultcenter_review` بمعرّف الطلب، أو افتح **الخزنة المحلية ← طلبات الذكاء الاصطناعي ← مراجعة الدفعة**. افتح قفل الخزنة في النافذة الأصلية. وتحقق من المشروع المميَّز ومن الطلبات الأخرى المضمَّنة.
@@ -78,8 +78,8 @@ title: الوكلاء وMCP
 - **ChatGPT Desktop وCodex** مع دعم [الإضافات المحلية](https://developers.openai.com/plugins/deploy/desktop-only) يستخدمان الحزمة `vaultcenter-widget` من صفحة الإصدارات، وفيها MCP App بوصفه إضافة. وهي تطلب المشروع عبر Zenity عند كل طلب. أنشئ أولًا الخريطة في `~/.config/vaultcenter/projects.json` بالإذن `0600` وتحقق من الحزمة عبر `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

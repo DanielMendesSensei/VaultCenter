@@ -12,7 +12,7 @@ VaultCenter는 Linux x86-64용으로 배포됩니다. 패키지는 [GitHub 릴�
 | glibc 2.39 이상의 Linux x86-64 | 배포된 빌드에 필요한 버전입니다. Fedora 40+, Ubuntu 24.04+, Debian 13+가 해당합니다. |
 | GNOME Keyring 같은, 잠금이 풀린 Secret Service가 있는 그래픽 세션 | 로컬 보관함의 암호화 키를 보관합니다. 키링이 없으면 앱이 값 저장을 거부합니다. |
 | Zenity | 시스템 확인 창과 MCP의 프로젝트 선택기입니다. RPM과 DEB 패키지는 의존성으로 함께 설치됩니다. |
-| AWS CLI v2(선택 사항) | AWS 계정 연결, 프로파일 목록, 로그인 열기에만 필요합니다. |
+| AWS CLI v2(선택 사항) | AWS 계정 연동, 프로파일 목록, 로그인 열기에만 필요합니다. |
 | Python 3와 사용자 systemd(선택 사항) | [S3 자동 백업](s3-backup.md)과 [로컬 프로그램 실행기](local-apps.md)에만 필요합니다. |
 
 ## 패키지 고르기 {#escolher-o-pacote}
@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian 및 Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "전체 패키지 (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin`이 `PATH`에 있는지 확인하세요. 데스크톱 앱은 `vaultcenter-desktop`으로 실행합니다.
 
-`0.7.1`은 받은 버전으로 바꾸세요. 설치한 뒤에는 애플리케이션 메뉴에서 VaultCenter를 열고 [시작하기](quickstart.md)를 따라 하세요.
+`0.7.2`은 받은 버전으로 바꾸세요. 설치한 뒤에는 애플리케이션 메뉴에서 VaultCenter를 열고 [시작하기](quickstart.md)를 따라 하세요.
 
 !!! note "RPM과 DEB 패키지의 CLI"
     시스템 패키지는 CLI를 `PATH` 밖인 `/usr/lib/vaultcenter/bin`에 둡니다. 터미널에서 `vaultcenter`를 쓰려면 홈 폴더에 링크를 만드세요.

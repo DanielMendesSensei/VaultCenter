@@ -2,15 +2,15 @@
 title: Mbongwana ya fungola mpe mayebisi
 ---
 
-# Mbongwana ya fungola mpe mayebisi na esika ya kobomba bafungola
+# Mbongwana ya fungola mpe mayebisi na kofre ya local
 
 Kobongisa etikaka bafungola oyo ezali já. **Kobongola ya otomatikɛ moko te ebandi.** VaultCenter emonisaka mbula ya bafungola ya local mpe epesaka nzela ya kopona politique mpo na référence moko na moko. Kokangana na Parameter Store, na yango moko, epesi ndingisa ya kobimisa to kolongola bilembo te.
 
 ## Landa ntango ya kosila {#acompanhar-vencimentos}
 
-1. Fungolá **Esika ya kobomba bafungola → Bafungola → Mbongwana ya fungola mpe mayebisi** na fungola oyo olingi. Talá nzela, kopi mpe baapp ekangani.
+1. Fungolá **Kofre ya local → Bafungola → Mbongwana ya fungola mpe mayebisi** na fungola oyo olingi. Talá nzela, kopi mpe baapp ekangani.
 2. Bandisá manaka mpe salelá bokundoli mpo na bilembo oyo ba service ya libanda ebimisi. Pesá ntango ya mikolo 1 kino 365 mpe mokolo ya kokebisa ya moke koleka ntango yango. Okoki mpe kopesa ntango ya kosila ya kopi ya sikoyo na mopesi.
-3. Talá botali, komá mot de passe ya local mpe ndimá ndimisi ya natif. Lisolo ya politique emonisi makambo 50 ya sika na dati, ebimeli mpe bakopi. Lisolo ya ntalo ezali na bokabwani.
+3. Talá botali, komá mot de passe ya local mpe ndimá ndimisi ya natif. Historique ya politique emonisi makambo 50 ya sika na dati, ebimeli mpe bakopi. Lisolo ya ntalo ezali na bokabwani.
 
 Mayebisi oyo ekoya etalelaka ntango ya liboso ekoya kati na mbula ya kopi ya local mpe dati oyo epesami. Kotánga mbula ebandaka na kokoma ya local, oyo ekoki kosalema nsima ya kobimisa. Ntango ya kosila oyo epesami ezali kino suka ya mokolo na fuseau ya local mpe esilaka ntango kopi ebongwani. Zelá mokolo ya suka te mpo na kobongola elembo oyo ekoki kosila noki. Ecran elakisi mpe ba référence oyo ezali na politique te uta mikolo 83, na botali na mikolo 90. Ezali mayebisi ya mbula, kolongola to kobongola ntalo te.
 
@@ -18,7 +18,7 @@ Mayebisi oyo ekoya etalelaka ntango ya liboso ekoya kati na mbula ya kopi ya loc
 
 Salelá **Salá sekele ya sika ya kati** kaka soki bisika nyonso ya boyokani etángi référence moko mpe okoki kobandisa yango lisusu na ndenge ya kobongisana. Eteni ya suka ya nzela esengeli kozala `internal_service_token`, `internal_token`, `internal_shared_secret`, `local_service_token` to `landing_bff_service_token`. Nkombo ezali kaka filtre ya liboso. Talá mosala mpe ndenge oyo programɛ esɛngi.
 
-Option esalaka bytes 32 ya mbalakaka oyo emonisami na bilembo 64 ya hexadécimal. Kofre etalaka kopi ya sikoyo, ekomaka oyo ekoki kozwa esika, etángaka mpe etalaka ntalo na kati ya mosala moko. Libunga ekangaka kokoma. Botali ezali na misala, mabele ya mosala mpe ba variable ekangani. Mbongwana na kopi to na baliyanganisi esɛngi botali ya sika. Mpo na kobongola noki, salelá **Bongolá fungola sikoyo** na politique ya kosala oyo endimami já.
+Option esalaka bytes 32 ya mbalakaka oyo emonisami na bilembo 64 ya hexadécimal. Kofre etalaka kopi ya sikoyo, ekomaka oyo ekoki kozwa esika, etángaka mpe etalaka ntalo na kati ya mosala moko. Libunga ekangaka kokoma. Botali ezali na misala, environnement mpe ba variable ekangani. Mbongwana na kopi to na baliyanganisi esɛngi botali ya sika. Mpo na kobongola noki, salelá **Bongolá fungola sikoyo** na politique ya kosala oyo endimami já.
 
 **Bandisá lisusu baoyo basalelaka yango.** Ba processus oyo ezali já etikaka environnement ya kala. Botali ya local ebatelaka kokoma, kasi etalaka ba service ya libanda te. Kosalela otomatisation na boyokani oyo endimaka mobembo kati na bakopi te. Mpo na JWT, kobomba mabombi ya ba données, ba webhook, ba base ya données mpe ba mot de passe ya moto mosusu, salelá bokundoli mpe mobembo ya mobimisi.
 
@@ -48,7 +48,7 @@ Soki mopesi andimi te kobimisa to kolongola, otomatisation ekangaka komeka lisus
 vaultcenter-rotate disable-openai --alias exemplo
 ```
 
-Kokanga esɛngi ndimisi mpe mot de passe. Elongolaka ndingisa ya bokambi ya local mpe etikaka bafungola oyo ebimisami já. Mpo na kobanda lisusu nsima ya kokanga, talá mopesi, salelá alias mosusu mpe bongolá baliyanganisi. Nsima ya kozongisa sauvegarde na installation mosusu, lisolo ebombami na kobomba mabombi etikalaka, kokɔtisa mibeko to bandingisa ya masini ya liboso te.
+Kokanga esɛngi ndimisi mpe mot de passe. Elongolaka ndingisa ya bokambi ya local mpe etikaka bafungola oyo ebimisami já. Mpo na kobanda lisusu nsima ya kokanga, talá mopesi, salelá alias mosusu mpe bongolá baliyanganisi. Nsima ya kozongisa sauvegarde na installation mosusu, historique ebombami na kobomba mabombi etikalaka, kokɔtisa mibeko to bandingisa ya masini ya liboso te.
 
 ## Ntango oyo agendateur asalaka {#quando-o-agendador-roda}
 

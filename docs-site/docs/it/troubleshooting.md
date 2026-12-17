@@ -30,7 +30,7 @@ I dettagli sono in [Agenti e MCP](agents.md#usar-varios-projetos-locais-com-uma-
 
 ## La richiesta dell'IA è sparita {#o-pedido-da-ia-sumiu}
 
-Le richieste in attesa scadono dopo 15 minuti. Chiedi di nuovo all'agente e apri **Richieste dell’IA** nel vault corrispondente. Se la scheda di revisione non compare nella chat, usa **Vault locale → Richieste dell’IA → Rivedi gruppo**.
+Le richieste in attesa scadono dopo 15 minuti. Chiedi di nuovo all'agente e apri **Richieste dell’IA** nel vault corrispondente. Se la scheda di revisione non compare nella chat, usa **Vault locale → Richieste dell’IA → Esamina gruppo**.
 
 ## La scheda compare senza pulsanti {#o-cartao-aparece-sem-botoes}
 

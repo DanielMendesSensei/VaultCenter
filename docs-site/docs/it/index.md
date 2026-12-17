@@ -24,7 +24,7 @@ VaultCenter conserva i segreti di sviluppo sul tuo computer, crittografati dal p
 </figure>
 </div>
 
-<span class="vc-status">Versione 0.7.1 · Linux x86-64 · licenza MIT</span>
+<span class="vc-status">Versione 0.7.2 · Linux x86-64 · licenza MIT</span>
 
 ## Cosa puoi fare {#o-que-da-para-fazer}
 
@@ -58,7 +58,7 @@ VaultCenter conserva i segreti di sviluppo sul tuo computer, crittografati dal p
 
     ---
 
-    Ricevi promemoria di scadenza, genera periodicamente nuovi segreti interni e rinnova le chiavi degli account di servizio OpenAI.
+    Ricevi promemoria di scadenza, genera periodicamente nuovi segreti interni e ruota le chiavi degli account di servizio OpenAI.
 
     [Rotazione e avvisi](rotation.md)
 

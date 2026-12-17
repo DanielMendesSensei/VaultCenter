@@ -1,6 +1,16 @@
 # Versioni
 
-VaultCenter segue il versionamento semantico. I pacchetti di ogni versione pubblicata si trovano nella [pagina delle versioni di GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), con il file `SHA256SUMS`. La 0.7.1 è uscita il 16/12/2026; le altre versioni qui sotto sono uscite il 15/12/2026.
+VaultCenter segue il versionamento semantico. I pacchetti di ogni versione pubblicata si trovano nella [pagina delle versioni di GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), con il file `SHA256SUMS`. La 0.7.2 è uscita il 17/12/2026 e la 0.7.1 il 16/12/2026; le altre versioni qui sotto sono uscite il 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Lingue dell'app e dell'MCP App.
+
+- La scheda dell'MCP App ora compare nelle 50 lingue dell'app. Segue la lingua del client IA e scrive da destra a sinistra nelle lingue che lo richiedono.
+- Le etichette dell'interfaccia sono state corrette in 46 lingue. C'erano parole con un altro significato, nate dalla traduzione automatica, e lo stesso concetto con due o tre nomi.
+- L'esempio del campo Progetto, il comando `aws login`, il file `desktop.phc` e il numero di versione non vengono più tradotti.
+
+Le traduzioni non sono ancora state riviste da madrelingua. La scheda arriva dentro `vaultcenter`. Dopo l'aggiornamento, riavvia il client IA perché il processo MCP carichi la nuova versione.
 
 ## 0.7.1 {#0-7-1}
 

@@ -1,12 +1,12 @@
 # حصہ پاؤ
 
-VaultCenter [MIT لائسنس](https://github.com/DanielMendesSensei/VaultCenter/blob/main/LICENSE) تھلے کھلھا کوڈ اے۔ پرکھ لئی بناوٹی ڈیٹا تے عارضی پھولڈر ورتو۔ `.env` پھائیلاں، اصل کھاتیاں دے سکرین شاٹ جاں SQLite دے کیٹالاگ نہ جوڑو۔ سکیورٹی دیاں خامیاں لئی [نجی چینل](security.md#comunicar-problemas) ورتو۔
+VaultCenter [MIT لائسنس](https://github.com/DanielMendesSensei/VaultCenter/blob/main/LICENSE) تھلے کھلھا کوڈ اے۔ پرکھ لئی بناوٹی ڈیٹا تے عارضی فولڈر ورتو۔ `.env` فائلاں، اصل اکاؤنٹاں دے سکرین شاٹ جاں SQLite دے کیٹالاگ نہ جوڑو۔ سکیورٹی دیاں خامیاں لئی [نجی چینل](security.md#comunicar-problemas) ورتو۔
 
 ## کوڈ دی بݨاوٹ {#estrutura-do-codigo}
 
-| پھولڈر | مواد |
+| فولڈر | مواد |
 | --- | --- |
-| `core/` | Rust دا نیوکلئس: مقامی تجوری، اینکرپشن، AWS، ادھکار، درخواستاں، کنجی دی تبدیلی تے بیکءاپ۔ |
+| `core/` | Rust دا نیوکلئس: مقامی تجوری، اینکرپشن، AWS، اجازتاں، درخواستاں، کنجی دی تبدیلی تے بیک اپ۔ |
 | `cli/` | `vaultcenter` CLI، MCP سرور تے `vaultcenter-app`، `vaultcenter-backup`، `vaultcenter-rotate` تے `vaultcenter-session` بائنریاں۔ |
 | `src-tauri/` | Tauri 2 وچ ڈیسکٹاپ۔ |
 | `src/` | React دا انٹرفیس، بولی دے کیٹالاگ تے سٹائل۔ |
@@ -31,7 +31,7 @@ cargo test --workspace --locked
 
 ## دستاویز {#documentacao}
 
-برازیلی پرتگالی اصل بولی اے۔ پنے `docs-site/docs/pt-BR/` وچ نیں تے ہر ترجمہ بولی دے کوڈ والے پھولڈر وچ، اوہو پھائیل ناواں نال۔ ہر بولی دے نیویگیشن لیبل تے تھیم دا ٹیکسٹ `docs-site/i18n/<código>.json` وچ نیں۔
+برازیلی پرتگالی اصل بولی اے۔ پنے `docs-site/docs/pt-BR/` وچ نیں تے ہر ترجمہ بولی دے کوڈ والے فولڈر وچ، اوہو فائل ناواں نال۔ ہر بولی دے نیویگیشن لیبل تے تھیم دا ٹیکسٹ `docs-site/i18n/<código>.json` وچ نیں۔
 
 ```sh
 uv venv docs-site/.venv
@@ -48,6 +48,6 @@ docs-site/.venv/bin/python docs-site/tools/build_site.py serve -f docs-site/mkdo
 
 ## برانڈ {#marca}
 
-V ہرے تے پودینے رنگ دیاں دو موڑیاں پٹیاں نوں جوڑدا اے۔ وچکار چھے کنیاں والا کٹ تجوری دے میکنزم دے بیٹھݨ دی یاد دلاندا اے۔ اصل پھائیل `public/vaultcenter.png` اے، 1024 × 1024 دی شفاف PNG، تے ونڈ دے آئیکن `npm run tauri -- icon public/vaultcenter.png -o src-tauri/icons` نال بݨدے نیں۔ ڈیزائن تے کوڈ اوہو MIT لائسنس ورتدے نیں۔
+V ہرے تے پودینے رنگ دیاں دو موڑیاں پٹیاں نوں جوڑدا اے۔ وچکار چھے کنیاں والا کٹ تجوری دے میکنزم دے بیٹھݨ دی یاد دلاندا اے۔ اصل فائل `public/vaultcenter.png` اے، 1024 × 1024 دی شفاف PNG، تے ونڈ دے آئیکن `npm run tauri -- icon public/vaultcenter.png -o src-tauri/icons` نال بݨدے نیں۔ ڈیزائن تے کوڈ اوہو MIT لائسنس ورتدے نیں۔
 
 ایس دستاویز دے آئیکن [Lucide](https://lucide.dev/) توں نیں، اوہو سیٹ جیہڑا ایپ وچ ورتیا گیا اے، ISC لائسنس تھلے۔

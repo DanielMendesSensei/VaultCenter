@@ -10,7 +10,7 @@ Ma'ajiyar gida ta isa ga wanda yake aiki shi kaɗai. Don raba maɓallai da ƙung
 
 1. Saita bayanin martaba na AWS CLI v2 da [damar da aka iyakance ga prefix ɗin aikin](#exemplo-de-politica-de-leitura). Buɗe mai zaɓen ma'ajiya ka zaɓi haɗa asusu. Zaɓi bayanin martaba da yankin.
 2. Duba asusun da STS ya gano. Ba wa ma'ajiya suna ka ba da babban fayil, misali `/equipe/dev`. Yi amfani da ma'ajiya daban-daban don asusun kai da na ƙungiya.
-3. A cikin **Maɓallai**, zaɓi sigar da ke akwai ko ƙirƙiri `SecureString`. A cikin **Ayyuka**, yi rajistar babban fayil da muhalli. Yi amfani da **Haɗin** don haɗa hanyar da sunan da shirin yake tsammani.
+3. A cikin **Maɓallai**, zaɓi sigar da ke akwai ko ƙirƙiri `SecureString`. A cikin **Ayyuka**, yi rajistar babban fayil da muhalli. Yi amfani da **Haɗa** don haɗa hanyar da sunan da shirin yake tsammani.
 4. Don ƙaura daga fayil, buɗe **Shigo da fayil .env**. Duba sunaye, masu maimaituwa da makoma. Fayil ɗin asali yana nan lafiya, shigowar kuma tana ƙin maye gurbin wata ƙima daban.
 5. Ba da izini ga umarni mai amana ka gudanar da shi. Tsarin yana karɓar masu canji a muhallinsa kuma, a gudanarwa ta gaba, sigogin da aka sabunta.
 

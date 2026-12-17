@@ -21,7 +21,7 @@ Ist der Schlüsselbund nicht verfügbar, prüfen Sie die Anmeldung in der grafis
 ## Eine Kopie erstellen {#criar-uma-copia}
 
 1. Wählen Sie **Lokaler Tresor** und öffnen Sie **Einstellungen → Backup erstellen**.
-2. Bestätigen Sie das lokale Passwort. Wählen Sie eine lange, einzigartige Recovery-Phrase mit mindestens 16 Zeichen und bestätigen Sie sie.
+2. Bestätigen Sie das lokale Passwort. Wählen Sie eine lange, einzigartige Wiederherstellungsphrase mit mindestens 16 Zeichen und bestätigen Sie sie.
 3. Wählen Sie eine neue Datei mit der Endung `.vcbackup`. Bewahren Sie die Kopie auf einem anderen Gerät auf und die Phrase getrennt davon. Aktualisieren Sie die Kopie nach dem Tausch von Schlüsseln.
 4. Zum Testen stellen Sie die Kopie in einem leeren Tresor wieder her. Prüfen Sie die Anzahl der Schlüssel und die Versionen im Verlauf.
 

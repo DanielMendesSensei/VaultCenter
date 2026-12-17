@@ -61,7 +61,7 @@ title: الوكلاء وMCP
 
 البطاقة بتستخدم ألوان التطبيق وخطه وأيقوناته وبتتبع السمة الفاتحة أو الداكنة تبع العميل. بتعرض حالة الطلب والمهلة والعدد الموافَق عليه، وما بتعرض أسماء متغيّرات ولا مسارات ولا قيم أبداً.
 
-![بطاقة MCP App مع طلب وهمي معلّق وزر مراجعة على هالكمبيوتر](../assets/images/review-widget.png)
+![بطاقة MCP App مع طلب وهمي معلّق وزر راجع على هالكمبيوتر](../assets/images/review-widget.png)
 
 1. اطلب استيراد حسب المشروع أو ربط مرجع موجود. الطلب بينتهي بعد 15 دقيقة. وجّه الذكاء الاصطناعي لـVaultCenter وقله ما يفتح الملف ولا يعرض محتواه.
 2. بالبطاقة، كبس **راجع على هالكمبيوتر**. وإذا العميل بيعرض نص بس، اطلب منه ينادي `vaultcenter_review` مع معرّف الطلب أو افتح **الخزنة المحلية ← طلبات الذكاء الاصطناعي ← راجع الدفعة**. افتح قفل الخزنة بالنافذة الأصلية. تأكد من المشروع المظلّل ومن باقي الطلبات المشمولة.
@@ -78,8 +78,8 @@ title: الوكلاء وMCP
 - **ChatGPT Desktop وCodex** مع دعم [الإضافات المحلية](https://developers.openai.com/plugins/deploy/desktop-only) بيستخدموا حزمة `vaultcenter-widget` من صفحة الإصدارات، اللي بتجيب MCP App كإضافة. هي بتسأل عن المشروع عبر Zenity مع كل طلب. أنشئ أولاً الخريطة بـ`~/.config/vaultcenter/projects.json` بصلاحية `0600` وتحقق من الحزمة عبر `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
@@ -145,7 +145,7 @@ codex plugin list --marketplace vaultcenter-local
 }
 ```
 
-اطلب من الوكيل ينادي `vaultcenter_status`. العرض التجريبي بيبلّش بمتغيّر واحد. شغّل `vaultcenter -w demo save /demo/shared/openai --expected-version 1` بملف عرض جديد لتحاكي تبديل. التشخيص الجاي بيحدّد المرجع القديم. و`vaultcenter_run` بتحدّث الإصدار الاصطناعي. أدوات طابور الموافقة الخمسة بتظهر بس بالمساحات المحلية أو مساحات AWS.
+اطلب من الوكيل ينادي `vaultcenter_status`. العرض التجريبي بيبلّش بمتغيّر واحد. شغّل `vaultcenter -w demo save /demo/shared/openai --expected-version 1` بملف عرض جديد لتحاكي تدوير. التشخيص الجاي بيحدّد المرجع القديم. و`vaultcenter_run` بتحدّث الإصدار الاصطناعي. أدوات طابور الموافقة الخمسة بتظهر بس بالمساحات المحلية أو مساحات AWS.
 
 ## أدوات تانية {#outras-ferramentas}
 

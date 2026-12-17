@@ -1,6 +1,16 @@
 # Phiên bản
 
-VaultCenter tuân theo quy tắc đánh số phiên bản ngữ nghĩa. Các gói của từng phiên bản đã phát hành nằm ở [trang phiên bản của GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), kèm tập tin `SHA256SUMS`. Bản 0.7.1 ra mắt ngày 16/12/2026; các phiên bản còn lại bên dưới ra mắt ngày 15/12/2026.
+VaultCenter tuân theo quy tắc đánh số phiên bản ngữ nghĩa. Các gói của từng phiên bản đã phát hành nằm ở [trang phiên bản của GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), kèm tập tin `SHA256SUMS`. Bản 0.7.2 ra mắt ngày 17/12/2026 và bản 0.7.1 ra mắt ngày 16/12/2026; các phiên bản còn lại bên dưới ra mắt ngày 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Ngôn ngữ của ứng dụng và của MCP App.
+
+- Thẻ MCP App giờ hiển thị bằng 50 ngôn ngữ của ứng dụng. Thẻ theo ngôn ngữ của máy khách AI và viết từ phải sang trái ở những ngôn ngữ cần như vậy.
+- Các nhãn của giao diện đã được sửa ở 46 ngôn ngữ. Có những từ mang nghĩa khác, do dịch máy, và có khái niệm mang hai hoặc ba tên.
+- Ví dụ trong trường Dự án, lệnh `aws login`, tập tin `desktop.phc` và số phiên bản không còn bị dịch nữa.
+
+Các bản dịch chưa được người bản ngữ xem lại. Thẻ nằm sẵn trong `vaultcenter`. Sau khi cập nhật, hãy khởi động lại máy khách AI để tiến trình MCP nạp phiên bản mới.
 
 ## 0.7.1 {#0-7-1}
 

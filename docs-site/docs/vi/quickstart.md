@@ -10,7 +10,7 @@ Ngôn ngữ theo hệ thống ở lần mở đầu tiên. Để đổi, hãy d�
 
 ## Lưu khóa đầu tiên {#guardar-a-primeira-chave}
 
-1. Trong **Kho khóa cục bộ**, mở **Khóa** và nhấp **Chìa khóa mới**. Khi kho còn trống, nút này có tên **Tạo khóa**.
+1. Trong **Kho khóa cục bộ**, mở **Khóa** và nhấp **Khóa mới**. Khi kho còn trống, nút này có tên **Tạo khóa**.
 2. Ở **Đường dẫn kho**, chọn một tên cho biết khóa dùng để làm gì, chẳng hạn `/local/shared/model`. Dán giá trị vào **Giá trị khóa**.
 3. Lưu lại. Khóa xuất hiện trong danh sách với phiên bản `v1`.
 
@@ -57,7 +57,7 @@ Mở **Cài đặt → Tạo bản sao lưu**, xác nhận mật khẩu và ch�
 Ở màn hình đầu tiên, chọn **Thử với dữ liệu mẫu**. Bản trình diễn dùng giá trị tổng hợp, không gọi AWS, không mở tập tin bí mật và không khởi chạy chương trình nào.
 
 1. Chọn **OpenAI**. Hai dự án dùng cùng một khóa với các tên khác nhau.
-2. Nhấp **Mô phỏng quay**. Phiên bản của khóa tăng lên và cả hai dự án được đánh dấu là lỗi thời.
+2. Nhấp **Mô phỏng luân chuyển**. Phiên bản của khóa tăng lên và cả hai dự án được đánh dấu là lỗi thời.
 3. Nhấp **Khởi động lại** chỉ ở một dự án. So sánh các phiên bản và mở **Lịch sử** để mô phỏng một lần khôi phục.
 
 Bản trình diễn giữ trạng thái giữa các phiên. Kịch bản tương tự có sẵn trong terminal:

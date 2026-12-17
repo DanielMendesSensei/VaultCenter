@@ -40,26 +40,26 @@ Dapat lumabas na `OK` ang bawat na-download na file. Kinukumpirma ng checksum na
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian at Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "Kumpletong package (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Tiyaking nasa `PATH` ang `~/.local/bin`. Bubukas ang desktop gamit ang `vaultcenter-desktop`.
 
-Palitan ang `0.7.1` ng bersyong dinownload mo. Pagkatapos mag-install, buksan ang VaultCenter mula sa menu ng mga application at sundan ang [mga unang hakbang](quickstart.md).
+Palitan ang `0.7.2` ng bersyong dinownload mo. Pagkatapos mag-install, buksan ang VaultCenter mula sa menu ng mga application at sundan ang [mga unang hakbang](quickstart.md).
 
 !!! note "CLI sa mga RPM at DEB package"
     Inilalagay ng mga package ng system ang CLI sa `/usr/lib/vaultcenter/bin`, na wala sa `PATH`. Para magamit ang `vaultcenter` sa terminal, gumawa ng link sa personal mong folder:

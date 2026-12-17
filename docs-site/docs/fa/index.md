@@ -24,7 +24,7 @@ VaultCenter اطلاعات محرمانهٔ توسعه را روی رایانه�
 </figure>
 </div>
 
-<span class="vc-status">نسخهٔ 0.7.1 · Linux x86-64 · مجوز MIT</span>
+<span class="vc-status">نسخهٔ 0.7.2 · Linux x86-64 · مجوز MIT</span>
 
 ## کارهایی که می‌توانید انجام دهید {#o-que-da-para-fazer}
 

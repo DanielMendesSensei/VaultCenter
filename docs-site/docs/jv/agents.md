@@ -61,12 +61,12 @@ Wiwit versi 0.5.0, VaultCenter nyakup [MCP App](https://modelcontextprotocol.io/
 
 Kertu nggunakake warna, font, lan ikon aplikasi lan ngetutake tema padhang utawa peteng saka klien. Kertu nuduhake kahanan panjaluk, wates wektu, lan cacah sing disarujuki, ora tau jeneng variabel, jalur, utawa nilai.
 
-![Kertu MCP App nganggo panjaluk fiktif sing ngenteni lan tombol Priksa ing komputer iki](../assets/images/review-widget.png)
+![Kertu MCP App nganggo panjaluk fiktif sing ngenteni lan tombol Tinjau ing komputer iki](../assets/images/review-widget.png)
 
 1. Njaluka impor miturut proyek utawa gandhengan referensi sing wis ana. Panjaluk kadaluwarsa sajrone 15 menit. Tuduhna AI menyang VaultCenter lan dhawuhana supaya ora mbukak file utawa nuduhake isine.
-2. Ing kertu, klik **Priksa ing komputer iki**. Yen klien mung nuduhake teks, dhawuhana nelpon `vaultcenter_review` nganggo pengenal panjaluk utawa bukak **Brankas lokal → Panjaluk AI → Priksa bebarengan**. Bukak kunci brankas ing jendela native. Priksa proyek sing disorot lan panjaluk liyane sing kalebu.
+2. Ing kertu, klik **Tinjau ing komputer iki**. Yen klien mung nuduhake teks, dhawuhana nelpon `vaultcenter_review` nganggo pengenal panjaluk utawa bukak **Brankas lokal → Panjaluk AI → Tinjau bebarengan**. Bukak kunci brankas ing jendela native. Priksa proyek sing disorot lan panjaluk liyane sing kalebu.
 3. Pamriksan nglumpukake nganti 20 proyek lokal sing beda ing `dev`. Kanggo saben impor, aplikasi nyoba `.env` ing oyod lan, yen ora ana, siji file sing pungkasane `.env`. Yen ragu, pilih file ing aplikasi. Gunakna **Pilih saran** lan priksa jenenge. Gandhengan nganggo referensi eksplisit njaluk sampeyan nandhani kothak proyek utawa variabel. Kanggo milih referensi beda utawa nggoleki kunci sing padha ing brankas, gunakna pamriksan individual.
-4. Klik **Tinjauan**, priksa proyek sing ora melu, file, lan tujuan. Tandhani konfirmasi, ketik sandhi lokal, lan pilih **Sarujuki bebarengan**. Priksa dialog sistem. Operasi mandheg ing gagal nulis pisanan lan njaga apa sing wis disarujuki. Panjaluk ing njaba pilihan tetep ing antrean nganti dilayani utawa kadaluwarsa.
+4. Klik **Tinjau**, priksa proyek sing ora melu, file, lan tujuan. Tandhani konfirmasi, ketik sandhi lokal, lan pilih **Sarujuki bebarengan**. Priksa dialog sistem. Operasi mandheg ing gagal nulis pisanan lan njaga apa sing wis disarujuki. Panjaluk ing njaba pilihan tetep ing antrean nganti dilayani utawa kadaluwarsa.
 5. Anyarana kertu kanggo takon panjaluk iku. Piranti `vaultcenter_review_status` mung mulangake pengenal, kahanan, wates wektu, lan cacah sing disarujuki. Pitakon umum `vaultcenter_request_status` saka proyek tetep uga bisa mulangake jeneng lan referensi sing disarujuki. Ora ana piranti iki sing maringi nilai utawa ngidini perintah.
 
 ![Pamriksan ing aplikasi nganggo siji saka telung proyek fiktif sing dipilih](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ Kertu nggunakake warna, font, lan ikon aplikasi lan ngetutake tema padhang utawa
 - **ChatGPT Desktop lan Codex** sing ndhukung [plugin lokal](https://developers.openai.com/plugins/deploy/desktop-only) nggunakake paket `vaultcenter-widget` saka kaca versi, sing nggawa MCP App minangka plugin. Plugin iki njaluk proyek liwat Zenity saben panjaluk. Gawenen disik peta ing `~/.config/vaultcenter/projects.json` nganggo ijin `0600` lan priksa paket liwat `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

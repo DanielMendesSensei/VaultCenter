@@ -11,7 +11,7 @@ Basa ngetutake basa sistem nalika dibukak pisanan. Kanggo ngganti, gunakna pamil
 ## Nyimpen kunci pisanan {#guardar-a-primeira-chave}
 
 1. Ing **Brankas lokal**, bukak **Kunci** lan klik **Kunci anyar**. Yen brankas isih kosong, tombole jenenge **Gawe kunci**.
-2. Ing **Jalur kubah**, pilih jeneng sing nuduhake gunane kunci, contone `/local/shared/model`. Tempelna nilaine ing **Nilai kunci**.
+2. Ing **Jalur brankas**, pilih jeneng sing nuduhake gunane kunci, contone `/local/shared/model`. Tempelna nilaine ing **Nilai kunci**.
 3. Simpen. Kunci katon ing dhaftar nganggo versi `v1`.
 
 Kanggo mriksa nilaine mengko, **Tampilake kunci** nuduhake isine sajrone 15 detik, lan **Salin kunci** nyoba mbusak salinan ing clipboard sawise 30 detik. Kalorone njaluk sandhi lokal.
@@ -24,7 +24,7 @@ Kanggo nggawa sak file, gunakna **Impor file .env**. App nuduhake jenenge variab
 ## Nggandhengake kunci karo proyek {#ligar-a-chave-a-um-projeto}
 
 1. Ing **Proyek**, daftarna folder proyek lan lingkungane, biasane `dev`.
-2. Klik **Link** lan gandhengna jeneng sing dibutuhake program, kayata `MODEL_KEY`, karo jalur `/local/shared/model`.
+2. Klik **Gandhengake** lan gandhengna jeneng sing dibutuhake program, kayata `MODEL_KEY`, karo jalur `/local/shared/model`.
 3. Baleni ing proyek liya, yen sampeyan kepengin. Saben proyek bisa nggunakake jeneng beda kanggo kunci sing padha.
 
 | Proyek | Variabel sing ditampa | Sumber |
@@ -58,7 +58,7 @@ Ing layar pisanan, pilih **Coba karo data sampel**. Demonstrasi nggunakake nilai
 
 1. Pilih **OpenAI**. Rong proyek nggunakake kunci sing padha nganggo jeneng beda.
 2. Klik **Simulasi rotasi**. Versi kunci maju lan rong proyek kasebut ditandhani wis lawas.
-3. Klik **Miwiti maneh** ing siji proyek wae. Bandhingna versi-versine lan bukak **Sajarah** kanggo nyimulasi pemulihan.
+3. Klik **Miwiti maneh** ing siji proyek wae. Bandhingna versi-versine lan bukak **Riwayat** kanggo nyimulasi pemulihan.
 
 Demonstrasi nyimpen kahanan antarsesi. Skenario sing padha ana ing terminal:
 

@@ -10,7 +10,7 @@ VaultCenter ebimisami mpo na Linux x86-64. Ba paki ebimaka na [lokasa ya bakopi 
 | Eloko | Mpo na nini |
 | --- | --- |
 | Linux x86-64 na glibc 2.39 to ya sika koleka | Ba build oyo ebimisami esɛngaka kopi oyo. Fedora 40+, Ubuntu 24.04+ mpe Debian 13+ ebongi. |
-| Session ya graphique na Secret Service efungwami, lokola GNOME Keyring | Ebombaka fungola ya kobomba mabombi ya esika ya kobomba bafungola. Soki chaveiro ezali te, app ekoboya kobomba ntalo. |
+| Session ya graphique na Secret Service efungwami, lokola GNOME Keyring | Ebombaka fungola ya kobomba mabombi ya kofre ya local. Soki chaveiro ezali te, app ekoboya kobomba ntalo. |
 | Zenity | Bafenɛtɛlɛ ya ndimisi ya système mpe sélécteur ya mosala ya MCP. Ba paki RPM mpe DEB etiaka yango na ndenge ya dépendance. |
 | AWS CLI v2 (soki olingi) | Mpo na kokangisa ba compte ya AWS, kotánga ba profil mpe kofungola login kaka. |
 | Python 3 mpe systemd ya mosaleli (soki olingi) | Mpo na [sauvegarde ya otomatikɛ na S3](s3-backup.md) mpe [mobandisi ya baprogramɛ ya local](local-apps.md) kaka. |
@@ -40,26 +40,26 @@ Fichier nyonso oyo okitisi esengeli komonana na `OK`. Motuya ya botali elakisi e
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian mpe Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "Paki mobimba (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Talá soki `~/.local/bin` ezali na `PATH`. Desktop efungwami na `vaultcenter-desktop`.
 
-Bongolá `0.7.1` na kopi oyo okitisi. Nsima ya kotia, fungolá VaultCenter na menu ya baapp mpe landá [mikano ya liboso](quickstart.md).
+Bongolá `0.7.2` na kopi oyo okitisi. Nsima ya kotia, fungolá VaultCenter na menu ya baapp mpe landá [mikano ya liboso](quickstart.md).
 
 !!! note "CLI na ba paki RPM mpe DEB"
     Ba paki ya système etiaka CLI na `/usr/lib/vaultcenter/bin`, libanda ya `PATH`. Mpo na kosalela `vaultcenter` na terminal, salá lien na folda na yo moko:
@@ -74,7 +74,7 @@ Tiá paki ya sika likolo ya ya kala. Katalogi, mot de passe, misala mpe baliyang
 
 ## Esika bafichier ezali {#onde-ficam-os-arquivos}
 
-Na Linux, katalogi ezali na `~/.local/share/vaultcenter`, to na `$XDG_DATA_HOME/vaultcenter` soki variable yango etiami. Mpo na kobatela ba installation mibale mosika na mosusu, pesá `VAULTCENTER_HOME` nzela ya mobimba liboso ya kofungola app to CLI. [Motambwisi ya esika ya kobomba bafungola](local-vault.md#recuperar-em-outro-computador) emonisi ndakisa.
+Na Linux, katalogi ezali na `~/.local/share/vaultcenter`, to na `$XDG_DATA_HOME/vaultcenter` soki variable yango etiami. Mpo na kobatela ba installation mibale mosika na mosusu, pesá `VAULTCENTER_HOME` nzela ya mobimba liboso ya kofungola app to CLI. [Motambwisi ya kofre ya local](local-vault.md#recuperar-em-outro-computador) emonisi ndakisa.
 
 ## Kosala uta na code {#compilar}
 

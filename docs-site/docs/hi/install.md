@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian और Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "पूरा पैकेज (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     जाँच लें कि `~/.local/bin` आपके `PATH` में है। डेस्कटॉप `vaultcenter-desktop` से खुलता है।
 
-`0.7.1` की जगह वह संस्करण लिखें जो आपने डाउनलोड किया है। इंस्टॉल करने के बाद एप्लिकेशन मेन्यू से VaultCenter खोलें और [शुरुआती चरण](quickstart.md) अपनाएँ।
+`0.7.2` की जगह वह संस्करण लिखें जो आपने डाउनलोड किया है। इंस्टॉल करने के बाद एप्लिकेशन मेन्यू से VaultCenter खोलें और [शुरुआती चरण](quickstart.md) अपनाएँ।
 
 !!! note "RPM और DEB पैकेजों में CLI"
     सिस्टम पैकेज CLI को `/usr/lib/vaultcenter/bin` में रखते हैं, जो `PATH` से बाहर है। टर्मिनल में `vaultcenter` इस्तेमाल करने के लिए अपने होम फ़ोल्डर में एक लिंक बनाएँ:

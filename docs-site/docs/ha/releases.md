@@ -1,6 +1,16 @@
 # Sigogi
 
-VaultCenter yana bin lambobin sigar ma'ana. Fakitin kowace sigar da aka wallafa suna a [shafin sigogi na GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), tare da fayil ɗin `SHA256SUMS`. 0.7.1 ta fito ranar 16/12/2026; sauran sigogin da ke ƙasa sun fito ranar 15/12/2026.
+VaultCenter yana bin lambobin sigar ma'ana. Fakitin kowace sigar da aka wallafa suna a [shafin sigogi na GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), tare da fayil ɗin `SHA256SUMS`. 0.7.2 ta fito ranar 17/12/2026, 0.7.1 kuma ranar 16/12/2026; sauran sigogin da ke ƙasa sun fito ranar 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Harsunan manhajar da na MCP App.
+
+- Katin MCP App yanzu yana bayyana a harsuna 50 na manhajar. Yana bin harshen abokin ciniki na AI kuma yana rubutu daga dama zuwa hagu a harsunan da ke buƙatar haka.
+- An gyara lakabin hanyar sadarwa a harsuna 46. Akwai kalmomi masu ma'ana daban da suka zo daga fassarar inji, kuma ra'ayi ɗaya yana da sunaye biyu ko uku.
+- Ba a sake fassara misalin filin Aiki, umarnin `aws login`, fayil ɗin `desktop.phc` da lambar sigar ba.
+
+Har yanzu masu harshen na asali ba su duba fassarorin ba. Katin yana zuwa a cikin `vaultcenter`. Bayan sabuntawa, sake fara abokin ciniki na AI don tsarin MCP ya ɗauki sabuwar sigar.
 
 ## 0.7.1 {#0-7-1}
 

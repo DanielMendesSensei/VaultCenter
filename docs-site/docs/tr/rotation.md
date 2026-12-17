@@ -18,7 +18,7 @@ Sonraki uyarı, yerel sürümün yaşı ile girilen tarih arasından önce gelen
 
 **Yeni bir dahili gizli değer oluştur** seçeneğini yalnızca entegrasyonun tüm tarafları aynı referansı okuyorsa ve onları eşgüdümlü biçimde yeniden başlatabiliyorsanız kullanın. Yolun son bileşeni `internal_service_token`, `internal_token`, `internal_shared_secret`, `local_service_token` veya `landing_bff_service_token` olmalıdır. Ad yalnızca ilk süzgeçtir. Programın gerektirdiği amacı ve biçimi kontrol edin.
 
-Seçenek, 64 onaltılık karakterle gösterilen 32 rastgele bayt üretir. Kasa geçerli sürümü doğrular, adayı yazar, değeri okur ve aynı işlemde karşılaştırır. Bir hata yazmayı iptal eder. İnceleme; bağlı projeleri, çevreleri ve değişkenleri içerir. Sürümdeki veya bağlantılardaki değişiklikler yeni bir inceleme gerektirir. Değişimi öne almak için zaten onaylı bir üretim politikasında **Anahtarı şimdi yenile**'yi kullanın.
+Seçenek, 64 onaltılık karakterle gösterilen 32 rastgele bayt üretir. Kasa geçerli sürümü doğrular, adayı yazar, değeri okur ve aynı işlemde karşılaştırır. Bir hata yazmayı iptal eder. İnceleme; bağlı projeleri, ortamları ve değişkenleri içerir. Sürümdeki veya bağlamalardaki değişiklikler yeni bir inceleme gerektirir. Değişimi öne almak için zaten onaylı bir üretim politikasında **Anahtarı şimdi yenile**'yi kullanın.
 
 **Tüketicileri yeniden başlatın.** Mevcut süreçler eski ortamı korur. Yerel doğrulama yazmayı korur ama dış hizmetleri test etmez. Sürümler arasında bir geçişi tolere etmeyen bir entegrasyonu otomatikleştirmekten kaçının. JWT, veri şifreleme, webhook'lar, veritabanları ve üçüncü tarafların parolaları için hatırlatıcıları ve veren tarafın prosedürünü kullanın.
 
@@ -34,10 +34,10 @@ vaultcenter-rotate enable-openai --alias exemplo \
   --scope api.model.read --interval-days 30 --lifetime-days 45 --warning-days 7
 ```
 
-1. Planı yerel terminalde kontrol edin. `ATIVAR` ve kasanın parolasıyla onay, ilk vermeyi hemen ve sonraki değişimleri yetkilendirir. Yönetici anahtarını yalnızca gizli alana girin. Bu kurulumda şifreli tutulur ve bağlantıların, MCP'nin ve taşınabilir yedeğin dışında kalır.
+1. Planı yerel terminalde kontrol edin. `ATIVAR` ve kasanın parolasıyla onay, ilk vermeyi hemen ve sonraki değişimleri yetkilendirir. Yönetici anahtarını yalnızca gizli alana girin. Bu kurulumda şifreli tutulur ve bağlamaların, MCP'nin ve taşınabilir yedeğin dışında kalır.
 2. İstemci, geçerlilik süresinin onaylanmasını ister; projeyi, sahibi ve durumu doğrular ve modelleri listeleyerek kimlik doğrulamayı sınar. Bu sorgu çıkarım yürütmez. Sağlayıcı, yanıtta kapsamları atlayabilir. Bir erişim politikasını değiştirmeden önce panelde izinleri de gözden geçirin.
-3. Uygulamada `/local/managed/openai/exemplo` yolunu bağlayın. Entegrasyonu gerçekten çalıştıran her proje ve çevrede yetkili bir komutu test edin. Yerel başlatıcıda tüm bağlantıları alan bir doğrulama kullanın. İlk döngü en az bir bağlantıyı ve geçerli sürümle başarı kayıtlarını bekler.
-4. Süre dolduğunda VaultCenter başka bir sürüm verir, doğrular ve yazar. Önceki sürüm beklemede kalır. Doğrulamaları bitirmeden önce diğer süreçleri yeniden başlatın. **Proje ve çevre başına sıfır çıkışlı bir komut, tüm süreçlerin geçtiğini kanıtlamaz.** Önceki anahtarın, yalnızca VaultCenter'ın ürettiği anahtarın iptalinden önce kimlik doğrulama ve bağlantılar yeniden kontrol edilir.
+3. Uygulamada `/local/managed/openai/exemplo` yolunu bağlayın. Entegrasyonu gerçekten çalıştıran her proje ve ortamda yetkili bir komutu test edin. Yerel başlatıcıda tüm bağlamaları alan bir doğrulama kullanın. İlk döngü en az bir bağlamayı ve geçerli sürümle başarı kayıtlarını bekler.
+4. Süre dolduğunda VaultCenter başka bir sürüm verir, doğrular ve yazar. Önceki sürüm beklemede kalır. Doğrulamaları bitirmeden önce diğer süreçleri yeniden başlatın. **Proje ve ortam başına sıfır çıkışlı bir komut, tüm süreçlerin geçtiğini kanıtlamaz.** Önceki anahtarın, yalnızca VaultCenter'ın ürettiği anahtarın iptalinden önce kimlik doğrulama ve bağlamalar yeniden kontrol edilir.
 5. Bilgisayar kapalı kalsa, ağ başarısız olsa, anahtarlık kilitli olsa ya da bir tüketici beklemede kalsa bile sağlayıcıdaki son kullanma tarihi geçerliliğini sürdürür. Aralıktan uzun, testler için yeterli payı olan bir geçerlilik süresi seçin. Önceki değişim beklemedeyken başka bir verme yapılmaz.
 
 ### Bir hatayı durdurun veya uzlaştırın {#interromper-ou-reconciliar-uma-falha}
@@ -48,7 +48,7 @@ Sağlayıcı bir vermeyi ya da silmeyi doğrulamazsa otomasyon, o işlemin yeni 
 vaultcenter-rotate disable-openai --alias exemplo
 ```
 
-Devre dışı bırakma, onay ve parola gerektirir. Yerel yönetici yetkisini kaldırır ve verilmiş anahtarları korur. Devre dışı bıraktıktan sonra yeniden başlamak için sağlayıcıyı inceleyin, başka bir takma ad kullanın ve bağlantıları taşıyın. Bir yedeği başka bir kurulumda kurtardıktan sonra şifreli geçmiş, önceki makinenin politikalarını veya yetkilendirmelerini içe aktarmadan kullanılabilir kalır.
+Devre dışı bırakma, onay ve parola gerektirir. Yerel yönetici yetkisini kaldırır ve verilmiş anahtarları korur. Devre dışı bıraktıktan sonra yeniden başlamak için sağlayıcıyı inceleyin, başka bir takma ad kullanın ve bağlamaları taşıyın. Bir yedeği başka bir kurulumda kurtardıktan sonra şifreli geçmiş, önceki makinenin politikalarını veya yetkilendirmelerini içe aktarmadan kullanılabilir kalır.
 
 ## Zamanlayıcı ne zaman çalışır {#quando-o-agendador-roda}
 

@@ -64,7 +64,7 @@ Kati yana amfani da launuka, rubutu da gumakan manhajar kuma yana bin jigon hask
 1. Nemi shigowa ta aiki ko haɗin nassi da ke akwai. Buƙatar tana ƙarewa cikin mintuna 15. Nuna wa AI VaultCenter ka ce kada ta buɗe fayil ɗin ko ta nuna abin da ke ciki.
 2. A kati, danna **Duba a wannan kwamfuta**. Idan abokin ciniki yana nuna rubutu kaɗai, nemi a kira `vaultcenter_review` da mai ganowar buƙatar ko buɗe **Ma'ajiyar sirri ta na'ura → Buƙatun AI → Duba rukuni**. Buɗe ma'ajiya a taga ta asali. Duba aikin da aka haskaka da sauran buƙatun da aka haɗa.
 3. Dubawar tana tara ayyukan gida daban-daban har 20 a `dev`. Ga kowace shigowa, manhajar tana gwada `.env` na tushe kuma, idan babu shi, fayil ɗaya mai ƙarewa da `.env`. Idan akwai shakka, zaɓi fayil a manhajar. Yi amfani da **Zaɓi shawarwari** ka duba sunayen. Haɗi mai nassi bayyananne yana buƙatar ka yi alama a akwatin aiki ko mai canji. Don zaɓar wani nassi daban ko neman maɓallai iri ɗaya a ma'ajiya, yi amfani da dubawa ta ɗaiɗaiku.
-4. Danna **Bincike**, duba ayyukan da za su fita, fayiloli da makoma. Yi alama a tabbatarwa, rubuta kalmar sirri ta gida ka zaɓi **Amince da rukuni**. Duba maganganun tsarin. Aikin yana tsayawa a gazawar rubutu ta farko kuma yana kiyaye abin da aka riga aka amince. Buƙatun da ba a zaɓa ba suna nan a layi har sai an biya su ko su ƙare.
+4. Danna **Duba**, duba ayyukan da za su fita, fayiloli da makoma. Yi alama a tabbatarwa, rubuta kalmar sirri ta gida ka zaɓi **Amince da rukuni**. Duba maganganun tsarin. Aikin yana tsayawa a gazawar rubutu ta farko kuma yana kiyaye abin da aka riga aka amince. Buƙatun da ba a zaɓa ba suna nan a layi har sai an biya su ko su ƙare.
 5. Sabunta kati don bincika wannan buƙatar. Kayan aikin `vaultcenter_review_status` yana mayar da mai ganowa, yanayi, wa'adi da adadin da aka amince kaɗai. Binciken gabaɗaya `vaultcenter_request_status` na tabbataccen aiki zai iya mayar da sunaye da nassoshin da aka amince ma. Babu ɗayan waɗannan kayan aikin da yake bayar da ƙimomi ko ba da izini ga umarni.
 
 ![Dubawa a manhaja da aikin ƙirƙira ɗaya cikin uku da aka zaɓa](../assets/images/review-batch.png)
@@ -76,8 +76,8 @@ Kati yana amfani da launuka, rubutu da gumakan manhajar kuma yana bin jigon hask
 - **ChatGPT Desktop da Codex** masu goyon bayan [plugin na gida](https://developers.openai.com/plugins/deploy/desktop-only) suna amfani da fakitin `vaultcenter-widget` na shafin sigogi, wanda ke kawo MCP App a matsayin plugin. Yana neman aikin ta Zenity a kowace buƙata. Fara ƙirƙirar taswira a `~/.config/vaultcenter/projects.json` da izinin `0600` ka tabbatar da fakitin ta `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

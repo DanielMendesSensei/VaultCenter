@@ -11,7 +11,7 @@ Sinusunod ng wika ang wika ng system sa unang pagbukas. Para baguhin ito, gamiti
 ## Itago ang unang key {#guardar-a-primeira-chave}
 
 1. Sa **Lokal na vault**, buksan ang **Mga key** at i-click ang **Bagong key**. Kapag walang laman ang vault, **Gumawa ng key** ang tawag sa button.
-2. Sa **Path ng vault**, pumili ng pangalang nagsasabi kung para saan ang key, halimbawa `/local/shared/model`. I-paste ang halaga sa **Key halaga**.
+2. Sa **Path ng vault**, pumili ng pangalang nagsasabi kung para saan ang key, halimbawa `/local/shared/model`. I-paste ang halaga sa **Halaga ng key**.
 3. I-save. Lalabas ang key sa listahan na may bersyong `v1`.
 
 Para suriin ang halaga mamaya, ipinapakita ng **Ipakita ang key** ang nilalaman sa loob ng 15 segundo, at sinusubukan ng **Kopyahin ang key** na burahin ang kopya sa clipboard pagkalipas ng 30 segundo. Parehong humihingi ng lokal na password ang dalawang aksyon.
@@ -57,7 +57,7 @@ Buksan ang **Mga setting → Lumikha ng backup**, kumpirmahin ang password at pu
 Sa unang screen, piliin ang **Subukan ang sample na data**. Gumagamit ang demo ng mga sintetikong halaga, hindi tumatawag sa AWS, hindi nagbubukas ng mga file ng secret at hindi nagsisimula ng mga programa.
 
 1. Piliin ang **OpenAI**. Parehong key ang gamit ng dalawang proyekto, may magkaibang pangalan.
-2. I-click ang **Simulahin ang pag-ikot**. Tataas ang bersyon ng key at mamamarkahang luma na ang dalawang proyekto.
+2. I-click ang **Simulahin ang pagpapalit**. Tataas ang bersyon ng key at mamamarkahang luma na ang dalawang proyekto.
 3. I-click ang **I-restart** sa isang proyekto lang. Ihambing ang mga bersyon at buksan ang **Talaan** para gayahin ang isang pagbabalik.
 
 Itinatago ng demo ang estado sa pagitan ng mga session. Mayroon ding parehong senaryo sa terminal:

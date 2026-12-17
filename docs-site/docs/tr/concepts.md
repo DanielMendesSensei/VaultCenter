@@ -20,17 +20,17 @@ Anahtar, `/local/shared/model` ya da `/equipe/dev/shared/model` gibi bir yolda s
 
 VaultCenter'da değeri değiştirmek, kaynak hizmetteki kimlik bilgisini ne yayımlar ne de iptal eder. Bu kısım sağlayıcıya bağlıdır; [Sağlayıcılar](providers.md) sayfasına bakın.
 
-## Proje, çevre ve bağlantı {#projeto-ambiente-e-vinculo}
+## Proje, ortam ve bağlama {#projeto-ambiente-e-vinculo}
 
 - **Proje**, `editor` gibi bir adla kaydedilmiş bir klasördür.
-- **Çevre**, aynı projenin `dev` ve `prod` gibi yapılandırmalarını ayırır. Varsayılan `dev`'dir.
-- **Bağlantı**, bir değişkenin adını bir anahtarın yoluyla ilişkilendirir, örneğin `MODEL_KEY=/local/shared/model`.
+- **Ortam**, aynı projenin `dev` ve `prod` gibi yapılandırmalarını ayırır. Varsayılan `dev`'dir.
+- **Bağlama**, bir değişkenin adını bir anahtarın yoluyla ilişkilendirir, örneğin `MODEL_KEY=/local/shared/model`.
 
 Birçok proje aynı anahtara farklı adlarla işaret edebilir. Anahtar değiştiğinde hepsi yeni sürümü bir sonraki çalıştırmada alır ve tanılama, hangilerinin önceki sürümle çalıştığını gösterir.
 
 ## Yetkilendirme {#autorizacao}
 
-Bir yetkilendirme, tam olarak belirli bir komutun (çalıştırılabilir dosya, argümanlar ve klasör) bir proje ve çevrenin değerlerini almasına izin verir. Süresi vardır ve klasör, bağlantılar ya da çalıştırılabilir dosya değiştiğinde düşer. Çekirdek, her çalıştırmadan önce çalıştırılabilir dosyanın SHA-256 değerini kontrol eder.
+Bir yetkilendirme, tam olarak belirli bir komutun (çalıştırılabilir dosya, argümanlar ve klasör) bir proje ve ortamın değerlerini almasına izin verir. Süresi vardır ve klasör, bağlamalar ya da çalıştırılabilir dosya değiştiğinde düşer. Çekirdek, her çalıştırmadan önce çalıştırılabilir dosyanın SHA-256 değerini kontrol eder.
 
 Birbirinden bağımsız üç yetkilendirme yolu vardır:
 
@@ -46,14 +46,14 @@ MCP üzerinden bağlı bir ajan, anahtar oluşturmayı, kaydetmeyi, içe aktarma
 
 ## Taşınabilir yedek ve manifest {#backup-portatil-e-manifesto}
 
-- **Taşınabilir yedek** (`.vcbackup`), yerel anahtarların tüm sürümlerini taşır ve bir kurtarma cümlesiyle korunur. Projeleri, bağlantıları ve yetkilendirmeleri taşımaz.
-- **Manifest** (`vault.toml`), bir projenin yalnızca referanslarını taşır: değişken adları ve yollar, değer yok. Bağlantıları başka bir makinede yeniden oluşturmaya yarar.
+- **Taşınabilir yedek** (`.vcbackup`), yerel anahtarların tüm sürümlerini taşır ve bir kurtarma cümlesiyle korunur. Projeleri, bağlamaları ve yetkilendirmeleri taşımaz.
+- **Manifest** (`vault.toml`), bir projenin yalnızca referanslarını taşır: değişken adları ve yollar, değer yok. Bağlamaları başka bir makinede yeniden oluşturmaya yarar.
 
 ## Veriler nerede durur {#onde-ficam-os-dados}
 
 - **Yerel kasa:** her sürüm `local.sqlite3` içinde, değeri XChaCha20-Poly1305 ile şifrelenmiş olarak durur. 256 bitlik rastgele anahtar sistem anahtarlığındadır.
 - **AWS:** parametreler Parameter Store'da `SecureString` olarak durur. VaultCenter, SSM'e erişmeden önce hesabı STS ile doğrular. Yeni parametreler Standard katmanını ve yazma için yapılandırılmış KMS anahtarını ya da SSM varsayılanını kullanır.
-- **Bu bilgisayarda:** SQLite; ada göre profilleri, hesabı, bölgeyi, yolları, bağlantıları, gözlenen sürümleri, yetkilendirmeleri ve olayları saklar. Geçmiş, kasa başına en fazla 200 olay tutar. Linux'ta varsayılan klasör `~/.local/share/vaultcenter` yoludur.
+- **Bu bilgisayarda:** SQLite; ada göre profilleri, hesabı, bölgeyi, yolları, bağlamaları, gözlenen sürümleri, yetkilendirmeleri ve olayları saklar. Geçmiş, kasa başına en fazla 200 olay tutar. Linux'ta varsayılan klasör `~/.local/share/vaultcenter` yoludur.
 - **Yerel parola**, pencereyi ve terminaldeki ayrıcalıklı işlemleri korur. Geçerli yetkilendirmeler, pencere kilitliyken de çalışmaya devam eder.
 
 Yetkili bir program aldığı değişkenleri okuyabilir ve iletebilir. Açık dışa aktarma, düz metin bir dosya oluşturur. Tüm sınırlar [güvenlik modelinde](security.md) yer alır.

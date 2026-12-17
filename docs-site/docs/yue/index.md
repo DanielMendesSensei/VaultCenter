@@ -24,7 +24,7 @@ VaultCenter 將開發用嘅密鑰存放喺你部電腦度，由系統鑰匙圈�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.1 · Linux x86-64 · MIT 授權</span>
+<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 授權</span>
 
 ## 可以做啲乜 {#o-que-da-para-fazer}
 
@@ -54,7 +54,7 @@ VaultCenter 將開發用嘅密鑰存放喺你部電腦度，由系統鑰匙圈�
 
     [代理同 MCP](agents.md)
 
--   :lucide-refresh-cw:{ .lg } **輪換同通知**
+-   :lucide-refresh-cw:{ .lg } **輪換與通知**
 
     ---
 

@@ -24,7 +24,7 @@ VaultCenter guarda los secretos de desarrollo en tu equipo, cifrados con el llav
 </figure>
 </div>
 
-<span class="vc-status">Versión 0.7.1 · Linux x86-64 · licencia MIT</span>
+<span class="vc-status">Versión 0.7.2 · Linux x86-64 · licencia MIT</span>
 
 ## Qué puedes hacer {#o-que-da-para-fazer}
 

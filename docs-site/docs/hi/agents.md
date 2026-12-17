@@ -78,8 +78,8 @@ title: एजेंट और MCP
 - [स्थानीय प्लगइन](https://developers.openai.com/plugins/deploy/desktop-only) का समर्थन करने वाले **ChatGPT Desktop और Codex** रिलीज़ पेज का `vaultcenter-widget` पैकेज इस्तेमाल करते हैं, जो MCP App को प्लगइन के रूप में लाता है। वह हर अनुरोध पर Zenity से प्रोजेक्ट पूछता है। पहले `~/.config/vaultcenter/projects.json` में मैप बनाएँ, अनुमति `0600` के साथ, और पैकेज को `SHA256SUMS` से जाँचें।
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

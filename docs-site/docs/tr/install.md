@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian ve Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "Tam paket (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` klasörünün `PATH` içinde olup olmadığını kontrol edin. Masaüstü uygulaması `vaultcenter-desktop` ile açılır.
 
-`0.7.1` yerine indirdiğiniz sürümü yazın. Kurduktan sonra VaultCenter'ı uygulama menüsünden açın ve [ilk adımları](quickstart.md) izleyin.
+`0.7.2` yerine indirdiğiniz sürümü yazın. Kurduktan sonra VaultCenter'ı uygulama menüsünden açın ve [ilk adımları](quickstart.md) izleyin.
 
 !!! note "RPM ve DEB paketlerinde CLI"
     Sistem paketleri CLI'ı `PATH` dışındaki `/usr/lib/vaultcenter/bin` içine koyar. Terminalde `vaultcenter` kullanmak için kişisel klasörünüzde bir bağlantı oluşturun:
@@ -70,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## Güncelleyin {#atualizar}
 
-Yeni paketi öncekinin üzerine kurun. Katalog, parola, projeler ve bağlantılar olduğu yerde kalır. Büyük bir güncellemeden önce [şifreli bir yedek](local-vault.md#criar-uma-copia) oluşturun. Her sürümün notları [Sürümler](releases.md) sayfasındadır.
+Yeni paketi öncekinin üzerine kurun. Katalog, parola, projeler ve bağlamalar olduğu yerde kalır. Büyük bir güncellemeden önce [şifreli bir yedek](local-vault.md#criar-uma-copia) oluşturun. Her sürümün notları [Sürümler](releases.md) sayfasındadır.
 
 ## Dosyalar nerede durur {#onde-ficam-os-arquivos}
 

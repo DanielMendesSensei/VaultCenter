@@ -10,7 +10,7 @@ Brankas lokal sudah cukup bagi yang bekerja sendirian. Untuk berbagi kunci denga
 
 1. Konfigurasikan profil AWS CLI v2 dengan [akses terbatas pada awalan proyek](#exemplo-de-politica-de-leitura). Buka pemilih brankas dan pilih untuk menghubungkan akun. Pilih profil dan wilayahnya.
 2. Periksa akun yang diidentifikasi STS. Beri nama pada brankas dan tentukan folder, misalnya `/equipe/dev`. Gunakan brankas yang berbeda untuk akun pribadi dan akun organisasi.
-3. Di **Kunci**, pilih parameter yang sudah ada atau buat `SecureString`. Di **Proyek**, daftarkan folder dan lingkungannya. Gunakan **Tautan** untuk mengaitkan path dengan nama yang diharapkan program.
+3. Di **Kunci**, pilih parameter yang sudah ada atau buat `SecureString`. Di **Proyek**, daftarkan folder dan lingkungannya. Gunakan **Tautkan** untuk mengaitkan path dengan nama yang diharapkan program.
 4. Untuk bermigrasi dari sebuah berkas, buka **Impor berkas .env**. Tinjau nama, duplikat, dan tujuannya. Berkas aslinya dipertahankan, dan impor menolak menimpa nilai yang berbeda.
 5. Otorisasi perintah tepercaya dan jalankan. Proses menerima variabel di lingkungannya dan, pada eksekusi berikutnya, versi yang sudah diperbarui.
 

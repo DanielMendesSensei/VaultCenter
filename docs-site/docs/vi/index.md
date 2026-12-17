@@ -24,7 +24,7 @@ VaultCenter lưu các bí mật phát triển trên máy của bạn, được m
 </figure>
 </div>
 
-<span class="vc-status">Phiên bản 0.7.1 · Linux x86-64 · giấy phép MIT</span>
+<span class="vc-status">Phiên bản 0.7.2 · Linux x86-64 · giấy phép MIT</span>
 
 ## Bạn có thể làm gì {#o-que-da-para-fazer}
 
@@ -70,7 +70,7 @@ VaultCenter lưu các bí mật phát triển trên máy của bạn, được m
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Sao lưu được mã hóa**
+-   :lucide-hard-drive:{ .lg } **Bản sao lưu được mã hóa**
 
     ---
 

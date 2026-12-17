@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian اور Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "مکمل پیکیج (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     دیکھ لیں کہ `~/.local/bin` آپ کے `PATH` میں ہے۔ ڈیسک ٹاپ `vaultcenter-desktop` سے کھلتا ہے۔
 
-`0.7.1` کو اس ورژن سے بدلیں جو آپ نے ڈاؤن لوڈ کیا ہے۔ انسٹال کے بعد VaultCenter کو ایپلیکیشنز کے مینو سے کھولیں اور [آغاز](quickstart.md) پر چلیں۔
+`0.7.2` کو اس ورژن سے بدلیں جو آپ نے ڈاؤن لوڈ کیا ہے۔ انسٹال کے بعد VaultCenter کو ایپلیکیشنز کے مینو سے کھولیں اور [آغاز](quickstart.md) پر چلیں۔
 
 !!! note "RPM اور DEB پیکیجز میں CLI"
     سسٹم کے پیکیج CLI کو `/usr/lib/vaultcenter/bin` میں رکھتے ہیں، جو `PATH` سے باہر ہے۔ ٹرمینل میں `vaultcenter` استعمال کرنے کے لیے اپنے ہوم فولڈر میں ایک لنک بنائیں:
@@ -70,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## اپ ڈیٹ کریں {#atualizar}
 
-نیا پیکیج پچھلے کے اوپر انسٹال کریں۔ کیٹلاگ، پاس ورڈ، پروجیکٹس اور روابط اپنی جگہ رہتے ہیں۔ بڑی اپ ڈیٹ سے پہلے [خفیہ شدہ بیک اپ](local-vault.md#criar-uma-copia) بنا لیں۔ ہر ورژن کے نوٹس [ورژنز](releases.md) میں ہیں۔
+نیا پیکیج پچھلے کے اوپر انسٹال کریں۔ کیٹلاگ، پاس ورڈ، پروجیکٹس اور لنکس اپنی جگہ رہتے ہیں۔ بڑی اپ ڈیٹ سے پہلے [خفیہ شدہ بیک اپ](local-vault.md#criar-uma-copia) بنا لیں۔ ہر ورژن کے نوٹس [ورژنز](releases.md) میں ہیں۔
 
 ## فائلیں کہاں رہتی ہیں {#onde-ficam-os-arquivos}
 

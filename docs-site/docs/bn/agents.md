@@ -61,7 +61,7 @@ title: এজেন্ট ও MCP
 
 কার্ড অ্যাপ্লিকেশনের রং, ফন্ট ও আইকন ব্যবহার করে এবং ক্লায়েন্টের হালকা বা গাঢ় থিম অনুসরণ করে। এটি অনুরোধের অবস্থা, সময়সীমা এবং অনুমোদিত গণনা দেখায়, কখনো চলকের নাম, পাথ বা মান নয়।
 
-![MCP App কার্ডে একটি কাল্পনিক অপেক্ষমাণ অনুরোধ এবং এই কম্পিউটারে পর্যালোচনার বোতাম](../assets/images/review-widget.png)
+![MCP App কার্ডে একটি কাল্পনিক অপেক্ষমাণ অনুরোধ এবং এই কম্পিউটারে পর্যালোচনা করুন বোতাম](../assets/images/review-widget.png)
 
 1. প্রকল্প ধরে আমদানি, অথবা একটি বিদ্যমান রেফারেন্সের লিঙ্কের অনুরোধ করুন। অনুরোধের মেয়াদ ১৫ মিনিট। AI-কে VaultCenter-এর দিকে নির্দেশ করুন এবং বলুন ফাইল না খুলতে ও বিষয়বস্তু না দেখাতে।
 2. কার্ডে **এই কম্পিউটারে পর্যালোচনা করুন** ক্লিক করুন। ক্লায়েন্ট শুধু টেক্সট দেখালে অনুরোধের শনাক্তকারী দিয়ে `vaultcenter_review` ডাকতে বলুন, অথবা **স্থানীয় ভল্ট → AI-এর অনুরোধ → দলটি পর্যালোচনা করুন** খুলুন। নেটিভ উইন্ডোতে ভল্ট আনলক করুন। হাইলাইট করা প্রকল্প এবং অন্তর্ভুক্ত অন্য অনুরোধগুলো মিলিয়ে দেখুন।
@@ -78,8 +78,8 @@ title: এজেন্ট ও MCP
 - [স্থানীয় প্লাগইন](https://developers.openai.com/plugins/deploy/desktop-only) সমর্থনকারী **ChatGPT Desktop ও Codex** সংস্করণ পৃষ্ঠার `vaultcenter-widget` প্যাকেজ ব্যবহার করে, যা MCP App-কে প্লাগইন হিসেবে আনে। এটি প্রতিটি অনুরোধে Zenity দিয়ে প্রকল্প জিজ্ঞেস করে। আগে `0600` অনুমতিসহ `~/.config/vaultcenter/projects.json`-এ মানচিত্র বানান এবং `SHA256SUMS` দিয়ে প্যাকেজ মিলিয়ে নিন।
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

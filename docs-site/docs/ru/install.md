@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian и Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "Полный пакет (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Убедитесь, что `~/.local/bin` входит в `PATH`. Десктопное приложение запускается командой `vaultcenter-desktop`.
 
-Замените `0.7.1` на версию, которую вы скачали. После установки откройте VaultCenter из меню приложений и следуйте [первым шагам](quickstart.md).
+Замените `0.7.2` на версию, которую вы скачали. После установки откройте VaultCenter из меню приложений и следуйте [первым шагам](quickstart.md).
 
 !!! note "CLI в пакетах RPM и DEB"
     Системные пакеты помещают CLI в `/usr/lib/vaultcenter/bin`, вне `PATH`. Чтобы пользоваться `vaultcenter` в терминале, создайте ссылку в своей домашней папке:

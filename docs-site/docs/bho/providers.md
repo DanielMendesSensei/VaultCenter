@@ -28,6 +28,6 @@ title: सेवा प्रदाता
 
 ## काम के सीमा {#limites-operacionais}
 
-- [Parameter Store के नीति](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html) कौनो पैरामीटर के चेतावनी दे सकेलीं भा मेटा सकेलीं। स्रोत के भी अपडेट करे खातिर [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html) के प्रबंधित इंटीग्रेशन भा सही रोटेशन फंक्शन चाहीं।
+- [Parameter Store के नीति](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html) कौनो पैरामीटर के चेतावनी दे सकेलीं भा मेटा सकेलीं। स्रोत के भी अपडेट करे खातिर [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html) के प्रबंधित इंटीग्रेशन भा चाभी बदले वाला सही फंक्शन चाहीं।
 - बॉट, ऐप के पासवर्ड आ आपन सेवा खातिर, स्वचालन चालू करे से पहिले जारी आ रद्द करे के API पक्का करीं। हस्ताक्षर आ एन्क्रिप्शन खातिर, जब तक ओह पर टिकल टोकन भा डेटा बा, पिछला संस्करण पढ़े लायक रखीं।
 - OpenAI खातिर, [मॉडल गिनावल](https://developers.openai.com/api/reference/resources/models/methods/list) प्रमाणीकरण जाँचेला आ मॉडल पढ़े के अनुमति चाहेला। ई जाँच बनावे के अनुमति, कौनो खास मॉडल तक पहुँच, भा पुरान चाभी चलावे वाला प्रोसेस के माइग्रेशन के प्रमाण ना देला। प्रशासनिक पहुँच के इस्तेमाल करे वाला प्रोसेस से अलग रखीं।

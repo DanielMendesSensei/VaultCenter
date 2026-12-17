@@ -66,7 +66,7 @@ Kartu memakai warna, font, dan ikon aplikasi serta mengikuti tema terang atau ge
 1. Minta impor per proyek atau tautan dari referensi yang sudah ada. Permintaan kedaluwarsa dalam 15 menit. Arahkan AI ke VaultCenter dan minta agar tidak membuka berkas atau menampilkan isinya.
 2. Di kartu, klik **Tinjau di komputer ini**. Jika klien hanya menampilkan teks, minta agar memanggil `vaultcenter_review` dengan pengenal permintaan, atau buka **Brankas lokal → Permintaan AI → Tinjau sekaligus**. Buka kunci brankas di jendela native. Periksa proyek yang disorot dan permintaan lain yang ikut tercakup.
 3. Peninjauan mengumpulkan hingga 20 proyek lokal berbeda di `dev`. Untuk setiap impor, aplikasi mencoba `.env` di root dan, bila tidak ada, satu berkas berakhiran `.env`. Jika ragu, pilih berkas di aplikasi. Gunakan **Pilih saran** dan periksa namanya. Tautan dengan referensi eksplisit mewajibkan Anda mencentang kotak proyek atau variabelnya. Untuk memilih referensi lain atau mencari kunci yang sama di brankas, gunakan peninjauan individual.
-4. Klik **Ulasan**, periksa proyek yang akan dilewati, berkas, dan tujuannya. Centang konfirmasi, ketik kata sandi lokal, dan pilih **Setujui sekaligus**. Periksa dialog sistem. Operasi berhenti pada kegagalan penulisan pertama dan mempertahankan yang sudah disetujui. Permintaan di luar pilihan tetap di antrean sampai dilayani atau kedaluwarsa.
+4. Klik **Tinjau**, periksa proyek yang akan dilewati, berkas, dan tujuannya. Centang konfirmasi, ketik kata sandi lokal, dan pilih **Setujui sekaligus**. Periksa dialog sistem. Operasi berhenti pada kegagalan penulisan pertama dan mempertahankan yang sudah disetujui. Permintaan di luar pilihan tetap di antrean sampai dilayani atau kedaluwarsa.
 5. Segarkan kartu untuk memeriksa permintaan itu. Alat `vaultcenter_review_status` hanya mengembalikan pengenal, status, batas waktu, dan jumlah yang disetujui. Pemeriksaan umum `vaultcenter_request_status` pada proyek tetap juga dapat mengembalikan nama dan referensi yang disetujui. Tidak ada satu pun alat ini yang memberikan nilai atau mengotorisasi perintah.
 
 ![Peninjauan di aplikasi dengan satu dari tiga proyek fiktif terpilih](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ Kartu memakai warna, font, dan ikon aplikasi serta mengikuti tema terang atau ge
 - **ChatGPT Desktop dan Codex** dengan dukungan [plugin lokal](https://developers.openai.com/plugins/deploy/desktop-only) memakai paket `vaultcenter-widget` dari halaman rilis, yang membawa MCP App sebagai plugin. Plugin meminta proyek lewat Zenity pada setiap permintaan. Buat dulu peta di `~/.config/vaultcenter/projects.json` dengan izin `0600` dan periksa paketnya lewat `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

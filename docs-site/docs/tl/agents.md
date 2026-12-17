@@ -66,7 +66,7 @@ Ginagamit ng card ang mga kulay, font at icon ng application at sumusunod sa mal
 1. Humiling ng pag-import ayon sa proyekto o ng link ng umiiral na reference. Nag-e-expire ang kahilingan sa loob ng 15 minuto. Ituro sa AI ang VaultCenter at sabihing huwag buksan ang file o ipakita ang nilalaman nito.
 2. Sa card, i-click ang **Suriin sa computer na ito**. Kung teksto lang ang ipinapakita ng client, hilingin na tawagin ang `vaultcenter_review` gamit ang identifier ng kahilingan o buksan ang **Lokal na vault → Mga kahilingan ng AI → Suriin ang pangkat**. I-unlock ang vault sa native na window. Suriin ang naka-highlight na proyekto at ang iba pang kasamang kahilingan.
 3. Pinagsasama ng pagsusuri ang hanggang 20 magkakaibang lokal na proyekto sa `dev`. Para sa bawat pag-import, sinusubukan ng application ang `.env` sa ugat at, kung wala, isang file na nagtatapos sa `.env`. Kung may pag-aalinlangan, piliin ang file sa application. Gamitin ang **Piliin ang mga mungkahi** at suriin ang mga pangalan. Ang link na may tahasang reference ay nangangailangan na lagyan mo ng marka ang checkbox ng proyekto o ng variable. Para pumili ng ibang reference o maghanap ng magkakaparehong key sa vault, gamitin ang indibidwal na pagsusuri.
-4. I-click ang **Pag-aaral**, suriin ang mga proyektong maiiwan, ang mga file at ang mga destinasyon. Markahan ang kumpirmasyon, i-type ang lokal na password at piliin ang **Aprubahan ang pangkat**. Suriin ang dialog ng system. Humihinto ang operasyon sa unang pagkabigo sa pagsulat at pinapanatili ang naaprubahan na. Nananatili sa pila ang mga kahilingang wala sa napili hanggang sa maasikaso o mag-expire.
+4. I-click ang **Suriin**, suriin ang mga proyektong maiiwan, ang mga file at ang mga destinasyon. Markahan ang kumpirmasyon, i-type ang lokal na password at piliin ang **Aprubahan ang pangkat**. Suriin ang dialog ng system. Humihinto ang operasyon sa unang pagkabigo sa pagsulat at pinapanatili ang naaprubahan na. Nananatili sa pila ang mga kahilingang wala sa napili hanggang sa maasikaso o mag-expire.
 5. I-refresh ang card para tingnan ang kahilingang iyon. Ibinabalik lang ng tool na `vaultcenter_review_status` ang identifier, ang estado, ang palugit at ang bilang na naaprubahan. Maaari ring maglabas ng mga pangalan at reference na naaprubahan ang pangkalahatang query na `vaultcenter_request_status` ng isang nakapirming proyekto. Walang alinman sa mga tool na ito ang nagbibigay ng mga halaga o nagpapahintulot ng mga command.
 
 ![Pagsusuri sa application na may isa sa tatlong kathang-isip na proyektong napili](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ Ginagamit ng card ang mga kulay, font at icon ng application at sumusunod sa mal
 - Ang **ChatGPT Desktop at Codex** na may suporta sa [mga lokal na plugin](https://developers.openai.com/plugins/deploy/desktop-only) ay gumagamit ng package na `vaultcenter-widget` mula sa pahina ng mga release, na may dalang MCP App bilang plugin. Hinihingi nito ang proyekto sa pamamagitan ng Zenity sa bawat kahilingan. Gawin muna ang mapa sa `~/.config/vaultcenter/projects.json` na may pahintulot na `0600` at suriin ang package gamit ang `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

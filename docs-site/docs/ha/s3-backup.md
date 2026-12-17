@@ -6,7 +6,7 @@ title: Madadin a S3
 
 Sabis ɗin yana bin ma'ajiyar gida muddin mai amfani yana shiga. Bayan rubutu a SQLite, yana jira daƙiƙa biyu, yana kwatanta yanayin da aika ta ƙarshe da aka tabbatar kuma yana ƙirƙirar kwafi idan akwai canje-canje. Binciken yana kuma gudana bayan shiga da kusan kowane minti biyar. Canje-canje masu sauri na iya haifar da kwafi ɗaya mai sigogin maɓallai da yawa.
 
-Fayil ɗin yana nan a tsarin `VCBACK01`. Yi amfani da jimlar dawowa ɗaya da ta kwafin da ka zaɓa lokacin kunna jerin. Don dawowa, sauke sigar da kake so ka buɗe **Maido da goyon baya** a ma'ajiya mara komai. Kwafin yana ɗauke da nassoshi, ƙimomi da tarihin sigogi. Manifest na ayyuka da izinin gudanarwa suna nan daban. Sabis ɗin ba ya kwafar bayanan SQLite, bayanan tabbatarwa ko shigarwar keyring zuwa AWS.
+Fayil ɗin yana nan a tsarin `VCBACK01`. Yi amfani da jimlar dawowa ɗaya da ta kwafin da ka zaɓa lokacin kunna jerin. Don dawowa, sauke sigar da kake so ka buɗe **Maido da madadi** a ma'ajiya mara komai. Kwafin yana ɗauke da nassoshi, ƙimomi da tarihin sigogi. Manifest na ayyuka da izinin gudanarwa suna nan daban. Sabis ɗin ba ya kwafar bayanan SQLite, bayanan tabbatarwa ko shigarwar keyring zuwa AWS.
 
 ## Shigarwa ta farko {#primeira-instalacao}
 

@@ -1,6 +1,16 @@
 # Sürümler
 
-VaultCenter anlamsal sürümleme kullanır. Yayımlanan her sürümün paketleri, `SHA256SUMS` dosyasıyla birlikte [GitHub sürümler sayfasındadır](https://github.com/DanielMendesSensei/VaultCenter/releases). 0.7.1, 16/12/2026'da çıktı; aşağıdaki diğer sürümler 15/12/2026'da çıktı.
+VaultCenter anlamsal sürümleme kullanır. Yayımlanan her sürümün paketleri, `SHA256SUMS` dosyasıyla birlikte [GitHub sürümler sayfasındadır](https://github.com/DanielMendesSensei/VaultCenter/releases). 0.7.2, 17/12/2026'da, 0.7.1 ise 16/12/2026'da çıktı; aşağıdaki diğer sürümler 15/12/2026'da çıktı.
+
+## 0.7.2 {#0-7-2}
+
+Uygulama ve MCP App dilleri.
+
+- MCP App kartı artık uygulamanın 50 dilinde görünüyor. Yapay zekâ istemcisinin dilini izliyor ve gereken dillerde sağdan sola yazılıyor.
+- Arayüz etiketleri 46 dilde düzeltildi. Makine çevirisinden gelen, başka anlamda kelimeler vardı; aynı kavramın da iki ya da üç adı vardı.
+- Proje alanındaki örnek, `aws login` komutu, `desktop.phc` dosyası ve sürüm numarası artık çevrilmiyor.
+
+Çeviriler henüz ana dili konuşan kişiler tarafından incelenmedi. Kart `vaultcenter` içinde gelir. Güncelledikten sonra, MCP sürecinin yeni sürümü yüklemesi için yapay zekâ istemcisini yeniden başlatın.
 
 ## 0.7.1 {#0-7-1}
 
@@ -53,7 +63,7 @@ Diller ve klasöre göre projeler.
 Yapay zekâ istekleri.
 
 - **Yapay zekâ istekleri** kuyruğu: ajan oluşturmayı, kaydetmeyi, içe aktarmayı veya bağlamayı ister, siz parolanız ve sistem onayıyla onaylarsınız.
-- İsteklerin süresi 15 dakika sonra dolar. Bağlantıları değiştirmek, o çevrenin yetkilendirmelerini iptal eder.
+- İsteklerin süresi 15 dakika sonra dolar. Bağlamaları değiştirmek, o ortamın yetkilendirmelerini iptal eder.
 
 ## 0.2.0 {#0-2-0}
 

@@ -29,7 +29,7 @@ File iki ngemot jalur, nilai, nomer versi, lan tanggal saka kabeh versi lokal. S
 
 ## Mulihake ing komputer liya {#recuperar-em-outro-computador}
 
-Setel sandhi instalasi anyar. Ing layar brankas lokal sing kosong, pilih **Nguripake cadangan**. Ketik sandhi instalasi iki lan frasa sing nglindhungi salinan. Pilih file lan konfirmasi. Pemulihan mriksa keaslian file, ngenkripsi maneh kabeh versi nganggo kunci tujuan, lan nulis kabeh ing sak transaksi. Frasa sing salah, file sing rusak, utawa brankas sing wis ana kuncine bakal mungkasi operasi.
+Setel sandhi instalasi anyar. Ing layar brankas lokal sing kosong, pilih **Pulihake serep**. Ketik sandhi instalasi iki lan frasa sing nglindhungi salinan. Pilih file lan konfirmasi. Pemulihan mriksa keaslian file, ngenkripsi maneh kabeh versi nganggo kunci tujuan, lan nulis kabeh ing sak transaksi. Frasa sing salah, file sing rusak, utawa brankas sing wis ana kuncine bakal mungkasi operasi.
 
 Yen komputer asli wis ora bisa ngakses gantungan kunci, jaga file lawas. Sampeyan bisa mbukak instalasi liya tanpa nimpa file kasebut. Ing Linux, pilih direktori anyar lan tansah gunakna jalur absolut sing padha nalika bali menyang instalasi iku.
 

@@ -29,7 +29,7 @@ Tập tin chứa đường dẫn, giá trị, số phiên bản và ngày của 
 
 ## Khôi phục trên máy khác {#recuperar-em-outro-computador}
 
-Đặt mật khẩu cho bản cài đặt mới. Trên màn hình kho khóa cục bộ còn trống, chọn **Phục hồi sao lưu**. Nhập mật khẩu của bản cài đặt này và cụm từ đã bảo vệ bản sao. Chọn tập tin và xác nhận. Quá trình khôi phục kiểm tra tính xác thực của tập tin, mã hóa lại tất cả các phiên bản bằng khóa của đích đến và ghi toàn bộ trong một giao dịch. Cụm từ sai, tập tin hỏng hoặc kho đã có khóa sẽ làm thao tác dừng lại.
+Đặt mật khẩu cho bản cài đặt mới. Trên màn hình kho khóa cục bộ còn trống, chọn **Khôi phục bản sao lưu**. Nhập mật khẩu của bản cài đặt này và cụm từ đã bảo vệ bản sao. Chọn tập tin và xác nhận. Quá trình khôi phục kiểm tra tính xác thực của tập tin, mã hóa lại tất cả các phiên bản bằng khóa của đích đến và ghi toàn bộ trong một giao dịch. Cụm từ sai, tập tin hỏng hoặc kho đã có khóa sẽ làm thao tác dừng lại.
 
 Nếu máy gốc đã mất quyền truy cập vòng chìa khóa, hãy giữ nguyên các tập tin cũ. Bạn có thể mở một bản cài đặt khác mà không ghi đè chúng. Trên Linux, chọn một thư mục mới và luôn dùng cùng một đường dẫn tuyệt đối khi quay lại bản cài đặt đó.
 

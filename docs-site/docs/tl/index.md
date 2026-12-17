@@ -24,7 +24,7 @@ Iniimbak ng VaultCenter ang mga development secret sa computer mo, naka-encrypt 
 </figure>
 </div>
 
-<span class="vc-status">Bersyon 0.7.1 · Linux x86-64 · lisensyang MIT</span>
+<span class="vc-status">Bersyon 0.7.2 · Linux x86-64 · lisensyang MIT</span>
 
 ## Ano ang magagawa mo {#o-que-da-para-fazer}
 

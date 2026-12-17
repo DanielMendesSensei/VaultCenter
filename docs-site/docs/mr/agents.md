@@ -78,8 +78,8 @@ Claude Desktop सारख्या विश्वासार्ह कार
 - [स्थानिक प्लगइन्स](https://developers.openai.com/plugins/deploy/desktop-only) चे समर्थन असलेले **ChatGPT Desktop आणि Codex** आवृत्त्यांच्या पृष्ठावरील `vaultcenter-widget` पॅकेज वापरतात, जे MCP App प्लगइन म्हणून आणते. ते प्रत्येक विनंतीला प्रकल्प Zenity द्वारे विचारते. आधी `~/.config/vaultcenter/projects.json` मध्ये `0600` परवानगीसह नकाशा तयार करा आणि पॅकेज `SHA256SUMS` ने तपासा.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

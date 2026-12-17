@@ -1,6 +1,6 @@
 # Matakan farko
 
-Wannan jagorar tana kai ka daga buɗewa ta farko har zuwa shirin da ke karɓar maɓallin da ya dace. Yana ɗaukar kusan minti goma. Idan ka fi son ganin manhajar tana aiki da farko, fara da [demo da samfur data](#experimentar-com-dados-de-exemplo).
+Wannan jagorar tana kai ka daga buɗewa ta farko har zuwa shirin da ke karɓar maɓallin da ya dace. Yana ɗaukar kusan minti goma. Idan ka fi son ganin manhajar tana aiki da farko, fara da [demo da bayanan misali](#experimentar-com-dados-de-exemplo).
 
 ## Ƙirƙiri kalmar sirri ta gida {#criar-a-senha-local}
 
@@ -10,8 +10,8 @@ Harshe yana bin na tsarin a buɗewa ta farko. Don canza shi, yi amfani da mai za
 
 ## Adana maɓalli na farko {#guardar-a-primeira-chave}
 
-1. A cikin **Ma'ajiyar sirri ta na'ura**, buɗe **Maɓallai** ka danna **Sabuwar maɓalli**. Idan ma'ajiya babu komai, maɓallin ana kiransa **Ƙirƙiri maɓalli**.
-2. A cikin **Hanyar kwandon**, zaɓi suna da zai nuna abin da maɓallin yake yi, misali `/local/shared/model`. Liƙa ƙimar a cikin **Mahimmin darajar**.
+1. A cikin **Ma'ajiyar sirri ta na'ura**, buɗe **Maɓallai** ka danna **Sabon maɓalli**. Idan ma'ajiya babu komai, maɓallin ana kiransa **Ƙirƙiri maɓalli**.
+2. A cikin **Hanyar ma'ajiya**, zaɓi suna da zai nuna abin da maɓallin yake yi, misali `/local/shared/model`. Liƙa ƙimar a cikin **Ƙimar maɓalli**.
 3. Adana. Maɓallin yana bayyana a jerin da sigar `v1`.
 
 Don duba ƙimar daga baya, **Nuna maɓalli** yana nuna abin da ke ciki na daƙiƙa 15, kuma **Kwafi maɓalli** yana ƙoƙarin share kwafin daga allon kwafi bayan daƙiƙa 30. Ayyukan biyu suna buƙatar kalmar sirri ta gida.
@@ -24,7 +24,7 @@ Don shigo da cikakken fayil, yi amfani da **Shigo da fayil .env**. Manhajar tana
 ## Haɗa maɓalli da aiki {#ligar-a-chave-a-um-projeto}
 
 1. A cikin **Ayyuka**, yi rajistar babban fayil ɗin aikin da muhalli, yawanci `dev`.
-2. Danna **Haɗin** ka haɗa sunan da shirin yake tsammani, kamar `MODEL_KEY`, da hanyar `/local/shared/model`.
+2. Danna **Haɗa** ka haɗa sunan da shirin yake tsammani, kamar `MODEL_KEY`, da hanyar `/local/shared/model`.
 3. Maimaita a wani aiki idan kana so. Kowane aiki zai iya amfani da suna daban don maɓalli ɗaya.
 
 | Aiki | Mai canji da ake karɓa | Asali |
@@ -52,12 +52,12 @@ Buɗe **Saituna → Ƙirƙiri madadin**, tabbatar da kalmar sirri ka zaɓi jimla
 !!! danger "Kalmar sirri kaɗai ba ta dawo da komai"
     Ƙimomin suna dogara da maɓallin da ke cikin keyring na tsarin. Idan keyring na asali ya ɓace kuma babu madadin da za a iya dawo da shi, kalmar sirrin VaultCenter ba za ta dawo da ƙimomin ba. [Jagorar ma'ajiyar gida](local-vault.md#criar-uma-copia) tana bayanin yadda ake gwada dawowa.
 
-## Gwada tare da samfur data {#experimentar-com-dados-de-exemplo}
+## Gwada da bayanan misali {#experimentar-com-dados-de-exemplo}
 
-A shafin farko, zaɓi **Gwada tare da samfur data**. Demo yana amfani da ƙimomi na ƙirƙira, ba ya kiran AWS, ba ya buɗe fayilolin sirri kuma ba ya fara shirye-shirye.
+A shafin farko, zaɓi **Gwada da bayanan misali**. Demo yana amfani da ƙimomi na ƙirƙira, ba ya kiran AWS, ba ya buɗe fayilolin sirri kuma ba ya fara shirye-shirye.
 
 1. Zaɓi **OpenAI**. Ayyukan biyu suna amfani da maɓalli ɗaya da sunaye daban-daban.
-2. Danna **Yin kwaikwayon juyawa**. Sigar maɓallin tana ci gaba kuma ayyukan biyu suna samun alamar tsohon.
+2. Danna **Kwaikwayi sauya maɓalli**. Sigar maɓallin tana ci gaba kuma ayyukan biyu suna samun alamar tsohon.
 3. Danna **Sake farawa** a aiki ɗaya kaɗai. Kwatanta sigogin ka buɗe **Tarihi** don kwaikwayon dawo da tsohuwar sigar.
 
 Demo yana tuna yanayi tsakanin zama. Irin wannan yanayin yana nan a tasha:

@@ -66,7 +66,7 @@ Die Karte verwendet die Farben, die Schrift und die Symbole der Anwendung und fo
 1. Fordern Sie einen Import pro Projekt oder die Verknüpfung einer vorhandenen Referenz an. Die Anfrage läuft nach 15 Minuten ab. Verweisen Sie die KI auf VaultCenter und bitten Sie sie, die Datei nicht zu öffnen und ihren Inhalt nicht anzuzeigen.
 2. Klicken Sie auf der Karte auf **Auf diesem Computer prüfen**. Zeigt der Client nur Text, bitten Sie darum, `vaultcenter_review` mit der Kennung der Anfrage aufzurufen, oder öffnen Sie **Lokaler Tresor → KI-Anfragen → Stapel prüfen**. Entsperren Sie den Tresor im nativen Fenster. Prüfen Sie das hervorgehobene Projekt und die übrigen enthaltenen Anfragen.
 3. Die Prüfung fasst bis zu 20 verschiedene lokale Projekte in `dev` zusammen. Für jeden Import versucht die Anwendung die `.env` im Stammordner und, falls sie fehlt, eine einzelne Datei mit der Endung `.env`. Bei Zweifeln wählen Sie die Datei in der Anwendung aus. Verwenden Sie **Vorschläge auswählen** und prüfen Sie die Namen. Eine Verknüpfung mit ausdrücklicher Referenz verlangt, dass Sie das Kästchen des Projekts oder der Variable ankreuzen. Um eine andere Referenz zu wählen oder im Tresor nach gleichen Schlüsseln zu suchen, nutzen Sie die Einzelprüfung.
-4. Klicken Sie auf **Überprüfung**, prüfen Sie die Projekte, die außen vor bleiben, die Dateien und die Ziele. Setzen Sie die Bestätigung, geben Sie das lokale Passwort ein und wählen Sie **Stapel genehmigen**. Prüfen Sie den Systemdialog. Der Vorgang hält beim ersten Schreibfehler an und bewahrt, was bereits genehmigt wurde. Anfragen außerhalb der Auswahl bleiben in der Warteschlange, bis sie bearbeitet werden oder ablaufen.
+4. Klicken Sie auf **Prüfen**, prüfen Sie die Projekte, die außen vor bleiben, die Dateien und die Ziele. Setzen Sie die Bestätigung, geben Sie das lokale Passwort ein und wählen Sie **Stapel genehmigen**. Prüfen Sie den Systemdialog. Der Vorgang hält beim ersten Schreibfehler an und bewahrt, was bereits genehmigt wurde. Anfragen außerhalb der Auswahl bleiben in der Warteschlange, bis sie bearbeitet werden oder ablaufen.
 5. Aktualisieren Sie die Karte, um diese Anfrage abzufragen. Das Werkzeug `vaultcenter_review_status` liefert nur die Kennung, den Zustand, die Frist und die genehmigte Anzahl. Die allgemeine Abfrage `vaultcenter_request_status` eines festen Projekts kann auch genehmigte Namen und Referenzen liefern. Keines dieser Werkzeuge liefert Werte oder autorisiert Befehle.
 
 ![Prüfung in der Anwendung mit einem von drei fiktiven Projekten ausgewählt](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ Die Karte verwendet die Farben, die Schrift und die Symbole der Anwendung und fo
 - **ChatGPT Desktop und Codex** mit Unterstützung für [lokale Plugins](https://developers.openai.com/plugins/deploy/desktop-only) verwenden das Paket `vaultcenter-widget` von der Releases-Seite, das die MCP App als Plugin mitbringt. Es fragt bei jeder Anfrage über Zenity nach dem Projekt. Legen Sie zuerst die Zuordnung in `~/.config/vaultcenter/projects.json` mit der Berechtigung `0600` an und prüfen Sie das Paket mit `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

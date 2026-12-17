@@ -16,15 +16,15 @@ Dil, ilk açılışta sistemin dilini izler. Değiştirmek için giriş ekranın
 
 Değeri sonra kontrol etmek için **Anahtarı göster** içeriği 15 saniye gösterir; **Anahtarı kopyala** ise panodaki kopyayı 30 saniye sonra silmeyi dener. Her iki eylem de yerel parolayı ister.
 
-Bir dosyanın tamamını almak için **.env dosyasını ithal et** seçeneğini kullanın. Uygulama adları gösterir, yinelenenleri işaretler ve her değişkenin hedefini seçmenize izin verir. Özgün dosya olduğu yerde kalır ve içe aktarma, zaten kayıtlı farklı bir değerin üzerine yazmayı reddeder.
+Bir dosyanın tamamını almak için **.env dosyasını içe aktar** seçeneğini kullanın. Uygulama adları gösterir, yinelenenleri işaretler ve her değişkenin hedefini seçmenize izin verir. Özgün dosya olduğu yerde kalır ve içe aktarma, zaten kayıtlı farklı bir değerin üzerine yazmayı reddeder.
 
 !!! warning "Anahtarlık kullanılabilir olmalı"
     Linux'ta kasa, GNOME Keyring gibi oturumun Secret Service'ini kullanır. Uygulama anahtarlığın kullanılamadığını bildirirse anahtarlığın kilidini açın ve yeniden deneyin. [Sorun giderme](troubleshooting.md#chaveiro-indisponivel) sayfasına bakın.
 
 ## Anahtarı bir projeye bağlayın {#ligar-a-chave-a-um-projeto}
 
-1. **Projeler** bölümünde projenin klasörünü ve çevreyi kaydedin; çoğunlukla `dev`.
-2. **Bağlantı**'ya tıklayın ve programın beklediği adı, örneğin `MODEL_KEY`, `/local/shared/model` yoluyla eşleştirin.
+1. **Projeler** bölümünde projenin klasörünü ve ortamı kaydedin; çoğunlukla `dev`.
+2. **Bağla** düğmesine tıklayın ve programın beklediği adı, örneğin `MODEL_KEY`, `/local/shared/model` yoluyla eşleştirin.
 3. İsterseniz başka bir projede tekrarlayın. Her proje aynı anahtar için farklı bir ad kullanabilir.
 
 | Proje | Alınan değişken | Kaynak |
@@ -34,7 +34,7 @@ Bir dosyanın tamamını almak için **.env dosyasını ithal et** seçeneğini 
 
 ## Yetkilendirin ve çalıştırın {#autorizar-e-executar}
 
-VaultCenter değerleri yalnızca sizin incelediğiniz bir komuta verir. Yetki vermeden önce çalıştırılabilir dosyayı, klasörü ve argümanları kontrol edin. Yetki sınırlı bir süre geçerlidir ve projenin klasörünü ya da bağlantılarını değiştirdiğinizde kendiliğinden düşer.
+VaultCenter değerleri yalnızca sizin incelediğiniz bir komuta verir. Yetki vermeden önce çalıştırılabilir dosyayı, klasörü ve argümanları kontrol edin. Yetki sınırlı bir süre geçerlidir ve projenin klasörünü ya da bağlamalarını değiştirdiğinizde kendiliğinden düşer.
 
 Terminalde akış şöyledir:
 
@@ -57,8 +57,8 @@ Program değişkenleri ortamında alır. Anahtarın yeni bir sürümü olduğund
 İlk ekranda **Örnek verilerle dene** seçeneğini seçin. Demo yapay değerler kullanır, AWS'yi çağırmaz, gizli değer dosyalarını açmaz ve program başlatmaz.
 
 1. **OpenAI**'yi seçin. İki proje aynı anahtarı farklı adlarla kullanır.
-2. **Dönüşüm Simüle Et**'e tıklayın. Anahtarın sürümü ilerler ve iki proje de güncelliğini yitirmiş olarak işaretlenir.
-3. Yalnızca bir projede **Yeniden Başlat**'a tıklayın. Sürümleri karşılaştırın ve bir geri yüklemeyi simüle etmek için **Tarih**'i açın.
+2. **Anahtar yenilemeyi simüle et** düğmesine tıklayın. Anahtarın sürümü ilerler ve iki proje de güncelliğini yitirmiş olarak işaretlenir.
+3. Yalnızca bir projede **Yeniden Başlat**'a tıklayın. Sürümleri karşılaştırın ve bir geri yüklemeyi simüle etmek için **Geçmiş**'i açın.
 
 Demo, durumu oturumlar arasında saklar. Aynı senaryo terminalde de vardır:
 

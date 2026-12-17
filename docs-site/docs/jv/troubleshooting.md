@@ -30,11 +30,11 @@ Rinciane ana ing [Agen lan MCP](agents.md#usar-varios-projetos-locais-com-uma-co
 
 ## Panjaluk AI ilang {#o-pedido-da-ia-sumiu}
 
-Panjaluk sing ngenteni kadaluwarsa ing 15 menit. Njaluka maneh marang agen lan bukak **Panjaluk AI** ing brankas sing cocog. Yen kertu pamriksan ora katon ing chat, gunakna **Brankas lokal → Panjaluk AI → Priksa bebarengan**.
+Panjaluk sing ngenteni kadaluwarsa ing 15 menit. Njaluka maneh marang agen lan bukak **Panjaluk AI** ing brankas sing cocog. Yen kertu pamriksan ora katon ing chat, gunakna **Brankas lokal → Panjaluk AI → Tinjau bebarengan**.
 
 ## Kertu katon tanpa tombol {#o-cartao-aparece-sem-botoes}
 
-Ing versi 0.6.0 lan 0.7.0, kertu MCP App mandheg ing "Review in VaultCenter", tanpa **Priksa ing komputer iki**. Klien ngalangi skrip kertu amarga hash-e ing kabijakan keamanan (CSP) kertu wis kuna ing versi-versi iku. Versi 0.7.1 mbenerake cacat iki: anyarana VaultCenter lan wiwitana maneh klien AI. Nganti nganyari, panjaluk tetep sah: bukak **Brankas lokal → Panjaluk AI** ing app lan setujuni saka kono.
+Ing versi 0.6.0 lan 0.7.0, kertu MCP App mandheg ing "Review in VaultCenter", tanpa **Tinjau ing komputer iki**. Klien ngalangi skrip kertu amarga hash-e ing kabijakan keamanan (CSP) kertu wis kuna ing versi-versi iku. Versi 0.7.1 mbenerake cacat iki: anyarana VaultCenter lan wiwitana maneh klien AI. Nganti nganyari, panjaluk tetep sah: bukak **Brankas lokal → Panjaluk AI** ing app lan setujuni saka kono.
 
 ## Pamilih proyek ora katon {#o-seletor-de-projeto-nao-aparece}
 

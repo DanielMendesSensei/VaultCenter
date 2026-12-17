@@ -10,11 +10,11 @@ Seçim, birinci ve ikinci dil konuşurlarının toplam sayısına göre [Ethnolo
 
 ## Kapsam ve inceleme {#cobertura-e-revisao}
 
-Kataloglar uygulamanın içindedir. Dil değiştirme ağ olmadan çalışır. Kasanın hiçbir içeriği çeviriye gönderilmez. Değişken adları, proje verileri, dosya yolları ve referanslar çeviriden sonra eklenir. Terminal, MCP araç açıklamaları ve Zenity'nin harici seçicisi kendi kaynak dillerinde kalır. MCP App kartı, istemcinin diline göre Portekizce veya İngilizce görünür. Bu belgeler Brezilya Portekizcesiyle yazılır ve arayüz dillerine yapay zekâyla çevrilir. Çevrilmiş her sayfa, henüz anadili konuşanlarca incelenmediğini bildirir.
+Kataloglar uygulamanın içindedir. Dil değiştirme ağ olmadan çalışır. Kasanın hiçbir içeriği çeviriye gönderilmez. Değişken adları, proje verileri, dosya yolları ve referanslar çeviriden sonra eklenir. Terminal, MCP araç açıklamaları ve Zenity'nin harici seçicisi kendi kaynak dillerinde kalır. MCP App kartı, yapay zekâ istemcisinin dilini izler, uygulamayla aynı dilleri destekler ve istemcinin dili listede yoksa İngilizceye geçer. Bu belgeler Brezilya Portekizcesiyle yazılır ve arayüz dillerine yapay zekâyla çevrilir. Çevrilmiş her sayfa, henüz anadili konuşanlarca incelenmediğini bildirir.
 
 Çeviriler yapay zekâ destekli yapılmıştır ve hâlâ anadili konuşanlarca incelenmelidir. Çalışmada yalnızca statik metin kullanıldı ve yerel ortamda [NLLB-200](https://huggingface.co/facebook/nllb-200-distilled-600M) ve [MADLAD-400](https://huggingface.co/google/madlad400-3b-mt) modelleri kullanıldı. Modeller VaultCenter ile dağıtılmaz. Batı Pencapçasının Şahmuki yazısı, harf çevirisiyle uyarlandı. Çince seçenekleri, bölgesel uyarlamalarla ortak yazılı teknik sözcük dağarcığını kullanır. Wu, Jin ve Xiang, Basitleştirilmiş Çinceden yola çıkar. Min Nan ve Hakka, Geleneksel Çinceden yola çıkar. Sudan ve Cezayir katalogları da standart Arapçayla terimleri paylaşır.
 
-Otomatik olarak işaretlenen çevirilerde **English** düğmesi, bir karar vermeden önce bir iletişim kutusunun metnini kontrol etmenizi sağlar. Yerel onaylar da İngilizce başvuru metnini sunar. Yetki vermeden önce klasörü, çevreyi, eylemi ve hedefi kontrol edin. Şüphe durumunda isteği iptal edin.
+Otomatik olarak işaretlenen çevirilerde **English** düğmesi, bir karar vermeden önce bir iletişim kutusunun metnini kontrol etmenizi sağlar. Yerel onaylar da İngilizce başvuru metnini sunar. Yetki vermeden önce klasörü, ortamı, eylemi ve hedefi kontrol edin. Şüphe durumunda isteği iptal edin.
 
 | Sıra | Dil | Seçicideki ad | Kod |
 | ---: | --- | --- | --- |

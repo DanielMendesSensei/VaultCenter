@@ -24,7 +24,7 @@ RPM ve DEB paketleri CLI'ı `PATH` dışındaki `/usr/lib/vaultcenter/bin` için
 
 - İstemcinin oturumu projenin klasöründe açıp açmadığını kontrol edin.
 - Klasörün `~/.config/vaultcenter/projects.json` içinde olup olmadığını kontrol edin.
-- Bağlantıları değiştirdikten sonra MCP oturumunu yeniden başlatın. Eski oturum önceki revizyonla devam eder.
+- Bağlamaları değiştirdikten sonra MCP oturumunu yeniden başlatın. Eski oturum önceki revizyonla devam eder.
 
 Ayrıntılar [Ajanlar ve MCP](agents.md#usar-varios-projetos-locais-com-uma-configuracao) sayfasındadır.
 
@@ -47,12 +47,12 @@ Tanılama üç çıkış kodu kullanır:
 | Kod | Anlamı |
 | --- | --- |
 | `0` | Her şey güncel. |
-| `2` | Bazı adlar eksik ya da bir program eski bir sürümle çalıştı. Programı yeniden başlatın veya bağlantıları kontrol edin. |
+| `2` | Bazı adlar eksik ya da bir program eski bir sürümle çalıştı. Programı yeniden başlatın veya bağlamaları kontrol edin. |
 | `1` | Sorgu başarısız oldu, örneğin AWS oturumunun süresi dolduğu için. |
 
 ## Çalıştırma reddedildi {#a-execucao-foi-recusada}
 
-Klasör, bağlantı veya çalıştırılabilir dosya değiştiğinde yetkilendirme düşer. Çekirdek her çalıştırmada çalıştırılabilir dosyanın SHA-256 değerini karşılaştırır; bu yüzden programın bir güncellemesi de yeni onay ister. Komutu inceleyin ve yeniden yetkilendirin.
+Klasör, bağlama veya çalıştırılabilir dosya değiştiğinde yetkilendirme düşer. Çekirdek her çalıştırmada çalıştırılabilir dosyanın SHA-256 değerini karşılaştırır; bu yüzden programın bir güncellemesi de yeni onay ister. Komutu inceleyin ve yeniden yetkilendirin.
 
 Etkileşimli bir terminalin dışında çalıştırma kısıtlı kipte yürür: girdisiz ve çıktısız, beş dakika sınırıyla.
 
@@ -66,4 +66,4 @@ Profilin girişini `aws sso login --profile <perfil>` veya `aws login --profile 
 
 ## Bir çeviri yanlış görünüyor {#uma-traducao-parece-errada}
 
-Uygulamanın ve bu belgelerin çevirileri yapay zekâyla yapıldı ve henüz anadili konuşanlardan geçmedi. Uygulamanın iletişim kutularında **English** düğmesi başvuru metnini gösterir. Bir şeyi onaylamadan önce klasörü, çevreyi, eylemi ve hedefi kontrol edin. Düzeltmeler memnuniyetle karşılanır; [Diller](languages.md#como-contribuir) sayfasına bakın.
+Uygulamanın ve bu belgelerin çevirileri yapay zekâyla yapıldı ve henüz anadili konuşanlardan geçmedi. Uygulamanın iletişim kutularında **English** düğmesi başvuru metnini gösterir. Bir şeyi onaylamadan önce klasörü, ortamı, eylemi ve hedefi kontrol edin. Düzeltmeler memnuniyetle karşılanır; [Diller](languages.md#como-contribuir) sayfasına bakın.

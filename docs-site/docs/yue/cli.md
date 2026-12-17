@@ -108,7 +108,7 @@ vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
 
 當三個串流都連接住互動式終端機，程式就會得到呢個終端機。如果有任何一個串流被重新導向，就跟 [代理](agents.md) 嘅限制模式：冇輸入或者輸出，並且有五分鐘上限。`run` 指令嘅退出碼喺 0 至 255 之間時，會傳回程式嘅退出碼。
 
-## 更換密鑰同搵出使用者 {#trocar-a-chave-e-encontrar-os-consumidores}
+## 輪換密鑰同搵出使用者 {#trocar-a-chave-e-encontrar-os-consumidores}
 
 ```sh
 vaultcenter -w equipe history /equipe/dev/shared/model
@@ -119,7 +119,7 @@ vaultcenter -w equipe restore /equipe/dev/shared/model --version 1 --expected-ve
 vaultcenter -w equipe audit
 ```
 
-請用歷史入面嘅真實號碼。復原會喺 SSM 建立另一個版本。服務唔提供核對同寫入之間嘅原子條件式更換。遇到差異或者失敗，重複之前請先查閱歷史。更新參數唔會喺外部供應商建立或者撤銷憑證。
+請用歷史記錄入面嘅真實號碼。復原會喺 SSM 建立另一個版本。服務唔提供核對同寫入之間嘅原子條件式更換。遇到差異或者失敗，重複之前請先查閱歷史記錄。更新參數唔會喺外部供應商建立或者撤銷憑證。
 
 診斷會將可用嘅參數同 VaultCenter 記錄嘅上一次執行比較。新密鑰要等到程式下次啟動先會到達。`doctor` 全部最新時以 0 退出，有缺少嘅名稱或者舊版本時以 2 退出，查詢失敗時以 1 退出。
 
