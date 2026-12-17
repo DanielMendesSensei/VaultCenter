@@ -70,7 +70,7 @@ VaultCenter ń pa àwọn àṣírí ìdàgbàsókè mọ́ sórí kọ̀ǹpút�
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Afẹyinti ti a fi pamọ́**
+-   :lucide-hard-drive:{ .lg } **Afẹyinti tí a pa láròkò**
 
     ---
 
@@ -103,7 +103,7 @@ VaultCenter ń pa àwọn àṣírí ìdàgbàsókè mọ́ sórí kọ̀ǹpút�
 3. **Ètò tí a fàṣẹ sí nìkan ló ń gba iye náà.** O máa ṣàyẹ̀wò fáìlì ìṣiṣẹ́, àpò àti àwọn àríyànjiyàn, o máa fàṣẹ sí i, o sì máa ṣe é. Ní ìgbà ìṣiṣẹ́ tó kàn, ètò náà yóò ti gba ẹ̀yà tuntun kọ́kọ́rọ́ náà.
 
 !!! tip "Láìsí ẹ̀rí ìwọlé láti dán an wò"
-    Lórí ojú ìwé àkọ́kọ́ ti ohun èlò náà, yan **Gbiyanju pẹlu awọn data ayẹwo**. Ìfihàn náà ń lo àwọn iye àgbéléwò, kì í pe AWS, kì í sì í bẹ̀rẹ̀ ètò kankan. Àwọn ìgbésẹ̀ wà ní [Bí a ṣe ń bẹ̀rẹ̀](quickstart.md#experimentar-com-dados-de-exemplo).
+    Lórí ojú ìwé àkọ́kọ́ ti ohun èlò náà, yan **Gbìyànjú pẹ̀lú dátà àpẹẹrẹ**. Ìfihàn náà ń lo àwọn iye àgbéléwò, kì í pe AWS, kì í sì í bẹ̀rẹ̀ ètò kankan. Àwọn ìgbésẹ̀ wà ní [Bí a ṣe ń bẹ̀rẹ̀](quickstart.md#experimentar-com-dados-de-exemplo).
 
 ## Kí o tó lò ó pẹ̀lú dátà gidi {#antes-de-usar-com-dados-reais}
 

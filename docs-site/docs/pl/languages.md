@@ -4,7 +4,7 @@ title: Języki
 
 # Języki VaultCenter
 
-Interfejs desktopowy wybiera język na podstawie preferencji systemu. Aby go zmienić, użyj selektora przed odblokowaniem albo w **Ustawieniach**. Opcja **Język systemu** przywraca wybór automatyczny. Aplikacja zapisuje w lokalnej pamięci interfejsu wyłącznie kod preferencji językowej.
+Interfejs desktopowy wybiera język na podstawie preferencji systemu. Aby go zmienić, użyj selektora przed odblokowaniem albo w sekcji **Ustawienia**. Opcja **Język systemu** przywraca wybór automatyczny. Aplikacja zapisuje w lokalnej pamięci interfejsu wyłącznie kod preferencji językowej.
 
 Wybór opiera się na edycji z 2025 roku [Ethnologue 200](https://www.ethnologue.com/insights/ethnologue200/), według łącznej liczby osób mówiących w pierwszym i drugim języku, zgodnie z [publiczną listą z pozycjami](https://www.jetpunk.com/user-quizzes/1349201/200-most-spoken-languages-on-a-map?device=phone). Edycja jest ustalona na stałe, aby coroczna zmiana kolejności nie usuwała dostępnych już języków. Lista rozróżnia odmiany arabskiego i chińskiego. Portugalski występuje w wariancie brazylijskim. Gdy nie ma dopasowania, interfejs używa angielskiego.
 

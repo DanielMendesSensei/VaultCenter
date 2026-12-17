@@ -1,8 +1,8 @@
 ---
-title: Esika ya kobomba bafungola
+title: Kofre ya local
 ---
 
-# Esika ya kobomba bafungola mpe kozongisa
+# Kofre ya local mpe kozongisa
 
 Mpo na kokangisa baprogramɛ ya développement na Linux, tala [bandingisa ya baapp ya local](local-apps.md).
 
@@ -20,7 +20,7 @@ Soki chaveiro ezali te, talá login na session ya graphique, fungolá chaveiro m
 
 ## Salá kopi {#criar-uma-copia}
 
-1. Poná **Esika ya kobomba bafungola** mpe fungolá **Bobongisi → Kobongisa ba sauvegarde**.
+1. Poná **Kofre ya local** mpe fungolá **Bobongisi → Salá sauvegarde**.
 2. Ndimá mot de passe ya local. Poná liloba ya kozongisa ya molai, moko kaka, ya bilembo 16 soko koleka, mpe ndimá yango.
 3. Poná fichier ya sika na ekoki `.vcbackup`. Bombá kopi na esaleli mosusu mpe liloba na esika mosusu. Bongisá kopi nsima ya kobongola bafungola.
 4. Mpo na komeka, zongisá kopi na kofre oyo ezali na eloko te. Talá motángo ya bafungola mpe bakopi na lisolo.
@@ -29,7 +29,7 @@ Fichier ezali na banzela, ntalo, motángo ya bakopi mpe badati ya bakopi nyonso 
 
 ## Zongisá na komputɛr mosusu {#recuperar-em-outro-computador}
 
-Bongisá mot de passe ya installation ya sika. Na ecran ya esika ya kobomba bafungola oyo ezali na eloko te, poná **Zongisá moboko**. Komá mot de passe ya installation oyo mpe liloba oyo ebatelaki kopi. Poná fichier mpe ndimá. Kozongisa etalaka soki fichier ezali ya solo, ebombaka lisusu na kobomba mabombi bakopi nyonso na fungola ya esika ekoki, mpe ekomaka yango nyonso na mbala moko. Liloba ya mabe, fichier oyo ebebi to kofre oyo ezali na bafungola ekangaka mosala.
+Bongisá mot de passe ya installation ya sika. Na ecran ya kofre ya local oyo ezali na eloko te, poná **Zongisá sauvegarde**. Komá mot de passe ya installation oyo mpe liloba oyo ebatelaki kopi. Poná fichier mpe ndimá. Kozongisa etalaka soki fichier ezali ya solo, ebombaka lisusu na kobomba mabombi bakopi nyonso na fungola ya esika ekoki, mpe ekomaka yango nyonso na mbala moko. Liloba ya mabe, fichier oyo ebebi to kofre oyo ezali na bafungola ekangaka mosala.
 
 Soki komputɛr ya ebandeli ebungisi nzela ya chaveiro, batelá bafichier ya kala. Okoki kofungola installation mosusu, kokoma likolo na yango te. Na Linux, poná folda ya sika mpe salelá ntango nyonso nzela mobimba moko soki ozongi na installation yango.
 
@@ -46,9 +46,9 @@ Mot de passe ya VaultCenter, fichier ya base de données to kopi na liloba te ek
 
 ## Kobongisa uta na kopi 0.1 {#atualizar-da-versao-0-1}
 
-App etikaka bakomi ya ba compte, misala, ba référence mpe mot de passe. Esika ya kobomba bafungola ebandi na eloko te. Soki `local` ezalaki nkombo ya compte ya AWS, app epesaka nkombo oyo ezali na nsima, lokola `local-2`. Na CLI, soki otiki `-w`, ezali kopona kofre ya esaleli ntango nyonso. Banzela ya local ebandaka na `/local/`.
+App etikaka bakomi ya ba compte, misala, ba référence mpe mot de passe. Kofre ya local ebandi na eloko te. Soki `local` ezalaki nkombo ya compte ya AWS, app epesaka nkombo oyo ezali na nsima, lokola `local-2`. Na CLI, soki otiki `-w`, ezali kopona kofre ya esaleli ntango nyonso. Banzela ya local ebandaka na `/local/`.
 
-Kofungola ya liboso ya katalogi elongolaka bandimisi ya kala ya ba commande ya solo mpe ekitisaka lisolo na makambo 200 ya suka mpo na kofre moko na moko. Base ya démo ya lokuta ekoki kozwa bandingisa moke uta na 0644 kino 0600. Mpo na katalogi ya solo ezongisami na Linux, app esɛngi folda ya moko ya mosaleli, mbala mingi 0700, mpe bafichier ya moko, mbala mingi 0600. Talá nani azali mokonzi mpe esika sauvegarde euti liboso ya kobongisa bandingisa. Liens ya symbolique na bafichier yango endimami te.
+Kofungola ya liboso ya katalogi elongolaka bandimisi ya kala ya ba commande ya solo mpe ekitisaka historique na makambo 200 ya suka mpo na kofre moko na moko. Base ya démo ya lokuta ekoki kozwa bandingisa moke uta na 0644 kino 0600. Mpo na katalogi ya solo ezongisami na Linux, app esɛngi folda ya moko ya mosaleli, mbala mingi 0700, mpe bafichier ya moko, mbala mingi 0600. Talá nani azali mokonzi mpe esika sauvegarde euti liboso ya kobongisa bandingisa. Liens ya symbolique na bafichier yango endimami te.
 
 ## Ndenge ya kopi 1 {#formato-da-versao-1}
 

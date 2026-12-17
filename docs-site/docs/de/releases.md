@@ -59,8 +59,8 @@ KI-Anfragen.
 
 Lokaler Tresor als Standard. Interne Version, ohne veröffentlichtes Paket.
 
-- Verschlüsselter lokaler Tresor mit Schlüssel im System-Schlüsselbund. AWS wurde optional.
-- Portables Backup, geschützt durch eine Recovery-Phrase.
+- Verschlüsselter lokaler Tresor mit Schlüssel im Systemschlüsselbund. AWS wurde optional.
+- Portables Backup, geschützt durch eine Wiederherstellungsphrase.
 - Alte Autorisierungen echter Programme verfallen bei der Migration.
 
 ## 0.1.0 {#0-1-0}

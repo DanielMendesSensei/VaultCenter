@@ -54,7 +54,7 @@ VaultCenter 將開發用嘅密鑰存放喺你部電腦度，由系統鑰匙圈�
 
     [代理同 MCP](agents.md)
 
--   :lucide-refresh-cw:{ .lg } **輪換同通知**
+-   :lucide-refresh-cw:{ .lg } **輪換與通知**
 
     ---
 

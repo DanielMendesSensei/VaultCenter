@@ -6,12 +6,12 @@ VaultCenter [MIT ಪರವಾನಗಿ](https://github.com/DanielMendesSensei/Va
 
 | ಫೋಲ್ಡರ್ | ವಿಷಯ |
 | --- | --- |
-| `core/` | Rust ಕೋರ್: ಸ್ಥಳೀಯ ಭದ್ರಕೋಶ, ಗೂಢಲಿಪೀಕರಣ, AWS, ಅಧಿಕಾರಗಳು, ವಿನಂತಿಗಳು, ಕೀಲಿ ಬದಲಾವಣೆ ಮತ್ತು ಬ್ಯಾಕ್ಅಪ್. |
+| `core/` | Rust ಕೋರ್: ಸ್ಥಳೀಯ ಭದ್ರಕೋಶ, ಗೂಢಲಿಪೀಕರಣ, AWS, ಅಧಿಕಾರಗಳು, ವಿನಂತಿಗಳು, ಕೀ ಬದಲಾವಣೆ ಮತ್ತು ಬ್ಯಾಕ್ಅಪ್. |
 | `cli/` | `vaultcenter` CLI, MCP ಸರ್ವರ್ ಮತ್ತು `vaultcenter-app`, `vaultcenter-backup`, `vaultcenter-rotate` ಹಾಗೂ `vaultcenter-session` ಬೈನರಿಗಳು. |
 | `src-tauri/` | Tauri 2 ಡೆಸ್ಕ್‌ಟಾಪ್. |
 | `src/` | React ಇಂಟರ್ಫೇಸ್, ಭಾಷಾ ಕ್ಯಾಟಲಾಗ್‌ಗಳು ಮತ್ತು ಶೈಲಿಗಳು. |
 | `scripts/` | Linux ಪ್ಯಾಕೇಜಿಂಗ್, S3 ಸೇವೆ, systemd ಯೂನಿಟ್‌ಗಳು ಮತ್ತು ಕೀರಿಂಗ್ ಪರೀಕ್ಷೆಗಳು. |
-| `plugins/` | MCP ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ವಿಮರ್ಶೆ ಕಾರ್ಡ್ ಇರುವ ಸ್ಥಳೀಯ ಪ್ಲಗಿನ್. |
+| `plugins/` | MCP ಕ್ಲೈಂಟ್‌ಗಳಿಗೆ ಪರಿಶೀಲನೆ ಕಾರ್ಡ್ ಇರುವ ಸ್ಥಳೀಯ ಪ್ಲಗಿನ್. |
 | `tests/` | Playwright ನೊಂದಿಗೆ ಇಂಟರ್ಫೇಸ್ ಪರೀಕ್ಷೆಗಳು. |
 | `docs-site/` | MkDocs ನಲ್ಲಿರುವ ಈ ದಾಖಲೆಗಳು. |
 

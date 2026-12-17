@@ -407,7 +407,7 @@
   "Vínculos conferidos.": "التواصلات تأكدت.",
   "Vínculos de {project} salvos para {env}.": "الروابط لـ {project} مُحْفَظَة فِي {env}.",
   "Vínculos por projeto e ambiente": "الروابط حسب المشروع والبيئة",
-  "meu-app": "التطبيق ديالي",
+  "meu-app": "my-app",
   "v{version} · anterior": "v{version} · السابق",
   "v{version} · atual": "v{version} · جريان",
   "{count} caminhos distintos para comparar": "{count} مسارات مختلفة للتقارن",

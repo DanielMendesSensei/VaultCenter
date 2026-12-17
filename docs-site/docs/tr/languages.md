@@ -14,7 +14,7 @@ Kataloglar uygulamanın içindedir. Dil değiştirme ağ olmadan çalışır. Ka
 
 Çeviriler yapay zekâ destekli yapılmıştır ve hâlâ anadili konuşanlarca incelenmelidir. Çalışmada yalnızca statik metin kullanıldı ve yerel ortamda [NLLB-200](https://huggingface.co/facebook/nllb-200-distilled-600M) ve [MADLAD-400](https://huggingface.co/google/madlad400-3b-mt) modelleri kullanıldı. Modeller VaultCenter ile dağıtılmaz. Batı Pencapçasının Şahmuki yazısı, harf çevirisiyle uyarlandı. Çince seçenekleri, bölgesel uyarlamalarla ortak yazılı teknik sözcük dağarcığını kullanır. Wu, Jin ve Xiang, Basitleştirilmiş Çinceden yola çıkar. Min Nan ve Hakka, Geleneksel Çinceden yola çıkar. Sudan ve Cezayir katalogları da standart Arapçayla terimleri paylaşır.
 
-Otomatik olarak işaretlenen çevirilerde **English** düğmesi, bir karar vermeden önce bir iletişim kutusunun metnini kontrol etmenizi sağlar. Yerel onaylar da İngilizce başvuru metnini sunar. Yetki vermeden önce klasörü, çevreyi, eylemi ve hedefi kontrol edin. Şüphe durumunda isteği iptal edin.
+Otomatik olarak işaretlenen çevirilerde **English** düğmesi, bir karar vermeden önce bir iletişim kutusunun metnini kontrol etmenizi sağlar. Yerel onaylar da İngilizce başvuru metnini sunar. Yetki vermeden önce klasörü, ortamı, eylemi ve hedefi kontrol edin. Şüphe durumunda isteği iptal edin.
 
 | Sıra | Dil | Seçicideki ad | Kod |
 | ---: | --- | --- | --- |

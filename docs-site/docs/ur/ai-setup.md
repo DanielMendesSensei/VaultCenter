@@ -180,6 +180,6 @@ Then tell me to do these two tasks:
 
 ## انسٹالیشن کے بعد {#depois-da-instalacao}
 
-- [پہلا بیک اپ](quickstart.md#criar-o-primeiro-backup) بنائیں اور بحالی کا جملہ فائل سے دور رکھیں۔
+- [پہلا بیک اپ](quickstart.md#criar-o-primeiro-backup) بنائیں اور بازیابی کا جملہ فائل سے دور رکھیں۔
 - ایجنٹ کیا مانگ سکتا ہے اور ہر درخواست کیسے منظور ہوتی ہے، یہ [ایجنٹس اور MCP](agents.md) میں دیکھیں۔
 - اگر ایجنٹ کو VaultCenter کے ٹولز نظر نہ آئیں تو [مسائل کا حل](troubleshooting.md#o-agente-nao-ve-as-ferramentas) دیکھیں۔

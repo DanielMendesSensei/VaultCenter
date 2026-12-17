@@ -42,7 +42,7 @@ VaultCenter przechowuje sekrety deweloperskie na Twoim komputerze, szyfrowane pr
 
     ---
 
-    Połącz ten sam klucz z wieloma projektami, każdy z nazwą zmiennej, jakiej oczekuje program, i sprawdź, kto nadal używa starej wersji.
+    Powiąż ten sam klucz z wieloma projektami, każdy z nazwą zmiennej, jakiej oczekuje program, i sprawdź, kto nadal używa starej wersji.
 
     [Pojęcia](concepts.md)
 
@@ -70,7 +70,7 @@ VaultCenter przechowuje sekrety deweloperskie na Twoim komputerze, szyfrowane pr
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Szyfrowana kopia zapasowa**
+-   :lucide-hard-drive:{ .lg } **Zaszyfrowana kopia zapasowa**
 
     ---
 

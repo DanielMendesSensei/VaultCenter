@@ -53,7 +53,7 @@ Diller ve klasöre göre projeler.
 Yapay zekâ istekleri.
 
 - **Yapay zekâ istekleri** kuyruğu: ajan oluşturmayı, kaydetmeyi, içe aktarmayı veya bağlamayı ister, siz parolanız ve sistem onayıyla onaylarsınız.
-- İsteklerin süresi 15 dakika sonra dolar. Bağlantıları değiştirmek, o çevrenin yetkilendirmelerini iptal eder.
+- İsteklerin süresi 15 dakika sonra dolar. Bağlamaları değiştirmek, o ortamın yetkilendirmelerini iptal eder.
 
 ## 0.2.0 {#0-2-0}
 

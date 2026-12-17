@@ -70,7 +70,7 @@ VaultCenter хранит секреты разработки на вашем к�
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Шифрованная резервная копия**
+-   :lucide-hard-drive:{ .lg } **Зашифрованная резервная копия**
 
     ---
 

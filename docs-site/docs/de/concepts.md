@@ -8,7 +8,7 @@ Ein Tresor (in der CLI ein Arbeitsbereich, gewählt mit `-w`) ist der Ort, an de
 
 | Tresor | Wo die Werte liegen | Wann verwenden |
 | --- | --- | --- |
-| **Lokaler Tresor** | In der Datei `local.sqlite3` auf diesem Computer, verschlüsselt mit einem Schlüssel aus dem System-Schlüsselbund | Standard. Funktioniert offline. Pfade beginnen mit `/local/`. |
+| **Lokaler Tresor** | In der Datei `local.sqlite3` auf diesem Computer, verschlüsselt mit einem Schlüssel aus dem Systemschlüsselbund | Standard. Funktioniert offline. Pfade beginnen mit `/local/`. |
 | **AWS-Konto** | Im AWS Systems Manager Parameter Store, als `SecureString` | Zum Teilen von Schlüsseln mit einem Team. Jeder AWS-Tresor ist an ein Profil, ein Konto, eine Region und ein Präfix gebunden. |
 | **Demo** | Nirgends: Die Werte sind synthetisch | Um die App ohne Zugangsdaten kennenzulernen. |
 
@@ -46,12 +46,12 @@ Ein über MCP verbundener Agent kann darum bitten, Schlüssel zu erzeugen, zu sp
 
 ## Portables Backup und Manifest {#backup-portatil-e-manifesto}
 
-- Das **portable Backup** (`.vcbackup`) enthält alle Versionen der lokalen Schlüssel, geschützt durch eine Recovery-Phrase. Projekte, Verknüpfungen und Autorisierungen enthält es nicht.
+- Das **portable Backup** (`.vcbackup`) enthält alle Versionen der lokalen Schlüssel, geschützt durch eine Wiederherstellungsphrase. Projekte, Verknüpfungen und Autorisierungen enthält es nicht.
 - Das **Manifest** (`vault.toml`) enthält nur die Referenzen eines Projekts: Variablennamen und Pfade, ohne Werte. Es dient dazu, die Verknüpfungen auf einem anderen Rechner neu anzulegen.
 
 ## Wo die Daten liegen {#onde-ficam-os-dados}
 
-- **Lokaler Tresor:** Jede Version liegt in `local.sqlite3`, der Wert ist mit XChaCha20-Poly1305 verschlüsselt. Der zufällige 256-Bit-Schlüssel liegt im System-Schlüsselbund.
+- **Lokaler Tresor:** Jede Version liegt in `local.sqlite3`, der Wert ist mit XChaCha20-Poly1305 verschlüsselt. Der zufällige 256-Bit-Schlüssel liegt im Systemschlüsselbund.
 - **AWS:** Die Parameter liegen im Parameter Store als `SecureString`. VaultCenter prüft das Konto über STS, bevor es auf SSM zugreift. Neue Parameter verwenden die Stufe Standard und den für Schreibvorgänge konfigurierten KMS-Schlüssel oder den SSM-Standard.
 - **Auf diesem Computer:** SQLite speichert Profile nach Name, Konto, Region, Pfade, Verknüpfungen, beobachtete Versionen, Autorisierungen und Ereignisse. Der Verlauf umfasst bis zu 200 Ereignisse pro Tresor. Unter Linux ist der Standardordner `~/.local/share/vaultcenter`.
 - **Das lokale Passwort** schützt das Fenster und die privilegierten Vorgänge im Terminal. Geltende Autorisierungen funktionieren bei gesperrtem Fenster weiter.

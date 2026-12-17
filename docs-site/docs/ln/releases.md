@@ -16,7 +16,7 @@ Carte euti kati ya `vaultcenter`. Nsima ya kobongisa, bandisá client ya AI lisu
 
 Kobongola fungola mpe ba identifiant ya mwa ntango.
 
-- Mayebisi ya ntango ekosila mpe lisolo mpo na fungola moko na moko na **Esika ya kobomba bafungola → Bafungola → Mbongwana ya fungola mpe mayebisi**.
+- Mayebisi ya ntango ekosila mpe lisolo mpo na fungola moko na moko na **Kofre ya local → Bafungola → Mbongwana ya fungola mpe mayebisi**.
 - Kosala ntango na ntango bisekele ya kati oyo ekokani, na politique endimami mpo na fungola moko na moko.
 - Kobongola, soki olingi, bafungola ya sika ya ba compte ya service ya OpenAI.
 - `vaultcenter-session`: ba session ya AWS STS ya miniti 15 kino 60 mpo na programɛ oyo endimami na terminal.
@@ -57,9 +57,9 @@ Masɛngi ya AI.
 
 ## 0.2.0 {#0-2-0}
 
-Esika ya kobomba bafungola ya ebandeli. Kopi ya kati, na paki ebimisami te.
+Kofre ya local ya ebandeli. Kopi ya kati, na paki ebimisami te.
 
-- Esika ya kobomba bafungola ebombami na kobomba mabombi na fungola na chaveiro ya système. AWS ekomi ya soki olingi.
+- Kofre ya local ebombami na kobomba mabombi na fungola na chaveiro ya système. AWS ekomi ya soki olingi.
 - Sauvegarde oyo ekoki komema ebatelami na liloba ya kozongisa.
 - Bandingisa ya kala ya baprogramɛ ya solo esilaka na kolongwa.
 

@@ -16,7 +16,7 @@ title: 輪替摎通知
 
 ## 產生內部使用个機密值 {#gerar-um-segredo-de-uso-interno}
 
-淨有整合个所有一方，都係讀取同一個參照，而且你做得協調一致來重新啟動它們，正用 **產生新个內部金鑰**。路徑个最後一段愛係 `internal_service_token`、`internal_token`、`internal_shared_secret`、`local_service_token` 或者 `landing_bff_service_token`。名稱淨係初步篩選條件。請核對程式愛个用途摎格式。
+淨有整合个所有一方，都係讀取同一個參照，而且你做得協調一致來重新啟動它們，正用 **產生新的內部金鑰**。路徑个最後一段愛係 `internal_service_token`、`internal_token`、`internal_shared_secret`、`local_service_token` 或者 `landing_bff_service_token`。名稱淨係初步篩選條件。請核對程式愛个用途摎格式。
 
 這個選項會產生 32 位元組个隨機資料，用 64 個十六進位字元表示。金鑰庫驗證現行版本，寫入候選版本，並在同一個交易內底讀取摎核對值。有錯誤就取消寫入。審核內容包含已連結个專案、環境摎變數。版本或者連結有變動，就愛重新審核。愛提前更換，請在已經核准个產生政策用 **立即輪替**。
 

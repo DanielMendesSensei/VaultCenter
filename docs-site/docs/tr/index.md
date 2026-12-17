@@ -38,7 +38,7 @@ VaultCenter, geliştirme sırasında kullandığınız gizli değerleri bilgisay
 
     [Yerel kasa ve kurtarma](local-vault.md)
 
--   :lucide-folder:{ .lg } **Projeler ve bağlantılar**
+-   :lucide-folder:{ .lg } **Projeler ve bağlamalar**
 
     ---
 

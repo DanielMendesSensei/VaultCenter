@@ -2,7 +2,7 @@
   "Alterar a política de rotação desta chave": "更改此密钥的轮换策略",
   "Gerar e verificar uma nova versão do segredo interno agora": "立即生成并验证新版内部密钥",
   "Desativar": "停用",
-  "Trocar automaticamente mesmo com a janela bloqueada. Reinicie os programas vinculados.": "即使窗口已锁定，也自动更换。请重启关联的程序。",
+  "Trocar automaticamente mesmo com a janela bloqueada. Reinicie os programas vinculados.": "即使窗口已锁定，也自动轮换。请重启关联的程序。",
   "Somente lembrete": "仅提醒",
   "Intervalo em dias": "间隔天数",
   "Aviso em dias": "提前提醒天数",

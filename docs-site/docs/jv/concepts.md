@@ -10,7 +10,7 @@ Brankas (ing CLI diarani ruang kerja, dipilih nganggo `-w`) yaiku panggonan kunc
 | --- | --- | --- |
 | **Brankas lokal** | Ing file `local.sqlite3` ing komputer iki, dienkripsi nganggo kunci sing disimpen ing gantungan kunci sistem | Standar. Bisa tanpa internet. Jalure diwiwiti nganggo `/local/`. |
 | **Akun AWS** | Ing AWS Systems Manager Parameter Store, minangka `SecureString` | Kanggo nuduhake kunci karo tim. Saben brankas AWS kaiket ing siji profil, akun, wilayah, lan prefiks. |
-| **Demonstrasi** | Ora ing ngendi wae: nilaine sintetis | Kanggo kenal app tanpa kredensial. |
+| **Demo** | Ora ing ngendi wae: nilaine sintetis | Kanggo kenal app tanpa kredensial. |
 
 Ing CLI, yen `-w` ora disebutake, sing dipilih mesthi brankas lokal. Folder saiki ora tau milih akun AWS dhewe.
 

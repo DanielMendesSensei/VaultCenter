@@ -4,11 +4,11 @@ title: Terminal
 
 # VaultCenter na terminal
 
-Binaire `vaultcenter` esalelaka katalogi, mot de passe mpe baliyanganisi moko na desktop. Soki `-w` ezali te, esika ya kokende ezali esika ya kobomba bafungola. Mpo na misala oyo ebatelami, mot de passe etángami na terminal na kolakisa bilembo te. Mbala ya liboso ya kosalela ebatelami epesaka nzela ya kobongisa mot de passe. Metadonnées mpe kosala misala na ndingisa oyo ezali naino kokoba, ata fenɛtɛlɛ ekangami.
+Binaire `vaultcenter` esalelaka katalogi, mot de passe mpe baliyanganisi moko na desktop. Soki `-w` ezali te, esika ya kokende ezali kofre ya local. Mpo na misala oyo ebatelami, mot de passe etángami na terminal na kolakisa bilembo te. Mbala ya liboso ya kosalela ebatelami epesaka nzela ya kobongisa mot de passe. Metadonnées mpe kosala misala na ndingisa oyo ezali naino kokoba, ata fenɛtɛlɛ ekangami.
 
 Paki mobimba ezali na baprogramɛ mibale ya soki olingi. Salelá [`vaultcenter-rotate`](rotation.md) mpo na kosala mibeko oyo endimami já mpe kokamba compte ya service ya OpenAI. Salelá [`vaultcenter-session`](temporary-sessions.md) mpo na kondima mosala na ba identifiant ya AWS ya mwa ntango. Na ba paki RPM mpe DEB, baprogramɛ yango ezali na `/usr/lib/vaultcenter/bin`.
 
-## Esika ya kobomba bafungola {#cofre-local}
+## Kofre ya local {#cofre-local}
 
 Salá na folda ya mosala. Kopi ezali na bakopi nyonso ya bafungola ya local. Poná fichier ya sika libanda ya mosala.
 
@@ -51,7 +51,7 @@ vaultcenter workspaces
 vaultcenter -w equipe list
 ```
 
-VaultCenter etalaka identité na STS mpe ekangaka ba référence na préfixe oyo eponami. Profil ya AWS mpe politique ya IAM esengeli kolanda kokabola yango mpe. Salelá ba espace ekeseni mpo na ba compte ya moto moko na moko, bacompagnie mpe mabele ya mosala oyo esɛngaka bitambwisi ekeseni ya nzela.
+VaultCenter etalaka identité na STS mpe ekangaka ba référence na préfixe oyo eponami. Profil ya AWS mpe politique ya IAM esengeli kolanda kokabola yango mpe. Salelá ba espace ekeseni mpo na ba compte ya moto moko na moko, bacompagnie mpe environnement oyo esɛngaka bitambwisi ekeseni ya nzela.
 
 ## Salá mpe kokabola fungola {#criar-e-compartilhar-uma-chave}
 
@@ -119,13 +119,13 @@ vaultcenter -w equipe restore /equipe/dev/shared/model --version 1 --expected-ve
 vaultcenter -w equipe audit
 ```
 
-Salelá motángo ya solo ya lisolo. Kozongisa esalaka kopi mosusu na SSM. Service epesaka kobongola ya atomique na katikati ya botali mpe kokoma te. Soki ezali na bokeseni to libunga, talá lisolo liboso ya kosala lisusu. Kobongisa paramètre esalaka to elongolaka elembo na mopesi ya libanda te.
+Salelá motángo ya solo ya lisolo. Kozongisa esalaka kopi mosusu na SSM. Service epesaka kobongola ya atomique na katikati ya botali mpe kokoma te. Soki ezali na bokeseni to libunga, talá historique liboso ya kosala lisusu. Kobongisa paramètre esalaka to elongolaka elembo na mopesi ya libanda te.
 
 Diagnostic ekokanisaka ba paramètre oyo ezali na kosala ya suka oyo VaultCenter ekomi. Fungola ya sika ekoki kokóta na programɛ kaka na kobandisa oyo ekoya. `doctor` ebimaka na 0 soki nyonso ezali malamu, 2 soki ezali na bankombo oyo ezali te to bakopi ya kala mpe 1 soki botuni ebuki.
 
 ## Komema kaka ba référence {#transportar-apenas-referencias}
 
-Mpo na kosala `vault.toml` ya sika na folda ya sikoyo, salá `vaultcenter -w equipe -p editor manifest write`. Manifeste ezali na mabele ya mosala nyonso ekomisami ya mosala. Mpo na mosala na mabele moko, fichier ekoki kozala boye.
+Mpo na kosala `vault.toml` ya sika na folda ya sikoyo, salá `vaultcenter -w equipe -p editor manifest write`. Manifeste ezali na environnement nyonso ekomisami ya mosala. Mpo na mosala na mabele moko, fichier ekoki kozala boye.
 
 ```toml
 [project]
@@ -151,9 +151,9 @@ Ba option oyo esalaka mpo na ba commande nyonso:
 
 | Option | Ntina |
 | --- | --- |
-| `-w`, `--workspace` | Epona kofre. Soki ezali te, esika ya kobomba bafungola esalelami. Mpo na AWS mpe démo, kopona ezali ntango nyonso na polele. |
+| `-w`, `--workspace` | Epona kofre. Soki ezali te, kofre ya local esalelami. Mpo na AWS mpe démo, kopona ezali ntango nyonso na polele. |
 | `-p`, `--project` | Mosala ekomisami na VaultCenter. |
-| `-e`, `--env` | Mabele ya mosala. Ya ebandeli ezali `dev`. |
+| `-e`, `--env` | Environnement. Ya ebandeli ezali `dev`. |
 | `--json` | Molɔngɔ moko ya JSON mpo na ebimeli moko na moko, mpo na bascripte. |
 
 | Commande | Esalaka nini |
@@ -178,8 +178,8 @@ Ba option oyo esalaka mpo na ba commande nyonso:
 | `import [ARQUIVO] [--map NOME=/caminho...] [--apply]` | Emonisaka aperçu ya kotinda. Ekomaka kaka na `--map` mpe `--apply`. |
 | `doctor` | Elakisaka bankombo oyo ezali te mpe bakopi ya kala. Ebimaka na 2 soki makambo ezali kozela. |
 | `export ARQUIVO --confirm` | Ekomaka ntalo na makomi ya pɛtɛ na fichier ya sika, na ndingisa ekangami. |
-| `backup ARQUIVO` | Esalaka kopi ebombami na kobomba mabombi ya bakopi nyonso ya esika ya kobomba bafungola. |
-| `recover ARQUIVO` | Ezongisaka kopi na esika ya kobomba bafungola oyo ezali na eloko te. |
+| `backup ARQUIVO` | Esalaka kopi ebombami na kobomba mabombi ya bakopi nyonso ya kofre ya local. |
+| `recover ARQUIVO` | Ezongisaka kopi na kofre ya local oyo ezali na eloko te. |
 | `approve [--ttl-minutes N] -- COMANDO...` | Endimaka commande moko mpenza, uta miniti 1 kino 1440 (60 na ebandeli). |
 | `revoke -- COMANDO...` | Elongolaka ndingisa ya commande moko mpenza. |
 | `run -- COMANDO...` | Esalaka mosala oyo endimami. |

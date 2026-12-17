@@ -54,7 +54,7 @@ VaultCenter 拿开发密钥存勒侬自家个电脑浪，由系统密钥环加�
 
     [智能体搭 MCP](agents.md)
 
--   :lucide-refresh-cw:{ .lg } **轮换搭提醒**
+-   :lucide-refresh-cw:{ .lg } **轮换与提醒**
 
     ---
 

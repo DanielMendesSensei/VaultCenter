@@ -108,7 +108,7 @@ vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
 
 لما التدفقات التلاتة بتكون موصولة بطرفية تفاعلية، البرنامج بيستلم هالطرفية. وإذا أي تدفق معاد توجيهه، بيسري الوضع المقيّد تبع [الوكلاء](agents.md)، بدون إدخال أو إخراج وبحدّ خمس دقايق. الأمر `run` بيرجّع رمز خروج البرنامج إذا كان بين 0 و255.
 
-## تبديل المفتاح ولقاء المستهلكين {#trocar-a-chave-e-encontrar-os-consumidores}
+## تدوير المفتاح ولقاء المستهلكين {#trocar-a-chave-e-encontrar-os-consumidores}
 
 ```sh
 vaultcenter -w equipe history /equipe/dev/shared/model

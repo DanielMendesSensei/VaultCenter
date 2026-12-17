@@ -6,11 +6,11 @@ Ten przewodnik prowadzi od pierwszego odblokowania do programu, który dostaje w
 
 Otwórz VaultCenter w sesji graficznej i utwórz hasło o długości co najmniej 12 znaków. Odblokowuje ono okno i chroni operacje wrażliwe, w aplikacji i w terminalu. Kto używał wersji 0.1, loguje się tym samym hasłem.
 
-Przy pierwszym uruchomieniu język podąża za językiem systemu. Aby go zmienić, użyj selektora na samym ekranie logowania albo później w **Ustawieniach**.
+Przy pierwszym uruchomieniu język podąża za językiem systemu. Aby go zmienić, użyj selektora na samym ekranie logowania albo później w sekcji **Ustawienia**.
 
 ## Zapisz pierwszy klucz {#guardar-a-primeira-chave}
 
-1. W **Sejfie lokalnym** otwórz **Klucze** i kliknij **Nowy klucz**. Gdy sejf jest pusty, przycisk nazywa się **Utwórz klucz**.
+1. W sekcji **Sejf lokalny** otwórz **Klucze** i kliknij **Nowy klucz**. Gdy sejf jest pusty, przycisk nazywa się **Utwórz klucz**.
 2. W polu **Ścieżka w sejfie** wybierz nazwę mówiącą, do czego służy klucz, na przykład `/local/shared/model`. Wklej wartość w polu **Wartość klucza**.
 3. Zapisz. Klucz pojawi się na liście w wersji `v1`.
 
@@ -23,8 +23,8 @@ Aby wczytać cały plik, użyj **Import pliku .env**. Aplikacja pokazuje nazwy, 
 
 ## Powiąż klucz z projektem {#ligar-a-chave-a-um-projeto}
 
-1. W **Projektach** zarejestruj folder projektu i środowisko, zwykle `dev`.
-2. Kliknij **Powiąż** i połącz nazwę, jakiej oczekuje program, na przykład `MODEL_KEY`, ze ścieżką `/local/shared/model`.
+1. W sekcji **Projekty** zarejestruj folder projektu i środowisko, zwykle `dev`.
+2. Kliknij **Powiąż** i powiąż nazwę, jakiej oczekuje program, na przykład `MODEL_KEY`, ze ścieżką `/local/shared/model`.
 3. Powtórz to w innym projekcie, jeśli chcesz. Każdy projekt może używać innej nazwy dla tego samego klucza.
 
 | Projekt | Otrzymana zmienna | Źródło |
@@ -57,7 +57,7 @@ Otwórz **Ustawienia → Utwórz kopię zapasową**, potwierdź hasło i wybierz
 Na pierwszym ekranie wybierz **Wypróbuj z przykładowymi danymi**. Demo używa wartości syntetycznych, nie łączy się z AWS, nie otwiera plików z sekretami i nie uruchamia programów.
 
 1. Wybierz **OpenAI**. Oba projekty używają tego samego klucza pod różnymi nazwami.
-2. Kliknij **Symuluj wymianę**. Wersja klucza rośnie, a oba projekty zostają oznaczone jako nieaktualne.
+2. Kliknij **Symuluj rotację**. Wersja klucza rośnie, a oba projekty zostają oznaczone jako nieaktualne.
 3. Kliknij **Uruchom ponownie** tylko w jednym projekcie. Porównaj wersje i otwórz **Historia**, aby zasymulować przywrócenie.
 
 Demo zachowuje stan między sesjami. Ten sam scenariusz istnieje w terminalu:

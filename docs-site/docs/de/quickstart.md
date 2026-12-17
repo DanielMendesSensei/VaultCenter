@@ -16,7 +16,7 @@ Beim ersten Start folgt die Sprache der des Systems. Zum Wechseln verwenden Sie 
 
 Um den Wert später zu prüfen, zeigt **Schlüssel anzeigen** den Inhalt 15 Sekunden lang an, und **Schlüssel kopieren** versucht, die Kopie nach 30 Sekunden aus der Zwischenablage zu löschen. Beide Aktionen verlangen das lokale Passwort.
 
-Um eine ganze Datei zu übernehmen, verwenden Sie **Importieren der .env-Datei**. Die App zeigt die Namen an, weist auf Duplikate hin und lässt Sie das Ziel jeder Variable wählen. Die Originaldatei bleibt unverändert, und der Import weigert sich, einen bereits gespeicherten abweichenden Wert zu ersetzen.
+Um eine ganze Datei zu übernehmen, verwenden Sie **.env-Datei importieren**. Die App zeigt die Namen an, weist auf Duplikate hin und lässt Sie das Ziel jeder Variable wählen. Die Originaldatei bleibt unverändert, und der Import weigert sich, einen bereits gespeicherten abweichenden Wert zu ersetzen.
 
 !!! warning "Der Schlüsselbund muss verfügbar sein"
     Unter Linux nutzt der Tresor den Secret Service der Sitzung, etwa den GNOME Keyring. Meldet die App, dass der Schlüsselbund nicht verfügbar ist, entsperren Sie ihn und versuchen Sie es erneut. Siehe [Fehlerbehebung](troubleshooting.md#chaveiro-indisponivel).
@@ -24,7 +24,7 @@ Um eine ganze Datei zu übernehmen, verwenden Sie **Importieren der .env-Datei**
 ## Den Schlüssel mit einem Projekt verknüpfen {#ligar-a-chave-a-um-projeto}
 
 1. Registrieren Sie unter **Projekte** den Projektordner und die Umgebung, normalerweise `dev`.
-2. Klicken Sie auf **Link** und ordnen Sie den vom Programm erwarteten Namen, etwa `MODEL_KEY`, dem Pfad `/local/shared/model` zu.
+2. Klicken Sie auf **Verknüpfen** und ordnen Sie den vom Programm erwarteten Namen, etwa `MODEL_KEY`, dem Pfad `/local/shared/model` zu.
 3. Wiederholen Sie das bei Bedarf in einem anderen Projekt. Jedes Projekt kann für denselben Schlüssel einen anderen Namen verwenden.
 
 | Projekt | Empfangene Variable | Quelle |
@@ -47,10 +47,10 @@ Das Programm erhält die Variablen in seiner Umgebung. Wenn der Schlüssel eine 
 
 ## Das erste Backup erstellen {#criar-o-primeiro-backup}
 
-Öffnen Sie **Einstellungen → Backup erstellen**, bestätigen Sie das Passwort und wählen Sie eine Recovery-Phrase mit mindestens 16 Zeichen. Bewahren Sie die Datei `.vcbackup` auf einem anderen Gerät auf und die Phrase an einem anderen Ort.
+Öffnen Sie **Einstellungen → Backup erstellen**, bestätigen Sie das Passwort und wählen Sie eine Wiederherstellungsphrase mit mindestens 16 Zeichen. Bewahren Sie die Datei `.vcbackup` auf einem anderen Gerät auf und die Phrase an einem anderen Ort.
 
 !!! danger "Das Passwort allein stellt nichts wieder her"
-    Die Werte hängen von dem Schlüssel ab, der im System-Schlüsselbund liegt. Geht der ursprüngliche Schlüsselbund verloren und gibt es kein wiederherstellbares Backup, bringt das VaultCenter-Passwort die Werte nicht zurück. Die [Anleitung zum lokalen Tresor](local-vault.md#criar-uma-copia) erklärt, wie Sie die Wiederherstellung testen.
+    Die Werte hängen von dem Schlüssel ab, der im Systemschlüsselbund liegt. Geht der ursprüngliche Schlüsselbund verloren und gibt es kein wiederherstellbares Backup, bringt das VaultCenter-Passwort die Werte nicht zurück. Die [Anleitung zum lokalen Tresor](local-vault.md#criar-uma-copia) erklärt, wie Sie die Wiederherstellung testen.
 
 ## Mit Beispieldaten ausprobieren {#experimentar-com-dados-de-exemplo}
 
@@ -58,7 +58,7 @@ Wählen Sie auf dem ersten Bildschirm **Mit Beispieldaten ausprobieren**. Die De
 
 1. Wählen Sie **OpenAI**. Die beiden Projekte nutzen denselben Schlüssel unter verschiedenen Namen.
 2. Klicken Sie auf **Rotation simulieren**. Die Version des Schlüssels rückt vor, und beide Projekte werden als veraltet markiert.
-3. Klicken Sie nur bei einem Projekt auf **Neustart**. Vergleichen Sie die Versionen und öffnen Sie **Geschichte**, um eine Wiederherstellung zu simulieren.
+3. Klicken Sie nur bei einem Projekt auf **Neu starten**. Vergleichen Sie die Versionen und öffnen Sie **Verlauf**, um eine Wiederherstellung zu simulieren.
 
 Die Demo speichert den Zustand zwischen den Sitzungen. Dasselbe Szenario gibt es im Terminal:
 

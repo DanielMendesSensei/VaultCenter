@@ -49,12 +49,12 @@ python3 -I -B scripts/install-portable-s3.py \
 
 설치 프로그램이 이어서 진행할 수 있다고 알리면, 같은 배포판에서 같은 매개변수에 `--resume`을 붙여 명령을 반복하세요. 객체가 로컬 영수증 없이 이미 존재한다면, 다시 시도하기 전에 AWS에서 버전과 파일을 확인하세요. 첫 전송은 기존 객체를 절대 대체하지 않습니다.
 
-## 인증과 한계 {#autorizacao-e-limites}
+## 권한과 한계 {#autorizacao-e-limites}
 
-- 인증은 로컬이며 MCP와 독립적입니다. `vaultcenter-backup enable` 명령은 터미널에서 확인, 로컬 비밀번호, 이미 테스트한 백업의 문구를 요구합니다. 인증하기 전에 파일을 검증하고 그 내용을 보관함과 비교합니다.
+- 권한은 로컬이며 MCP와 독립적입니다. `vaultcenter-backup enable` 명령은 터미널에서 확인, 로컬 비밀번호, 이미 테스트한 백업의 문구를 요구합니다. 허용하기 전에 파일을 검증하고 그 내용을 보관함과 비교합니다.
 - 시리즈는 새 Argon2id salt를 씁니다. VaultCenter는 salt와 시리즈의 파생 키만 보관하며, 이는 시스템 키로 암호화되고 보관함의 신원과 S3 대상에 묶입니다. 파일마다 무작위 192비트 nonce와 XChaCha20-Poly1305를 씁니다. 비밀번호와 복구 문구는 설정에 들어가지 않습니다.
 - 파생 키가 있으면 그 시리즈의 자동 사본을 열 수 있습니다. 로컬 세션과 키링을 보호하세요. 파일을 만드는 프로세스는 메모리에서 값에 접근해야 합니다. S3 연동은 암호화된 파일을 받습니다.
-- 인증은 폐기할 때까지 유지됩니다. 새 수동 백업을 만들거나 로컬 비밀번호를 바꿔도 자동 시리즈의 문구는 바뀌지 않습니다. 문구를 바꾸려면 접근을 폐기하고 같은 보관함의 최근 사본으로 새 시리즈를 인증하세요. 이전 버전은 그것을 만든 문구를 계속 요구합니다.
+- 권한은 폐기할 때까지 유지됩니다. 새 수동 백업을 만들거나 로컬 비밀번호를 바꿔도 자동 시리즈의 문구는 바뀌지 않습니다. 문구를 바꾸려면 접근을 폐기하고 같은 보관함의 최근 사본으로 새 시리즈를 허용하세요. 이전 버전은 그것을 만든 문구를 계속 요구합니다.
 - 전송 프로그램은 Secret Service의 전용 자격 증명과 AWS CLI용으로 봉인된 익명 디스크립터를 씁니다. 컴퓨터의 관리자 프로파일은 쓰지 않습니다. 필요한 IAM 권한은 `portable/VaultCenter.vcbackup` 객체에 대한 `s3:PutObject`이며, HTTPS와 SSE-S3 AES256이 조건입니다. 전송 프로그램에 읽기, 목록, 삭제 권한을 주지 마세요. 복구에는 읽기 권한이 있는 별도 로그인이 필요합니다.
 - 비공개 버킷에 ACL을 끄고, 버전 관리를 켜고, 퍼블릭 액세스를 차단하세요. 시스템은 STS로 계정과 사용자를, 그리고 예상하는 버킷 소유자, SHA-256 체크섬 응답, 버전 식별자를 확인합니다. 로컬 파일과 영수증은 S3가 확인한 뒤에야 갱신됩니다. 응답이 유실되면 재전송할 때 새 버전이 생길 수 있습니다.
 - 버전 관리는 이전 세대를 보존합니다. 관리자 권한이 있는 사람은 여전히 삭제할 수 있습니다. 서비스는 Object Lock을 쓰지 않으며 만료나 자동 삭제를 정하지 않습니다.
@@ -65,7 +65,7 @@ python3 -I -B scripts/install-portable-s3.py \
 
 | 구성 요소 | 위치 |
 | --- | --- |
-| 인증 명령 | `~/.local/bin/vaultcenter-backup` |
+| 권한 부여 명령 | `~/.local/bin/vaultcenter-backup` |
 | 생성기와 전송 프로그램 | `~/.local/libexec/vaultcenter-backup`과 `~/.local/libexec/vaultcenter-s3.py` |
 | 비공개 설정 | `~/.config/vaultcenter-s3/config.json` |
 | 마지막으로 확인된 사본 | `~/Backups/VaultCenter/Automatico/VaultCenter.vcbackup` |
@@ -88,14 +88,14 @@ systemctl --user disable --now vaultcenter-s3.path vaultcenter-s3.timer
 systemctl --user stop vaultcenter-s3.service
 ```
 
-인증이 아직 유효한 동안 다시 시작하려면 다음을 사용하세요.
+권한이 아직 유효한 동안 다시 시작하려면 다음을 사용하세요.
 
 ```sh
 systemctl --user enable --now vaultcenter-s3.path vaultcenter-s3.timer
 systemctl --user start vaultcenter-s3.service
 ```
 
-시리즈를 취소하려면 전송을 멈추고 로컬 터미널에서 `vaultcenter-backup revoke`를 실행하세요. 이 명령은 암호화된 인증을 제거합니다. 이전 백업은 남습니다. 컴퓨터를 완전히 퇴역시킬 때는 IAM의 전용 자격 증명도 비활성화하고 Secret Service 항목을 제거하세요. 로컬 접근을 폐기해도 네트워크 자격 증명은 무효가 되지 않습니다.
+시리즈를 취소하려면 전송을 멈추고 로컬 터미널에서 `vaultcenter-backup revoke`를 실행하세요. 이 명령은 암호화된 권한을 제거합니다. 이전 백업은 남습니다. 컴퓨터를 완전히 퇴역시킬 때는 IAM의 전용 자격 증명도 비활성화하고 Secret Service 항목을 제거하세요. 로컬 접근을 폐기해도 네트워크 자격 증명은 무효가 되지 않습니다.
 
 ## 격리된 테스트 {#teste-isolado}
 

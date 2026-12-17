@@ -10,13 +10,13 @@ title: Yerel programlar
 
 Yalnızca kişisel bir oturumda ve kodunu incelediğiniz bir bağdaştırıcıyla kullanın. Her bağdaştırıcı yerel bir Python programıdır. Değişkenlerin değerlerini ortam üzerinden alır. Uygulamanın kodu ve alt süreçler kimlik bilgilerine erişebilir. Yalnızca gerekli adları seçin ve değişkenleri, onları kullanmayan alt süreçlerin ortamından kaldırın. Başlatıcıyı çalıştırabilen, aynı kullanıcıya ait herhangi bir süreç yetkilendirilmiş bir profil isteyebilir. Bu sistem hesabını da koruyun.
 
-Başlatıcı; yolu, klasörün kimliğini, bağlantıları, yorumlayıcıyı, bağdaştırıcıyı ve profilde listelenen dosyaları doğrular. Doğrulama tüm bağımlılıkları kendiliğinden kapsamaz ve aynı hesabın başka bir sürecinin eşzamanlı dosya değişikliklerini engellemez. Özel klasörler kullanın ve incelenmemiş üçüncü taraf kodu çalıştıran projelerden kaçının. Ağ yalıtımı, her projenin doğrulayıcısında uygulanmalıdır. `check` seçeneği standart girdiyi kapatır ve çıktıları atar.
+Başlatıcı; yolu, klasörün kimliğini, bağlamaları, yorumlayıcıyı, bağdaştırıcıyı ve profilde listelenen dosyaları doğrular. Doğrulama tüm bağımlılıkları kendiliğinden kapsamaz ve aynı hesabın başka bir sürecinin eşzamanlı dosya değişikliklerini engellemez. Özel klasörler kullanın ve incelenmemiş üçüncü taraf kodu çalıştıran projelerden kaçının. Ağ yalıtımı, her projenin doğrulayıcısında uygulanmalıdır. `check` seçeneği standart girdiyi kapatır ve çıktıları atar.
 
 ## Bir profil hazırlayın {#preparar-um-perfil}
 
 `cargo build --release --locked -p vaultcenter --bin vaultcenter-app` ile derleyin. İkili dosyayı korumalı bir kişisel klasöre kurun. Bağdaştırıcılarınız için `~/.local/lib/vaultcenter/consumers/` içinde özel bir klasör oluşturun. Her dosya `0600` veya `0700` iznine sahip olmalıdır. Sistemin Python'u dosyayı `-I -B` ile çalıştırır. Başlatıcı ile bağdaştırıcı arasında komut yorumlayıcısı yoktur.
 
-Planı, deponun dışında özel bir JSON dosyasında saklayın. Gerçek mutlak yollar kullanın. Örnek, projenin `dev` çevresinde zaten kayıtlı olduğunu varsayar.
+Planı, deponun dışında özel bir JSON dosyasında saklayın. Gerçek mutlak yollar kullanın. Örnek, projenin `dev` ortamında zaten kayıtlı olduğunu varsayar.
 
 ```json
 [
@@ -35,7 +35,7 @@ Planı, deponun dışında özel bir JSON dosyasında saklayın. Gerçek mutlak 
 ]
 ```
 
-`names` alanı yoksa ya da boşsa tüm bağlantıları içerir. `source` alanı, ilk karşılaştırmada kullanılan dosyayı gösterir. `forward` açıkken bağdaştırıcı, argümanları kullanmadan önce doğrulamalıdır. Çağıranın seçtiği rastgele bir programı, kabuk komutunu, eklenti dizinini veya yapılandırma dosyasını asla kabul etmeyin. Argümanlara kimlik bilgisi koymayın.
+`names` alanı yoksa ya da boşsa tüm bağlamaları içerir. `source` alanı, ilk karşılaştırmada kullanılan dosyayı gösterir. `forward` açıkken bağdaştırıcı, argümanları kullanmadan önce doğrulamalıdır. Çağıranın seçtiği rastgele bir programı, kabuk komutunu, eklenti dizinini veya yapılandırma dosyasını asla kabul etmeyin. Argümanlara kimlik bilgisi koymayın.
 
 ## Kontrol edin ve yetkilendirin {#conferir-e-autorizar}
 
@@ -51,7 +51,7 @@ vaultcenter-app status
 
 `--compare` seçeneği, yetkilendirmeleri kaydetmeden önce kasadaki ve özgün dosyadaki bağlı değerleri kontrol eder. Bir fark, toplu işlemi iptal eder. Yararlı bir test, uygulamanın yükleyicisini, taşınan satırlar olmadan yapılandırmanın özel bir kopyasıyla açmalıdır. Bu satırları özgün dosyadan çıkarmadan önce sonucu kontrol edin. Şifreli bir kopya saklayın ve değişimden sonra testi tekrarlayın.
 
-Normal kullanım profillerini dahil etmek için aynı planı inceleyin ve `--checks-only` olmadan onaylayın. Varsayılan geçerlilik 24 saattir. Açık `--until-revoked` seçeneği, profilleri iptal edilene ya da bağlantılar değişene kadar yetkili tutar. Dosyalar temizlendikten sonra yenilerken `--compare` kullanmayın. Sabitlenmiş bir dosyadaki değişiklik, yeni bir inceleme yapılana kadar çalıştırmayı engeller.
+Normal kullanım profillerini dahil etmek için aynı planı inceleyin ve `--checks-only` olmadan onaylayın. Varsayılan geçerlilik 24 saattir. Açık `--until-revoked` seçeneği, profilleri iptal edilene ya da bağlamalar değişene kadar yetkili tutar. Dosyalar temizlendikten sonra yenilerken `--compare` kullanmayın. Sabitlenmiş bir dosyadaki değişiklik, yeni bir inceleme yapılana kadar çalıştırmayı engeller.
 
 ```sh
 vaultcenter-app revoke exemplo-check

@@ -30,7 +30,7 @@ Chi tiết nằm ở [Tác nhân và MCP](agents.md#usar-varios-projetos-locais-
 
 ## Yêu cầu của AI biến mất {#o-pedido-da-ia-sumiu}
 
-Các yêu cầu đang chờ hết hạn sau 15 phút. Hãy yêu cầu lại tác nhân và mở **Yêu cầu của AI** ở kho khóa tương ứng. Nếu thẻ xem xét không xuất hiện trong cuộc trò chuyện, hãy dùng **Kho khóa cục bộ → Yêu cầu của AI → Xem lại cả nhóm**.
+Các yêu cầu đang chờ hết hạn sau 15 phút. Hãy yêu cầu lại tác nhân và mở **Yêu cầu của AI** ở kho khóa tương ứng. Nếu thẻ xem xét không xuất hiện trong cuộc trò chuyện, hãy dùng **Kho khóa cục bộ → Yêu cầu của AI → Xem xét cả nhóm**.
 
 ## Thẻ xuất hiện mà không có nút {#o-cartao-aparece-sem-botoes}
 

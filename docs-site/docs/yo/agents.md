@@ -66,7 +66,7 @@ Káàdì náà ń lo àwọn àwọ̀, fọ́ńtì àti àmì ohun èlò náà, 
 1. Béèrè fún kíkó wọlé nípasẹ̀ iṣẹ́ àkànṣe tàbí ìsopọ̀ ìtọ́kasí tó ti wà. Ìbéèrè náà ń parí láàrín ìṣẹ́jú 15. Tọ́ka AI sí VaultCenter kí o sì sọ fún un pé kí ó má ṣe ṣí fáìlì náà tàbí fi àkóónú rẹ̀ hàn.
 2. Lórí káàdì náà, tẹ **Ṣàyẹ̀wò lórí kọ̀ǹpútà yìí**. Tí oníbàárà bá fi ọ̀rọ̀ nìkan hàn, béèrè pé kí ó pe `vaultcenter_review` pẹ̀lú ìdánimọ̀ ìbéèrè náà, tàbí ṣí **Àpótí ààbò lórí ẹ̀rọ → Àwọn ìbéèrè AI → Ṣàyẹ̀wò ẹgbẹ́**. Ṣí àpótí ààbò nínú fèrèsé àbínibí. Ṣàyẹ̀wò iṣẹ́ àkànṣe tí a fi ṣe àfihàn àti àwọn ìbéèrè mìíràn tí ó wà nínú rẹ̀.
 3. Àyẹ̀wò náà ń kó títí dé iṣẹ́ àkànṣe 20 tí ó yàtọ̀ lórí ẹ̀rọ nínú `dev`. Fún kíkó wọlé kọ̀ọ̀kan, ohun èlò náà ń gbìyànjú `.env` ti gbòǹgbò, tí kò bá sì sí, fáìlì kan ṣoṣo tí ó parí pẹ̀lú `.env`. Tí iyèméjì bá wà, yan fáìlì náà nínú ohun èlò. Lo **Yan àwọn àbá** kí o sì ṣàyẹ̀wò àwọn orúkọ. Ìsopọ̀ pẹ̀lú ìtọ́kasí ṣíṣe kedere nílò kí o yan àpótí iṣẹ́ àkànṣe tàbí ti àyípadà. Láti yan ìtọ́kasí mìíràn tàbí láti wá àwọn kọ́kọ́rọ́ tó dọ́gba nínú àpótí ààbò, lo àyẹ̀wò àdáwà.
-4. Tẹ **Àtúnṣe**, ṣàyẹ̀wò àwọn iṣẹ́ àkànṣe tí yóò wà lóde, àwọn fáìlì àti àwọn ibi tí a ń lọ. Yan ìjẹ́rìí, tẹ ọ̀rọ̀ aṣínà ẹ̀rọ kí o sì yan **Fọwọ́ sí gbogbo ẹgbẹ́**. Ṣàyẹ̀wò àpótí ìbánisọ̀rọ̀ ẹ̀rọ. Iṣẹ́ náà dúró ní àṣìṣe ìkọ̀wé àkọ́kọ́, ó sì pa ohun tí a ti fọwọ́ sí mọ́. Àwọn ìbéèrè tí kò sí nínú àṣàyàn ń wà nínú àtòsẹ̀sẹ̀ títí a fi dáhùn wọn tàbí tí wọ́n fi parí.
+4. Tẹ **Ṣàyẹ̀wò**, ṣàyẹ̀wò àwọn iṣẹ́ àkànṣe tí yóò wà lóde, àwọn fáìlì àti àwọn ibi tí a ń lọ. Yan ìjẹ́rìí, tẹ ọ̀rọ̀ aṣínà ẹ̀rọ kí o sì yan **Fọwọ́ sí gbogbo ẹgbẹ́**. Ṣàyẹ̀wò àpótí ìbánisọ̀rọ̀ ẹ̀rọ. Iṣẹ́ náà dúró ní àṣìṣe ìkọ̀wé àkọ́kọ́, ó sì pa ohun tí a ti fọwọ́ sí mọ́. Àwọn ìbéèrè tí kò sí nínú àṣàyàn ń wà nínú àtòsẹ̀sẹ̀ títí a fi dáhùn wọn tàbí tí wọ́n fi parí.
 5. Sọ káàdì náà di tuntun láti ṣàyẹ̀wò ìbéèrè yẹn. Irinṣẹ́ `vaultcenter_review_status` ń dá ìdánimọ̀, ipò, àkókò àti iye tí a fọwọ́ sí padà nìkan. Ìwádìí gbogbogbò `vaultcenter_request_status` ti iṣẹ́ àkànṣe tí a tò lè dá àwọn orúkọ àti ìtọ́kasí tí a fọwọ́ sí padà pẹ̀lú. Kò sí èyíkéyìí nínú àwọn irinṣẹ́ wọ̀nyí tí ó ń pèsè iye tàbí fàṣẹ sí àwọn àṣẹ.
 
 ![Àyẹ̀wò nínú ohun èlò pẹ̀lú iṣẹ́ àkànṣe àgbéléwò kan nínú mẹ́ta tí a yàn](../assets/images/review-batch.png)
@@ -145,7 +145,7 @@ Fi [CLI](cli.md) sórí ẹ̀rọ, ṣe `vaultcenter demo` lẹ́ẹ̀kan kí o 
 }
 ```
 
-Béèrè lọ́wọ́ aṣojú láti pe `vaultcenter_status`. Ìfihàn náà bẹ̀rẹ̀ pẹ̀lú àyípadà kan. Ṣe `vaultcenter -w demo save /demo/shared/openai --expected-version 1` nínú pròfáìlì ìfihàn tuntun láti ṣe àfarawé pàṣípààrọ̀. Ìwádìí àìsàn tó kàn ń dá ìtọ́kasí tí ó ti di àtijọ́ mọ̀. `vaultcenter_run` ń sọ ẹ̀yà àgbéléwò di tuntun. Àwọn irinṣẹ́ márùn-ún ti àtòsẹ̀sẹ̀ ìfọwọ́sí máa ń farahàn nínú àwọn àyè lórí ẹ̀rọ tàbí AWS nìkan.
+Béèrè lọ́wọ́ aṣojú láti pe `vaultcenter_status`. Ìfihàn náà bẹ̀rẹ̀ pẹ̀lú àyípadà kan. Ṣe `vaultcenter -w demo save /demo/shared/openai --expected-version 1` nínú pròfáìlì ìfihàn tuntun láti ṣe àfarawé pípààrọ̀ kọ́kọ́rọ́. Ìwádìí àìsàn tó kàn ń dá ìtọ́kasí tí ó ti di àtijọ́ mọ̀. `vaultcenter_run` ń sọ ẹ̀yà àgbéléwò di tuntun. Àwọn irinṣẹ́ márùn-ún ti àtòsẹ̀sẹ̀ ìfọwọ́sí máa ń farahàn nínú àwọn àyè lórí ẹ̀rọ tàbí AWS nìkan.
 
 ## Àwọn irinṣẹ́ mìíràn {#outras-ferramentas}
 

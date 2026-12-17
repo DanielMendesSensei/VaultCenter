@@ -145,7 +145,7 @@ codex plugin list --marketplace vaultcenter-local
 }
 ```
 
-اطلب من الوكيل ينادي `vaultcenter_status`. العرض التجريبي بيبلّش بمتغيّر واحد. شغّل `vaultcenter -w demo save /demo/shared/openai --expected-version 1` بملف عرض جديد لتحاكي تبديل. التشخيص الجاي بيحدّد المرجع القديم. و`vaultcenter_run` بتحدّث الإصدار الاصطناعي. أدوات طابور الموافقة الخمسة بتظهر بس بالمساحات المحلية أو مساحات AWS.
+اطلب من الوكيل ينادي `vaultcenter_status`. العرض التجريبي بيبلّش بمتغيّر واحد. شغّل `vaultcenter -w demo save /demo/shared/openai --expected-version 1` بملف عرض جديد لتحاكي تدوير. التشخيص الجاي بيحدّد المرجع القديم. و`vaultcenter_run` بتحدّث الإصدار الاصطناعي. أدوات طابور الموافقة الخمسة بتظهر بس بالمساحات المحلية أو مساحات AWS.
 
 ## أدوات تانية {#outras-ferramentas}
 

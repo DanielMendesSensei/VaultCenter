@@ -10,7 +10,7 @@ Sejf lokalny wystarcza osobie pracującej samodzielnie. Aby dzielić klucze z ze
 
 1. Skonfiguruj profil AWS CLI v2 z [dostępem ograniczonym do prefiksu projektu](#exemplo-de-politica-de-leitura). Otwórz selektor sejfów i wybierz połączenie konta. Wybierz profil i region.
 2. Sprawdź konto, które rozpoznał STS. Nadaj sejfowi nazwę i podaj folder, na przykład `/equipe/dev`. Używaj osobnych sejfów dla konta prywatnego i konta organizacji.
-3. W **Kluczach** wybierz istniejący parametr albo utwórz `SecureString`. W **Projektach** zarejestruj folder i środowisko. Użyj **Powiąż**, aby połączyć ścieżkę z nazwą, jakiej oczekuje program.
+3. W sekcji **Klucze** wybierz istniejący parametr albo utwórz `SecureString`. W sekcji **Projekty** zarejestruj folder i środowisko. Użyj **Powiąż**, aby powiązać ścieżkę z nazwą, jakiej oczekuje program.
 4. Aby przenieść dane z pliku, otwórz **Import pliku .env**. Sprawdź nazwy, duplikaty i miejsca docelowe. Oryginalny plik zostaje zachowany, a import odmawia nadpisania innej wartości.
 5. Autoryzuj zaufane polecenie i uruchom je. Proces otrzymuje zmienne w środowisku, a przy następnym uruchomieniu zaktualizowane wersje.
 

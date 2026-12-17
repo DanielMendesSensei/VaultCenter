@@ -10,7 +10,7 @@ title: AWS Parameter Store
 
 1. Ṣètò pròfáìlì AWS CLI v2 pẹ̀lú [ìwọlé tí a dín mọ́ ìṣáájú iṣẹ́ àkànṣe](#exemplo-de-politica-de-leitura). Ṣí olùyan àwọn àpótí ààbò kí o sì yan láti so àkáǹtì kan mọ́. Yan pròfáìlì àti agbègbè.
 2. Ṣàyẹ̀wò àkáǹtì tí STS dámọ̀. Fún àpótí ààbò ní orúkọ kan kí o sì tọ́ka sí àpò kan, fún àpẹẹrẹ `/equipe/dev`. Lo àwọn àpótí ààbò yàtọ̀ fún àkáǹtì ara ẹni àti ti ẹgbẹ́.
-3. Nínú **Àwọn kọ́kọ́rọ́**, yan pàrámítà tó ti wà tàbí ṣẹ̀dá `SecureString`. Nínú **Àwọn iṣẹ́ àkànṣe**, forúkọ àpò àti àyíká sílẹ̀. Lo **Ìjápọ̀** láti so ọ̀nà mọ́ orúkọ tí ètò náà ń retí.
+3. Nínú **Àwọn kọ́kọ́rọ́**, yan pàrámítà tó ti wà tàbí ṣẹ̀dá `SecureString`. Nínú **Àwọn iṣẹ́ àkànṣe**, forúkọ àpò àti àyíká sílẹ̀. Lo **Ṣẹ̀dá ìsopọ̀** láti so ọ̀nà mọ́ orúkọ tí ètò náà ń retí.
 4. Láti ṣí kúrò lórí fáìlì, ṣí **Kó fáìlì .env wọlé**. Ṣàyẹ̀wò àwọn orúkọ, àwọn tí ó tún ṣẹlẹ̀ àti àwọn ibi tí a ń lọ. A pa fáìlì àtilẹ̀wá mọ́, kíkó wọlé sì kọ̀ láti rọ́pò iye mìíràn.
 5. Fàṣẹ sí àṣẹ tí o gbẹ́kẹ̀lé kí o sì ṣe é. Ìlànà náà ń gba àwọn àyípadà nínú àyíká, àti ní ìgbà ìṣiṣẹ́ tó kàn, àwọn ẹ̀yà tí a ti sọ di tuntun.
 

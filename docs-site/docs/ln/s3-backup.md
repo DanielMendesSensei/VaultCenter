@@ -4,13 +4,13 @@ title: Sauvegarde na S3
 
 # Sauvegarde oyo ekoki komema na S3 na Linux
 
-Service elandaka esika ya kobomba bafungola ntango mosaleli akangani. Nsima ya kokoma na SQLite, ezelaka bisekondi mibale, ekokanisaka etat na kotinda ya suka endimami mpe esalaka kopi ntango ezali na mbongwana. Botali esalemaka mpe nsima ya login mpe na miniti mitano mpenza. Mbongwana ya noki ekoki kosala kopi moko na bakopi ebele ya bafungola.
+Service elandaka kofre ya local ntango mosaleli akangani. Nsima ya kokoma na SQLite, ezelaka bisekondi mibale, ekokanisaka etat na kotinda ya suka endimami mpe esalaka kopi ntango ezali na mbongwana. Botali esalemaka mpe nsima ya login mpe na miniti mitano mpenza. Mbongwana ya noki ekoki kosala kopi moko na bakopi ebele ya bafungola.
 
-Fichier etikali na ndenge `VCBACK01`. Salelá liloba ya kozongisa moko na kopi oyo oponaki ntango obandisaki série. Mpo na kozongisa, kitisá kopi olingi mpe fungolá **Zongisá moboko** na kofre oyo ezali na eloko te. Kopi ezali na ba référence, ntalo mpe lisolo ya bakopi. Bamanifeste ya mosala mpe ndingisa ya kosala ezali na bokabwani. Service ekopaka base SQLite, ba données ya botali to bikɔkɔ ya chaveiro na AWS te.
+Fichier etikali na ndenge `VCBACK01`. Salelá liloba ya kozongisa moko na kopi oyo oponaki ntango obandisaki série. Mpo na kozongisa, kitisá kopi olingi mpe fungolá **Zongisá sauvegarde** na kofre oyo ezali na eloko te. Kopi ezali na ba référence, ntalo mpe historique ya bakopi. Bamanifeste ya mosala mpe ndingisa ya kosala ezali na bokabwani. Service ekopaka base SQLite, ba données ya botali to bikɔkɔ ya chaveiro na AWS te.
 
 ## Kotia ya liboso {#primeira-instalacao}
 
-Bobongisi oyo ezali ya soki olingi. Installateur asalaka ba compte, ba bucket to bamosaleli IAM te. Esalelaka esika ya kobomba bafungola ya ebandeli na session ya graphique ya Linux na systemd ya mosaleli mpe Secret Service efungwami. Soki masini ezali na service já, talá etat na eteni [Mosala](#operacao-no-computador-configurado). Zongelá kotia likolo ya bobongisi oyo ezali já te.
+Bobongisi oyo ezali ya soki olingi. Installateur asalaka ba compte, ba bucket to bamosaleli IAM te. Esalelaka kofre ya local ya ebandeli na session ya graphique ya Linux na systemd ya mosaleli mpe Secret Service efungwami. Soki masini ezali na service já, talá etat na eteni [Mosala](#operacao-no-computador-configurado). Zongelá kotia likolo ya bobongisi oyo ezali já te.
 
 1. Na VaultCenter, salá kopi ya sikoyo oyo ekoki komema mpe talá kozongisa na kofre oyo ezali na eloko te. Bombá liloba na esika mosusu. Kino osilisi bobongisi, kobongola bafungola te.
 2. Na compte ya AWS ya esika ya kokende, bongisá bucket S3 ya moko ya mosaleli nyonso, na ACL ekangami, bokangami nyonso ya nzela ya bato nyonso, SSE-S3 mpe [versionnement efungwami](https://docs.aws.amazon.com/AmazonS3/latest/userguide/manage-versioning-examples.html). Zelá miniti 15 nsima ya kobandisa versionnement mbala ya liboso. Salelá nkombo na mpɔtɔ te. Objet `portable/VaultCenter.vcbackup` esengeli kozala ya mpamba. Salelá bucket ekeseni mpo na kofre moko na moko.

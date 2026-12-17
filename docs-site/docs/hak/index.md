@@ -54,7 +54,7 @@ VaultCenter 將開發用个機密值加密儲存在你个電腦頂背，加密�
 
     [代理程式摎 MCP](agents.md)
 
--   :lucide-refresh-cw:{ .lg } **金鑰輪替摎通知**
+-   :lucide-refresh-cw:{ .lg } **輪替與通知**
 
     ---
 

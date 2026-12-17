@@ -180,6 +180,6 @@ Die meisten Agenten laden einen neuen MCP-Server erst in einer neuen Unterhaltun
 
 ## Nach der Installation {#depois-da-instalacao}
 
-- Erstellen Sie das [erste Backup](quickstart.md#criar-o-primeiro-backup) und bewahren Sie die Recovery-Phrase getrennt von der Datei auf.
+- Erstellen Sie das [erste Backup](quickstart.md#criar-o-primeiro-backup) und bewahren Sie die Wiederherstellungsphrase getrennt von der Datei auf.
 - Wie der Agent Anfragen stellt und wie jede genehmigt wird, steht unter [Agenten und MCP](agents.md).
 - Wenn der Agent die VaultCenter-Werkzeuge nicht sieht, lesen Sie [Fehlerbehebung](troubleshooting.md#o-agente-nao-ve-as-ferramentas).

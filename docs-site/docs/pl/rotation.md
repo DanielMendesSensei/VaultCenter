@@ -4,7 +4,7 @@ title: Rotacja i alerty
 
 # Rotacja i alerty w sejfie lokalnym
 
-Aktualizacja zachowuje istniejące klucze. **Żadna automatyczna wymiana nie jest domyślnie włączona.** VaultCenter pokazuje wiek kluczy lokalnych i pozwala wybrać politykę dla każdego odniesienia. Samo połączenie z Parameter Store nie daje uprawnienia do wydawania ani unieważniania danych uwierzytelniających.
+Aktualizacja zachowuje istniejące klucze. **Żadna automatyczna rotacja nie jest domyślnie włączona.** VaultCenter pokazuje wiek kluczy lokalnych i pozwala wybrać politykę dla każdego odniesienia. Samo połączenie z Parameter Store nie daje uprawnienia do wydawania ani unieważniania danych uwierzytelniających.
 
 ## Śledź terminy ważności {#acompanhar-vencimentos}
 
@@ -18,7 +18,7 @@ Następne ostrzeżenie uwzględnia pierwszy termin, który nadejdzie, spośród 
 
 Używaj **Wygeneruj nowy sekret wewnętrzny** tylko wtedy, gdy wszystkie strony integracji czytają to samo odniesienie i możesz je uruchomić ponownie w skoordynowany sposób. Ostatni element ścieżki musi być jednym z: `internal_service_token`, `internal_token`, `internal_shared_secret`, `local_service_token` lub `landing_bff_service_token`. Nazwa jest tylko wstępnym filtrem. Sprawdź przeznaczenie i format wymagany przez program.
 
-Opcja generuje 32 losowe bajty zapisane jako 64 znaki szesnastkowe. Sejf uwierzytelnia bieżącą wersję, zapisuje kandydata, odczytuje i sprawdza wartość w tej samej transakcji. Błąd anuluje zapis. Przegląd obejmuje powiązane projekty, środowiska i zmienne. Zmiany wersji lub powiązań wymagają nowego przeglądu. Aby przyspieszyć wymianę, użyj **Wymień klucz teraz** w zatwierdzonej już polityce generowania.
+Opcja generuje 32 losowe bajty zapisane jako 64 znaki szesnastkowe. Sejf uwierzytelnia bieżącą wersję, zapisuje kandydata, odczytuje i sprawdza wartość w tej samej transakcji. Błąd anuluje zapis. Przegląd obejmuje powiązane projekty, środowiska i zmienne. Zmiany wersji lub powiązań wymagają nowego przeglądu. Aby przyspieszyć rotację, użyj **Wykonaj rotację teraz** w zatwierdzonej już polityce generowania.
 
 **Uruchom konsumentów ponownie.** Istniejące procesy zachowują stare środowisko. Kontrola lokalna chroni zapis, ale nie testuje usług zewnętrznych. Unikaj automatyzacji integracji, która nie toleruje przejścia między wersjami. W przypadku JWT, szyfrowania danych, webhooków, baz danych i haseł stron trzecich używaj przypomnień i procedury wystawcy.
 

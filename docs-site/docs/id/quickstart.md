@@ -11,7 +11,7 @@ Bahasa mengikuti bahasa sistem saat pertama kali dibuka. Untuk mengubahnya, paka
 ## Menyimpan kunci pertama {#guardar-a-primeira-chave}
 
 1. Di **Brankas lokal**, buka **Kunci** lalu klik **Kunci baru**. Bila brankas masih kosong, tombolnya bernama **Buat kunci**.
-2. Di **Path lemari es**, pilih nama yang menjelaskan kegunaan kunci, misalnya `/local/shared/model`. Tempel nilainya di **Nilai kunci**.
+2. Di **Jalur brankas**, pilih nama yang menjelaskan kegunaan kunci, misalnya `/local/shared/model`. Tempel nilainya di **Nilai kunci**.
 3. Simpan. Kunci muncul di daftar dengan versi `v1`.
 
 Untuk memeriksa nilainya nanti, **Tampilkan kunci** menampilkan isinya selama 15 detik, dan **Salin kunci** mencoba menghapus salinan di clipboard setelah 30 detik. Kedua aksi meminta kata sandi lokal.
@@ -24,7 +24,7 @@ Untuk membawa seluruh berkas, gunakan **Impor berkas .env**. Aplikasi menampilka
 ## Menautkan kunci ke proyek {#ligar-a-chave-a-um-projeto}
 
 1. Di **Proyek**, daftarkan folder proyek dan lingkungannya, biasanya `dev`.
-2. Klik **Tautan** dan kaitkan nama yang diharapkan program, seperti `MODEL_KEY`, dengan path `/local/shared/model`.
+2. Klik **Tautkan** dan kaitkan nama yang diharapkan program, seperti `MODEL_KEY`, dengan path `/local/shared/model`.
 3. Ulangi di proyek lain bila perlu. Setiap proyek boleh memakai nama berbeda untuk kunci yang sama.
 
 | Proyek | Variabel yang diterima | Asal |
@@ -58,7 +58,7 @@ Di layar pertama, pilih **Coba dengan data contoh**. Demo memakai nilai sintetis
 
 1. Pilih **OpenAI**. Kedua proyek memakai kunci yang sama dengan nama berbeda.
 2. Klik **Simulasi rotasi**. Versi kunci maju dan kedua proyek ditandai usang.
-3. Klik **Mulai ulang** pada satu proyek saja. Bandingkan versinya dan buka **Sejarah** untuk mensimulasikan pemulihan.
+3. Klik **Mulai ulang** pada satu proyek saja. Bandingkan versinya dan buka **Riwayat** untuk mensimulasikan pemulihan.
 
 Demo menyimpan statusnya antarsesi. Skenario yang sama tersedia di terminal:
 

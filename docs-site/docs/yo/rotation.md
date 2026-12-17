@@ -8,7 +8,7 @@ title: Pípààrọ̀ kọ́kọ́rọ́ àti ìfitónilétí
 
 ## Tọ́pa àwọn ọjọ́ ìparí {#acompanhar-vencimentos}
 
-1. Ṣí **Àpótí ààbò lórí ẹ̀rọ → Àwọn kọ́kọ́rọ́ → Pàṣípààrọ̀ kọ́kọ́rọ́ àti ìfitónilétí** lórí kọ́kọ́rọ́ tí o fẹ́. Ṣàyẹ̀wò ọ̀nà, ẹ̀yà àti àwọn ohun èlò tí a so mọ́ ọn.
+1. Ṣí **Àpótí ààbò lórí ẹ̀rọ → Àwọn kọ́kọ́rọ́ → Pípààrọ̀ kọ́kọ́rọ́ àti ìfitónilétí** lórí kọ́kọ́rọ́ tí o fẹ́. Ṣàyẹ̀wò ọ̀nà, ẹ̀yà àti àwọn ohun èlò tí a so mọ́ ọn.
 2. Tan ètò àkókò kí o sì lo ìránnilétí fún àwọn ẹ̀rí ìwọlé tí àwọn iṣẹ́ ìta gbé jáde. Ṣàlàyé àlàfo láti ọjọ́ 1 sí 365 àti ìkìlọ̀ ṣáájú tí ó kéré ju àlàfo náà. O tún lè fi ọjọ́ ìparí ẹ̀yà tí ó wà báyìí ní olùpèsè sílẹ̀.
 3. Ṣàyẹ̀wò àtúnyẹ̀wò náà, tẹ ọ̀rọ̀ aṣínà ẹ̀rọ kí o sì fọwọ́ sí ìjẹ́rìí àbínibí. Ìtàn ìlànà náà ń fi àwọn ìṣẹ̀lẹ̀ 50 tuntun jù hàn pẹ̀lú déètì, èsì àti àwọn ẹ̀yà. Ìtàn àwọn iye wà lọ́tọ̀.
 

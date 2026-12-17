@@ -58,7 +58,7 @@ VaultCenter conserve vos secrets de développement sur votre ordinateur, chiffr�
 
     ---
 
-    Recevez des rappels d’échéance, générez régulièrement de nouveaux secrets internes et renouvelez les clés des comptes de service OpenAI.
+    Recevez des rappels d’échéance, générez régulièrement de nouveaux secrets internes et effectuez la rotation des clés des comptes de service OpenAI.
 
     [Rotation et alertes](rotation.md)
 

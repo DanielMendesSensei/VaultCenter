@@ -25,7 +25,7 @@ Anahtarlık kullanılamıyorsa grafik oturumdaki girişi kontrol edin, anahtarl�
 3. `.vcbackup` uzantılı yeni bir dosya seçin. Kopyayı başka bir aygıtta, cümleyi ise ayrı bir yerde saklayın. Anahtarları değiştirdikten sonra kopyayı güncelleyin.
 4. Test etmek için kopyayı boş bir kasada kurtarın. Anahtar sayısını ve sürümleri geçmişten kontrol edin.
 
-Dosya, tüm yerel sürümlerin yollarını, değerlerini, sürüm numaralarını ve tarihlerini içerir. AWS profilleri, SSM parametreleri, sistem anahtarı, parola doğrulayıcı, olaylar, klasörler, projeler, bağlantılar ve yetkilendirilmiş komutlar yedeğin dışında kalır. Bağlantıları da taşımanız gerekiyorsa [referans manifestosunu](cli.md#transportar-apenas-referencias) kullanın. Komutları yeniden yetkilendirmeden önce her projeyi inceleyin.
+Dosya, tüm yerel sürümlerin yollarını, değerlerini, sürüm numaralarını ve tarihlerini içerir. AWS profilleri, SSM parametreleri, sistem anahtarı, parola doğrulayıcı, olaylar, klasörler, projeler, bağlamalar ve yetkilendirilmiş komutlar yedeğin dışında kalır. Bağlamaları da taşımanız gerekiyorsa [referans manifestosunu](cli.md#transportar-apenas-referencias) kullanın. Komutları yeniden yetkilendirmeden önce her projeyi inceleyin.
 
 ## Başka bir bilgisayarda kurtarın {#recuperar-em-outro-computador}
 

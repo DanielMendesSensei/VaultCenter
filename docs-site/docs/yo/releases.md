@@ -16,7 +16,7 @@ Káàdì náà wà nínú `vaultcenter`. Lẹ́yìn ìmúdójúìwọ̀n, tún o
 
 Pípààrọ̀ kọ́kọ́rọ́ àti àwọn ẹ̀rí ìwọlé fún ìgbà díẹ̀.
 
-- Àwọn ìfitónilétí ìparí àti ìtàn fún kọ́kọ́rọ́ kọ̀ọ̀kan nínú **Àpótí ààbò lórí ẹ̀rọ → Àwọn kọ́kọ́rọ́ → Pàṣípààrọ̀ kọ́kọ́rọ́ àti ìfitónilétí**.
+- Àwọn ìfitónilétí ìparí àti ìtàn fún kọ́kọ́rọ́ kọ̀ọ̀kan nínú **Àpótí ààbò lórí ẹ̀rọ → Àwọn kọ́kọ́rọ́ → Pípààrọ̀ kọ́kọ́rọ́ àti ìfitónilétí**.
 - Ṣíṣẹ̀dá àwọn àṣírí inú tí ó báramu láti ìgbà dé ìgbà, pẹ̀lú ìlànà tí a fọwọ́ sí fún kọ́kọ́rọ́ kọ̀ọ̀kan.
 - Pípààrọ̀ àṣàyàn ti àwọn kọ́kọ́rọ́ tuntun ti àwọn àkáǹtì iṣẹ́ OpenAI.
 - `vaultcenter-session`: àwọn àkókò AWS STS ti ìṣẹ́jú 15 sí 60 fún ètò tí a fọwọ́ sí nínú tẹ́mínà.

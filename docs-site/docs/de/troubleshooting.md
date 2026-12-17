@@ -4,7 +4,7 @@ Häufige Probleme, was sie bedeuten und was zu tun ist. Steht Ihr Fall nicht hie
 
 ## Schlüsselbund nicht verfügbar {#chaveiro-indisponivel}
 
-Der lokale Tresor bewahrt den Verschlüsselungsschlüssel im System-Schlüsselbund auf. Unter Linux erfordert das eine grafische Sitzung mit Secret Service, etwa GNOME Keyring.
+Der lokale Tresor bewahrt den Verschlüsselungsschlüssel im Systemschlüsselbund auf. Unter Linux erfordert das eine grafische Sitzung mit Secret Service, etwa GNOME Keyring.
 
 1. Prüfen Sie, ob Sie sich über die grafische Sitzung angemeldet haben und nicht nur per SSH.
 2. Entsperren Sie den Schlüsselbund und versuchen Sie es erneut.

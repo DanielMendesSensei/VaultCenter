@@ -4,7 +4,7 @@ title: Baprogramɛ ya local
 
 # Baprogramɛ ya local na Linux
 
-Binaire `vaultcenter-app`, ya soki olingi, ebandisaka baprogramɛ ekangani na misala ya développement ya esika ya kobomba bafungola. Mokambi ya kofre akotalaka yango na terminal. Ndingisa oyo ezali na yango moko, ekeseni na bandimisi ya ba commande ya MCP, mpe etiaka bisaleli na serveur MCP te.
+Binaire `vaultcenter-app`, ya soki olingi, ebandisaka baprogramɛ ekangani na misala ya développement ya kofre ya local. Mokambi ya kofre akotalaka yango na terminal. Ndingisa oyo ezali na yango moko, ekeseni na bandimisi ya ba commande ya MCP, mpe etiaka bisaleli na serveur MCP te.
 
 ## Liboso ya kosalela {#antes-de-usar}
 

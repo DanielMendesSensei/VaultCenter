@@ -62,7 +62,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 `0.7.1` は、ダウンロードしたバージョンに置き換えてください。インストールしたら、アプリケーションメニューから VaultCenter を開き、[はじめに](quickstart.md)に進みます。
 
 !!! note "RPM と DEB パッケージの CLI"
-    システムのパッケージは CLI を `/usr/lib/vaultcenter/bin` に置きます。ここは `PATH` に入っていません。ターミナルで `vaultcenter` を使うには、ホームフォルダーにリンクを作成します。
+    システムのパッケージは CLI を `/usr/lib/vaultcenter/bin` に置きます。ここは `PATH` に入っていません。ターミナルで `vaultcenter` を使うには、ホームフォルダーにシンボリックリンクを作成します。
 
     ```sh
     ln -s /usr/lib/vaultcenter/bin/vaultcenter "$HOME/.local/bin/vaultcenter"
@@ -70,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## アップデートする {#atualizar}
 
-新しいパッケージを、以前のものの上からインストールします。カタログ、パスワード、プロジェクト、リンクはそのまま残ります。大きなアップデートの前には、[暗号化バックアップ](local-vault.md#criar-uma-copia)を作成してください。各バージョンのリリースノートは[リリース](releases.md)にあります。
+新しいパッケージを、以前のものの上からインストールします。カタログ、パスワード、プロジェクト、紐付けはそのまま残ります。大きなアップデートの前には、[暗号化バックアップ](local-vault.md#criar-uma-copia)を作成してください。各バージョンのリリースノートは[リリース](releases.md)にあります。
 
 ## ファイルの場所 {#onde-ficam-os-arquivos}
 

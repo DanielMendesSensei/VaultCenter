@@ -12,7 +12,7 @@ VaultCenter는 Linux x86-64용으로 배포됩니다. 패키지는 [GitHub 릴�
 | glibc 2.39 이상의 Linux x86-64 | 배포된 빌드에 필요한 버전입니다. Fedora 40+, Ubuntu 24.04+, Debian 13+가 해당합니다. |
 | GNOME Keyring 같은, 잠금이 풀린 Secret Service가 있는 그래픽 세션 | 로컬 보관함의 암호화 키를 보관합니다. 키링이 없으면 앱이 값 저장을 거부합니다. |
 | Zenity | 시스템 확인 창과 MCP의 프로젝트 선택기입니다. RPM과 DEB 패키지는 의존성으로 함께 설치됩니다. |
-| AWS CLI v2(선택 사항) | AWS 계정 연결, 프로파일 목록, 로그인 열기에만 필요합니다. |
+| AWS CLI v2(선택 사항) | AWS 계정 연동, 프로파일 목록, 로그인 열기에만 필요합니다. |
 | Python 3와 사용자 systemd(선택 사항) | [S3 자동 백업](s3-backup.md)과 [로컬 프로그램 실행기](local-apps.md)에만 필요합니다. |
 
 ## 패키지 고르기 {#escolher-o-pacote}

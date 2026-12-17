@@ -180,6 +180,6 @@ Then tell me to do these two tasks:
 
 ## インストールのあと {#depois-da-instalacao}
 
-- [最初のバックアップ](quickstart.md#criar-o-primeiro-backup)を作成し、復旧フレーズはファイルから離れた場所に保管してください。
+- [最初のバックアップ](quickstart.md#criar-o-primeiro-backup)を作成し、復元フレーズはファイルから離れた場所に保管してください。
 - エージェントが何を依頼でき、各リクエストがどう承認されるかは、[エージェントと MCP](agents.md) で確認できます。
 - エージェントが VaultCenter のツールを認識できない場合は、[トラブルシューティング](troubleshooting.md#o-agente-nao-ve-as-ferramentas)を参照してください。

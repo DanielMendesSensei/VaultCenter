@@ -70,7 +70,7 @@ VaultCenter lưu các bí mật phát triển trên máy của bạn, được m
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Sao lưu được mã hóa**
+-   :lucide-hard-drive:{ .lg } **Bản sao lưu được mã hóa**
 
     ---
 

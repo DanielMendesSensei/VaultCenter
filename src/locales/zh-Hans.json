@@ -407,7 +407,7 @@
   "Vínculos conferidos.": "关联已验证。",
   "Vínculos de {project} salvos para {env}.": "已保存 {project} 在 {env} 环境中的关联。",
   "Vínculos por projeto e ambiente": "按项目和环境查看关联",
-  "meu-app": "应用程序",
+  "meu-app": "my-app",
   "v{version} · anterior": "v{version} · 旧版",
   "v{version} · atual": "v{version} · 当前版本",
   "{count} caminhos distintos para comparar": "待比较的不同路径共 {count} 个",

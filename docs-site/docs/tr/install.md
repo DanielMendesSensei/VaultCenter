@@ -70,7 +70,7 @@ sha256sum --check --ignore-missing SHA256SUMS
 
 ## Güncelleyin {#atualizar}
 
-Yeni paketi öncekinin üzerine kurun. Katalog, parola, projeler ve bağlantılar olduğu yerde kalır. Büyük bir güncellemeden önce [şifreli bir yedek](local-vault.md#criar-uma-copia) oluşturun. Her sürümün notları [Sürümler](releases.md) sayfasındadır.
+Yeni paketi öncekinin üzerine kurun. Katalog, parola, projeler ve bağlamalar olduğu yerde kalır. Büyük bir güncellemeden önce [şifreli bir yedek](local-vault.md#criar-uma-copia) oluşturun. Her sürümün notları [Sürümler](releases.md) sayfasındadır.
 
 ## Dosyalar nerede durur {#onde-ficam-os-arquivos}
 

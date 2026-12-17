@@ -20,7 +20,7 @@ Tí ibi ìpamọ́ kọ́kọ́rọ́ kò bá sí, ṣàyẹ̀wò ìwọlé rẹ
 
 ## Ṣẹ̀dá ẹ̀dà {#criar-uma-copia}
 
-1. Yan **Àpótí ààbò lórí ẹ̀rọ** kí o sì ṣí **Ètò → Ṣiṣe afẹyinti**.
+1. Yan **Àpótí ààbò lórí ẹ̀rọ** kí o sì ṣí **Ètò → Ṣẹ̀dá afẹyinti**.
 2. Jẹ́rìí ọ̀rọ̀ aṣínà ẹ̀rọ. Yan gbólóhùn ìgbàpadà gígùn, tí ó yàtọ̀, tí kò dín ní àmì 16, kí o sì jẹ́rìí rẹ̀.
 3. Yan fáìlì tuntun pẹ̀lú àfikún `.vcbackup`. Fi ẹ̀dà náà pamọ́ sórí ẹ̀rọ mìíràn àti gbólóhùn náà sọ́tọ̀. Sọ ẹ̀dà náà di tuntun lẹ́yìn tí o bá pààrọ̀ àwọn kọ́kọ́rọ́.
 4. Láti dán an wò, gba ẹ̀dà náà padà sínú àpótí ààbò òfìfo. Ṣàyẹ̀wò iye àwọn kọ́kọ́rọ́ àti àwọn ẹ̀yà nínú ìtàn.
@@ -29,7 +29,7 @@ Fáìlì náà ní àwọn ọ̀nà, àwọn iye, àwọn nọ́ńbà ẹ̀yà �
 
 ## Gbà padà sórí kọ̀ǹpútà mìíràn {#recuperar-em-outro-computador}
 
-Ṣètò ọ̀rọ̀ aṣínà ìfisórí ẹ̀rọ tuntun. Lórí ojú ìwé àpótí ààbò òfìfo, yan **Ṣe àtúnṣe sí ìdìbò**. Tẹ ọ̀rọ̀ aṣínà ìfisórí ẹ̀rọ yìí àti gbólóhùn tí ó dáàbò bo ẹ̀dà náà. Yan fáìlì náà kí o sì jẹ́rìí. Ìmúpadàbọ̀sípò ń ṣàyẹ̀wò òtítọ́ fáìlì náà, ó tún ń fi kọ́kọ́rọ́ ibi tí a ń lọ fi gbogbo ẹ̀yà pamọ́, ó sì ń kọ gbogbo wọn nínú ìgbésẹ̀ kan. Gbólóhùn tí kò tọ́, fáìlì tí ó bàjẹ́ tàbí àpótí ààbò tí ó ti ní àwọn kọ́kọ́rọ́ ń dá iṣẹ́ náà dúró.
+Ṣètò ọ̀rọ̀ aṣínà ìfisórí ẹ̀rọ tuntun. Lórí ojú ìwé àpótí ààbò òfìfo, yan **Gba afẹyinti padà**. Tẹ ọ̀rọ̀ aṣínà ìfisórí ẹ̀rọ yìí àti gbólóhùn tí ó dáàbò bo ẹ̀dà náà. Yan fáìlì náà kí o sì jẹ́rìí. Ìmúpadàbọ̀sípò ń ṣàyẹ̀wò òtítọ́ fáìlì náà, ó tún ń fi kọ́kọ́rọ́ ibi tí a ń lọ fi gbogbo ẹ̀yà pamọ́, ó sì ń kọ gbogbo wọn nínú ìgbésẹ̀ kan. Gbólóhùn tí kò tọ́, fáìlì tí ó bàjẹ́ tàbí àpótí ààbò tí ó ti ní àwọn kọ́kọ́rọ́ ń dá iṣẹ́ náà dúró.
 
 Tí kọ̀ǹpútà àtilẹ̀wá bá ti pàdánù ìwọlé sí ibi ìpamọ́ kọ́kọ́rọ́, pa àwọn fáìlì àtijọ́ mọ́. A lè ṣí ìfisórí ẹ̀rọ mìíràn láìkọ wọ́n bò. Lórí Linux, yan àpò tuntun kí o sì máa lo ọ̀nà pípé kan náà nígbà gbogbo tí o bá padà sí ìfisórí ẹ̀rọ yẹn.
 

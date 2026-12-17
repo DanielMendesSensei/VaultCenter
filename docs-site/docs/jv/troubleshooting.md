@@ -30,7 +30,7 @@ Rinciane ana ing [Agen lan MCP](agents.md#usar-varios-projetos-locais-com-uma-co
 
 ## Panjaluk AI ilang {#o-pedido-da-ia-sumiu}
 
-Panjaluk sing ngenteni kadaluwarsa ing 15 menit. Njaluka maneh marang agen lan bukak **Panjaluk AI** ing brankas sing cocog. Yen kertu pamriksan ora katon ing chat, gunakna **Brankas lokal → Panjaluk AI → Priksa bebarengan**.
+Panjaluk sing ngenteni kadaluwarsa ing 15 menit. Njaluka maneh marang agen lan bukak **Panjaluk AI** ing brankas sing cocog. Yen kertu pamriksan ora katon ing chat, gunakna **Brankas lokal → Panjaluk AI → Tinjau bebarengan**.
 
 ## Kertu katon tanpa tombol {#o-cartao-aparece-sem-botoes}
 

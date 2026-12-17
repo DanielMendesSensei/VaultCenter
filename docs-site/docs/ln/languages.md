@@ -14,7 +14,7 @@ Bakatalogi ezali na application. Kobongola lokota esalaka na internet te. Eloko 
 
 Mibongoli esalemi na lisungi ya AI mpe esengeli naino botali ya bato oyo balobaka lokota. Mosala esalelaki kaka makomi ya ntembe te mpe ezalaki na ba modèle [NLLB-200](https://huggingface.co/facebook/nllb-200-distilled-600M) mpe [MADLAD-400](https://huggingface.co/google/madlad400-3b-mt) na mabele ya local. Ba modèle yango epesami elongo na VaultCenter te. Makomi ya shahmukhi ya Panjabi ya ɛsti ebongolami na translitération. Bopɔni ya Chine esalelaka maloba ya mayele ya makomi ekabolami, na bobongisi ya mokili. Wu, Jin mpe Xiang ebandi na Chine ya pɛtɛ. Min Nan mpe Hakka ebandi na Chine ya kala. Bakatalogi ya Soudan mpe ya Algérie ekabolaka mpe maloba na Lalabu ya ebandeli.
 
-Na mibongoli oyo elakisami lokola ya otomatikɛ, bouton **English** epesaka nzela ya kotala makomi ya dialogue liboso ya kozwa ekateli. Bandimisi ya natif emonisaka mpe makomi ya référence na Lingɛlɛ. Talá folda, mabele ya mosala, likambo mpe esika ya kokende liboso ya kondima. Soki ozali na ntembe, longolá masɛngi.
+Na mibongoli oyo elakisami lokola ya otomatikɛ, bouton **English** epesaka nzela ya kotala makomi ya dialogue liboso ya kozwa ekateli. Bandimisi ya natif emonisaka mpe makomi ya référence na Lingɛlɛ. Talá folda, environnement, likambo mpe esika ya kokende liboso ya kondima. Soki ozali na ntembe, longolá masɛngi.
 
 | Esika | Lokota | Nkombo na sélécteur | Kode |
 | ---: | --- | --- | --- |

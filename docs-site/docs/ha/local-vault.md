@@ -29,7 +29,7 @@ Fayil ɗin yana ɗauke da hanyoyi, ƙimomi, lambobin sigogi da kwanakin dukkan s
 
 ## Dawo da a wata kwamfuta {#recuperar-em-outro-computador}
 
-Saita kalmar sirri ta sabuwar shigarwa. A shafin ma'ajiyar gida mara komai, zaɓi **Maido da goyon baya**. Shigar da kalmar sirri ta wannan shigarwa da jimlar da ta kare kwafin. Zaɓi fayil ɗin ka tabbatar. Dawowar tana tabbatar da sahihancin fayil, tana sake ɓoye dukkan sigogi da maɓallin makoma, kuma tana rubuta dukan a cikin aiki ɗaya. Jimla ba daidai ba, fayil da ya lalace ko ma'ajiya mai maɓallai suna dakatar da aikin.
+Saita kalmar sirri ta sabuwar shigarwa. A shafin ma'ajiyar gida mara komai, zaɓi **Maido da madadi**. Shigar da kalmar sirri ta wannan shigarwa da jimlar da ta kare kwafin. Zaɓi fayil ɗin ka tabbatar. Dawowar tana tabbatar da sahihancin fayil, tana sake ɓoye dukkan sigogi da maɓallin makoma, kuma tana rubuta dukan a cikin aiki ɗaya. Jimla ba daidai ba, fayil da ya lalace ko ma'ajiya mai maɓallai suna dakatar da aikin.
 
 Idan kwamfutar asali ta rasa damar zuwa keyring, kiyaye tsofaffin fayiloli. Za a iya buɗe wata shigarwa ba tare da maye gurbinsu ba. A Linux, zaɓi sabon babban fayil ka riƙa amfani da cikakkiyar hanya iri ɗaya a duk lokacin da ka koma wannan shigarwa.
 

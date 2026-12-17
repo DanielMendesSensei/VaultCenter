@@ -70,7 +70,7 @@ VaultCenter yana adana sirran ci gaba a kwamfutarka, an ɓoye su da keyring na t
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Ajiyar madadin da aka ɓoye**
+-   :lucide-hard-drive:{ .lg } **Madadin da aka ɓoye**
 
     ---
 
@@ -103,7 +103,7 @@ VaultCenter yana adana sirran ci gaba a kwamfutarka, an ɓoye su da keyring na t
 3. **Shirin da aka ba izini kaɗai yake karɓar ƙimar.** Kana duba fayil ɗin da zai gudana, babban fayil da hujjoji, ka ba da izini, ka gudanar. A gudanarwa ta gaba shirin zai karɓi sabuwar sigar maɓallin.
 
 !!! tip "Ba tare da shaidar shiga don gwadawa ba"
-    A shafin farko na manhajar, zaɓi **Gwada tare da samfur data**. Demo yana amfani da ƙimomi na ƙirƙira, ba ya kiran AWS kuma ba ya fara shirye-shirye. Ana bayanin matakan a [Matakan farko](quickstart.md#experimentar-com-dados-de-exemplo).
+    A shafin farko na manhajar, zaɓi **Gwada da bayanan misali**. Demo yana amfani da ƙimomi na ƙirƙira, ba ya kiran AWS kuma ba ya fara shirye-shirye. Ana bayanin matakan a [Matakan farko](quickstart.md#experimentar-com-dados-de-exemplo).
 
 ## Kafin amfani da bayanai na gaske {#antes-de-usar-com-dados-reais}
 

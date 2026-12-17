@@ -145,7 +145,7 @@ Zainstaluj [CLI](cli.md), uruchom raz `vaultcenter demo` i zarejestruj serwer lo
 }
 ```
 
-Poproś agenta o wywołanie `vaultcenter_status`. Demo zaczyna od jednej zmiennej. Uruchom `vaultcenter -w demo save /demo/shared/openai --expected-version 1` w nowym profilu demo, aby zasymulować wymianę. Następna diagnostyka wskaże nieaktualne odniesienie. `vaultcenter_run` aktualizuje wersję syntetyczną. Pięć narzędzi kolejki zatwierdzania pojawia się tylko w obszarach lokalnych lub AWS.
+Poproś agenta o wywołanie `vaultcenter_status`. Demo zaczyna od jednej zmiennej. Uruchom `vaultcenter -w demo save /demo/shared/openai --expected-version 1` w nowym profilu demo, aby zasymulować rotację. Następna diagnostyka wskaże nieaktualne odniesienie. `vaultcenter_run` aktualizuje wersję syntetyczną. Pięć narzędzi kolejki zatwierdzania pojawia się tylko w obszarach lokalnych lub AWS.
 
 ## Inne narzędzia {#outras-ferramentas}
 

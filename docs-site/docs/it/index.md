@@ -58,7 +58,7 @@ VaultCenter conserva i segreti di sviluppo sul tuo computer, crittografati dal p
 
     ---
 
-    Ricevi promemoria di scadenza, genera periodicamente nuovi segreti interni e rinnova le chiavi degli account di servizio OpenAI.
+    Ricevi promemoria di scadenza, genera periodicamente nuovi segreti interni e ruota le chiavi degli account di servizio OpenAI.
 
     [Rotazione e avvisi](rotation.md)
 

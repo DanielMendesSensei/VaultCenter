@@ -57,7 +57,7 @@ Ouvrez **Paramètres → Créer une sauvegarde**, confirmez le mot de passe et c
 Sur le premier écran, choisissez **Essayer avec des données fictives**. La démonstration utilise des valeurs synthétiques, n’appelle pas AWS, n’ouvre aucun fichier de secrets et ne lance aucun programme.
 
 1. Sélectionnez **OpenAI**. Les deux projets utilisent la même clé sous des noms différents.
-2. Cliquez sur **Simuler le renouvellement**. La version de la clé avance et les deux projets sont marqués comme obsolètes.
+2. Cliquez sur **Simuler une rotation**. La version de la clé avance et les deux projets sont marqués comme obsolètes.
 3. Cliquez sur **Redémarrer** pour un seul projet. Comparez les versions et ouvrez **Historique** pour simuler une restauration.
 
 La démonstration conserve son état d’une session à l’autre. Le même scénario existe dans le terminal :

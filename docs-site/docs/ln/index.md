@@ -30,13 +30,13 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
 <div class="grid cards" markdown>
 
--   :lucide-key-round:{ .lg } **Esika ya kobomba bafungola**
+-   :lucide-key-round:{ .lg } **Kofre ya local**
 
     ---
 
     Salá bafungola, tinda dossier `.env` mpe bomba kopi nyonso na XChaCha20-Poly1305. Esalaka na internet te, mpe esɛngi compte na esika moko te.
 
-    [Esika ya kobomba bafungola mpe kozongisa](local-vault.md)
+    [Kofre ya local mpe kozongisa](local-vault.md)
 
 -   :lucide-folder:{ .lg } **Misala mpe baliyanganisi**
 
@@ -70,7 +70,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **Sauvegarde ebombami na kobomba mabombi**
+-   :lucide-hard-drive:{ .lg } **Sauvegarde chiffrée**
 
     ---
 
@@ -103,7 +103,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 3. **Programɛ oyo endimami kaka ezwaka ntalo.** Yo otalaka fichier ya kosala, folda mpe ba argument, ondimaka mpe osalaka yango. Na mbala oyo ekoya, programɛ ezwi kopi ya sika ya fungola.
 
 !!! tip "Ba compte te mpo na komeka"
-    Na ecran ya liboso ya app, poná **Meká kosalela ba données**. Démo esalelaka ntalo ya lokuta, ebengi AWS te mpe ebandisi programɛ te. Matambi ezali na [Mikano ya liboso](quickstart.md#experimentar-com-dados-de-exemplo).
+    Na ecran ya liboso ya app, poná **Meká na ba données ya ndakisa**. Démo esalelaka ntalo ya lokuta, ebengi AWS te mpe ebandisi programɛ te. Matambi ezali na [Mikano ya liboso](quickstart.md#experimentar-com-dados-de-exemplo).
 
 ## Liboso ya kosalela na makambo ya solo {#antes-de-usar-com-dados-reais}
 

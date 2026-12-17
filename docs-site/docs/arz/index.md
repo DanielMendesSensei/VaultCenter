@@ -70,7 +70,7 @@ VaultCenter بيحفظ أسرار التطوير على جهازك، مشفّر�
 
     [AWS Parameter Store](aws.md)
 
--   :lucide-hard-drive:{ .lg } **احتياط مشفر**
+-   :lucide-hard-drive:{ .lg } **نسخة احتياطية مشفّرة**
 
     ---
 

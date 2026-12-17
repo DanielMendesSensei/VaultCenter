@@ -28,6 +28,6 @@ title: ദാതാക്കൾ
 
 ## പ്രവർത്തനപരമായ പരിധികൾ {#limites-operacionais}
 
-- [Parameter Store പോളിസികൾക്ക്](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html) ഒരു പാരാമീറ്ററിനെക്കുറിച്ച് മുന്നറിയിപ്പ് നൽകാനോ അത് ഇല്ലാതാക്കാനോ കഴിയും. ഉറവിടവും കൂടി പുതുക്കാൻ, [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)-ന് മാനേജ്ഡ് സംയോജനമോ അനുയോജ്യമായ റൊട്ടേഷൻ ഫങ്ഷനോ വേണം.
+- [Parameter Store പോളിസികൾക്ക്](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html) ഒരു പാരാമീറ്ററിനെക്കുറിച്ച് മുന്നറിയിപ്പ് നൽകാനോ അത് ഇല്ലാതാക്കാനോ കഴിയും. ഉറവിടവും കൂടി പുതുക്കാൻ, [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html)-ന് മാനേജ്ഡ് സംയോജനമോ അനുയോജ്യമായ കീ മാറ്റൽ ഫങ്ഷനോ വേണം.
 - ബോട്ടുകൾ, ആപ്ലിക്കേഷൻ പാസ്‌വേഡുകൾ, സ്വന്തം സേവനങ്ങൾ എന്നിവയ്ക്ക്, ഓട്ടോമേഷൻ പ്രവർത്തനക്ഷമമാക്കുന്നതിന് മുൻപ് നൽകാനും റദ്ദാക്കാനുമുള്ള ഒരു API ഉണ്ടെന്ന് ഉറപ്പാക്കുക. ഒപ്പുകൾക്കും എൻക്രിപ്ഷനും, അവയെ ആശ്രയിക്കുന്ന ടോക്കണുകളോ ഡാറ്റയോ ഉള്ളിടത്തോളം മുൻ പതിപ്പുകളുടെ വായന നിലനിർത്തുക.
 - OpenAI-യ്ക്ക്, [മോഡലുകൾ പട്ടികപ്പെടുത്തുന്നത്](https://developers.openai.com/api/reference/resources/models/methods/list) ഓതന്റിക്കേഷൻ പരിശോധിക്കുന്നു, മോഡൽ വായിക്കാനുള്ള അനുമതി വേണം. ഈ പരിശോധന ജനറേഷൻ അനുമതികളോ ഒരു പ്രത്യേക മോഡലിലേക്കുള്ള പ്രവേശനമോ പഴയ കീ ഇപ്പോഴും ഉപയോഗിക്കുന്ന പ്രോസസുകളുടെ മൈഗ്രേഷനോ തെളിയിക്കുന്നില്ല. അഡ്മിനിസ്ട്രേറ്റീവ് പ്രവേശനം ഉപയോഗിക്കുന്ന പ്രോസസിൽ നിന്ന് വേർതിരിച്ച് നിലനിർത്തുക.

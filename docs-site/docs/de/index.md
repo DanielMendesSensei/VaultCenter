@@ -10,7 +10,7 @@ hide:
 
 # Ein Schlüssel für viele Projekte, ohne verstreute `.env`-Dateien auf der Festplatte
 
-VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlüsselt mit dem System-Schlüsselbund, und übergibt jeden Wert nur an das Programm, das Sie autorisiert haben. Wenn Sie Schlüssel mit einem Team teilen möchten, verbinden Sie AWS Parameter Store.
+VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlüsselt mit dem Systemschlüsselbund, und übergibt jeden Wert nur an das Programm, das Sie autorisiert haben. Wenn Sie Schlüssel mit einem Team teilen möchten, verbinden Sie AWS Parameter Store.
 
 <div class="vc-actions" markdown>
 [:lucide-download: Installieren](install.md){ .md-button .md-button--primary }
@@ -58,7 +58,7 @@ VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlü
 
     ---
 
-    Lassen Sie sich an Fristen erinnern, erzeugen Sie in regelmäßigen Abständen neue interne Geheimnisse und erneuern Sie Schlüssel von OpenAI-Dienstkonten.
+    Lassen Sie sich an Fristen erinnern, erzeugen Sie in regelmäßigen Abständen neue interne Geheimnisse und rotieren Sie Schlüssel von OpenAI-Dienstkonten.
 
     [Rotation und Warnungen](rotation.md)
 
@@ -74,7 +74,7 @@ VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlü
 
     ---
 
-    Erstellen Sie eine durch eine Recovery-Phrase geschützte Kopie und senden Sie unter Linux bei jeder Änderung eine neue Kopie an Ihren S3-Bucket.
+    Erstellen Sie eine durch eine Wiederherstellungsphrase geschützte Kopie und senden Sie unter Linux bei jeder Änderung eine neue Kopie an Ihren S3-Bucket.
 
     [Automatisches Backup in S3](s3-backup.md)
 
@@ -98,7 +98,7 @@ VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlü
 
 ## So funktioniert es {#como-funciona}
 
-1. **Sie speichern den Schlüssel einmal.** Der Wert liegt verschlüsselt im lokalen Tresor. Der Verschlüsselungsschlüssel liegt im System-Schlüsselbund, außerhalb der Datenbank.
+1. **Sie speichern den Schlüssel einmal.** Der Wert liegt verschlüsselt im lokalen Tresor. Der Verschlüsselungsschlüssel liegt im Systemschlüsselbund, außerhalb der Datenbank.
 2. **Jedes Projekt verweist darauf.** Der Editor erhält `MODEL_KEY` und der Indexer `API_KEY`, beide gelesen aus `/local/shared/model`.
 3. **Nur das autorisierte Programm erhält den Wert.** Sie prüfen die ausführbare Datei, den Ordner und die Argumente, autorisieren und führen aus. Bei der nächsten Ausführung erhält das Programm bereits die neue Version des Schlüssels.
 
