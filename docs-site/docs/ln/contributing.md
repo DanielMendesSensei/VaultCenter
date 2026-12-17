@@ -6,7 +6,7 @@ VaultCenter ezali code ya polele na [lisansi MIT](https://github.com/DanielMende
 
 | Folda | Contenu |
 | --- | --- |
-| `core/` | Ntina na Rust: kofre ya local, kobomba mabombi, AWS, bandingisa, masɛngi, kobongola fungola mpe sauvegarde. |
+| `core/` | Ntina na Rust: kofre ya local, chiffrement, AWS, bandingisa, masɛngi, kobongola fungola mpe sauvegarde. |
 | `cli/` | CLI `vaultcenter`, serveur MCP mpe ba binaire `vaultcenter-app`, `vaultcenter-backup`, `vaultcenter-rotate` mpe `vaultcenter-session`. |
 | `src-tauri/` | Desktop na Tauri 2. |
 | `src/` | Interface na React, bakatalogi ya lokota mpe styles. |
