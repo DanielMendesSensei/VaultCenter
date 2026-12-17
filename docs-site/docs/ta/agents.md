@@ -78,8 +78,8 @@ Claude Desktop போன்ற, நம்பகமான பணிக் கோ�
 - [உள்ளூர் செருகுநிரல்களை](https://developers.openai.com/plugins/deploy/desktop-only) ஆதரிக்கும் **ChatGPT Desktop மற்றும் Codex** வெளியீட்டுப் பக்கத்தில் உள்ள `vaultcenter-widget` தொகுப்பைப் பயன்படுத்துகின்றன, அது MCP App-ஐச் செருகுநிரலாகக் கொண்டுவருகிறது. ஒவ்வொரு கோரிக்கையிலும் அது Zenity மூலம் திட்டத்தைக் கேட்கிறது. முதலில் `~/.config/vaultcenter/projects.json` இல் `0600` அனுமதியுடன் வரைபடத்தை உருவாக்கி, தொகுப்பை `SHA256SUMS` மூலம் சரிபாருங்கள்.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

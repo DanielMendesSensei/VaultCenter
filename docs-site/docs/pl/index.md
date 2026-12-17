@@ -24,7 +24,7 @@ VaultCenter przechowuje sekrety deweloperskie na Twoim komputerze, szyfrowane pr
 </figure>
 </div>
 
-<span class="vc-status">Wersja 0.7.1 · Linux x86-64 · licencja MIT</span>
+<span class="vc-status">Wersja 0.7.2 · Linux x86-64 · licencja MIT</span>
 
 ## Co możesz zrobić {#o-que-da-para-fazer}
 

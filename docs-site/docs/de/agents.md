@@ -78,8 +78,8 @@ Die Karte verwendet die Farben, die Schrift und die Symbole der Anwendung und fo
 - **ChatGPT Desktop und Codex** mit Unterstützung für [lokale Plugins](https://developers.openai.com/plugins/deploy/desktop-only) verwenden das Paket `vaultcenter-widget` von der Releases-Seite, das die MCP App als Plugin mitbringt. Es fragt bei jeder Anfrage über Zenity nach dem Projekt. Legen Sie zuerst die Zuordnung in `~/.config/vaultcenter/projects.json` mit der Berechtigung `0600` an und prüfen Sie das Paket mit `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

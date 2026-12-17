@@ -24,7 +24,7 @@ VaultCenter, geliştirme sırasında kullandığınız gizli değerleri bilgisay
 </figure>
 </div>
 
-<span class="vc-status">Sürüm 0.7.1 · Linux x86-64 · MIT lisansı</span>
+<span class="vc-status">Sürüm 0.7.2 · Linux x86-64 · MIT lisansı</span>
 
 ## Neler yapabilirsiniz {#o-que-da-para-fazer}
 

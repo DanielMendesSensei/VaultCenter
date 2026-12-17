@@ -78,8 +78,8 @@ Claude Desktop പോലെ വിശ്വസനീയമായ വർക്ക
 - [ലോക്കൽ പ്ലഗിനുകൾ](https://developers.openai.com/plugins/deploy/desktop-only)ക്ക് പിന്തുണയുള്ള **ChatGPT Desktop, Codex** എന്നിവ റിലീസ് പേജിലെ `vaultcenter-widget` പാക്കേജ് ഉപയോഗിക്കുന്നു, അതിൽ MCP App പ്ലഗിൻ ആയി വരുന്നു. ഓരോ അഭ്യർത്ഥനയ്ക്കും ഇത് Zenity വഴി പ്രോജക്റ്റ് ചോദിക്കുന്നു. ആദ്യം `0600` അനുമതിയോടെ `~/.config/vaultcenter/projects.json`-ൽ മാപ്പ് ഉണ്ടാക്കുക, `SHA256SUMS` ഉപയോഗിച്ച് പാക്കേജ് പരിശോധിക്കുക.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

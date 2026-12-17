@@ -61,10 +61,10 @@ Uta kopi 0.5.0, VaultCenter ezali na [MCP App](https://modelcontextprotocol.io/e
 
 Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele to ya molili ya client. Emonisi etat ya masɛngi, ntango mpe motángo endimami, bankombo ya ba variable, banzela to ntalo te ata mbala moko.
 
-![Carte ya MCP App na masɛngi ya lokuta ezali kozela mpe bouton Talá na komputɛr oyo](../assets/images/review-widget.png)
+![Carte ya MCP App na masɛngi ya lokuta ezali kozela mpe bouton Talá lisusu na komputɛr oyo](../assets/images/review-widget.png)
 
 1. Sɛngá kotinda na mosala to liyanganisi ya référence oyo ezali já. Masɛngi esilaka nsima ya miniti 15. Lakisá AI VaultCenter mpe sɛngá ete afungola fichier te to amonisa contenu na yango te.
-2. Na carte, fina **Talá na komputɛr oyo**. Soki client emonisi kaka makomi, sɛngá ete abenga `vaultcenter_review` na identifiant ya masɛngi to fungolá **Kofre ya local → Masɛngi ya AI → Talá lisusu lisanga**. Fungolá kofre na fenɛtɛlɛ natif. Talá mosala oyo emonisami mpe masɛngi mosusu oyo ezali kati.
+2. Na carte, fina **Talá lisusu na komputɛr oyo**. Soki client emonisi kaka makomi, sɛngá ete abenga `vaultcenter_review` na identifiant ya masɛngi to fungolá **Kofre ya local → Masɛngi ya AI → Talá lisusu lisanga**. Fungolá kofre na fenɛtɛlɛ natif. Talá mosala oyo emonisami mpe masɛngi mosusu oyo ezali kati.
 3. Botali ekangisaka kino misala 20 ya local ekeseni na `dev`. Mpo na kotinda moko na moko, app ezali komeka `.env` ya mosisa mpe, soki ezali te, fichier moko kaka oyo esilaka na `.env`. Soki ozali na ntembe, poná fichier na application. Salelá **Poná makanisi** mpe talá bankombo. Liyanganisi na référence ya polele esɛngi ete ofina esika ya mosala to ya variable. Mpo na kopona référence mosusu to koluka bafungola ndenge moko na kofre, salelá botali ya moko na moko.
 4. Fina **Talá lisusu**, talá misala oyo ekotikala libanda, bafichier mpe bisika ya kokende. Talá ndimisi, komá mot de passe ya local mpe poná **Ndima nyonso elongo**. Talá dialogue ya système. Mosala ekangami na libunga ya liboso ya kokoma mpe ebatelaka oyo endimami já. Masɛngi libanda ya liste etikalaka na liste kino esalemi to esila.
 5. Bongisá carte mpo na kotala masɛngi yango. Esaleli `vaultcenter_review_status` epesaka kaka identifiant, etat, ntango mpe motángo endimami. Botali ya mobimba `vaultcenter_request_status` ya mosala oyo ekangami ekoki mpe kopesa bankombo mpe ba référence endimami. Esaleli moko te epesi ntalo to endimi ba commande.
@@ -78,8 +78,8 @@ Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele t
 - **ChatGPT Desktop mpe Codex** na lisungi ya [ba plugin ya local](https://developers.openai.com/plugins/deploy/desktop-only) esalelaka paki `vaultcenter-widget` ya lokasa ya bakopi, oyo ememaka MCP App lokola plugin. Esɛngaka mosala na Zenity na masɛngi nyonso. Salá liboso mwango na `~/.config/vaultcenter/projects.json` na ndingisa `0600` mpe talá paki na `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

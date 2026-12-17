@@ -51,3 +51,39 @@ for (const dir of [ui, '../src/native-locales/']) {
   }
   console.log(dir, keys.length, 'messages in', codes.size, 'languages including pt-BR')
 }
+
+// The MCP App card runs inside the AI client and cannot load the catalogs, so
+// review.html carries its own strings. Keep them in step with the app.
+const card = readFileSync(new URL('../cli/src/mcp/review.html', import.meta.url), 'utf8')
+const cardStart = card.indexOf('const strings = ') + 'const strings = '.length
+const cardStrings = Function('"use strict"; return (' + card.slice(cardStart, card.indexOf('\n  };\n', cardStart) + 4) + ')')()
+assert.deepEqual(Object.keys(cardStrings).sort(), [...codes].sort(), 'review.html needs strings for every app language')
+const cardRtl = card.match(/const rtl = new Set\((\[[^\]]*\])\)/)
+assert(cardRtl, 'review.html needs the right-to-left languages')
+assert.deepEqual(JSON.parse(cardRtl[1]).sort(), languages.filter(item => item.rtl).map(item => item.code).sort(), 'review.html right-to-left languages')
+const cardEn = cardStrings.en
+const cardKeys = Object.keys(cardEn).sort()
+for (const code of codes) {
+  const texts = cardStrings[code]
+  const label = 'review.html → ' + code
+  const catalog = code === 'pt-BR' ? null : read(ui + code + '.json')
+  const screen = key => catalog ? catalog[key] : key
+  assert.deepEqual(Object.keys(texts).sort(), cardKeys, label)
+  for (const key of cardKeys) {
+    const text = texts[key]
+    const where = label + ' → ' + key
+    assert(typeof text === 'string' && text.trim(), where)
+    assert.doesNotMatch(text, /[\u0000-\u001F‪-‮⁦-⁩�"<>]/, where)
+    assert.deepEqual(slots(text), slots(cardEn[key]), where)
+    assert.doesNotMatch(text.replace(/\{[a-zA-Z0-9_]+\}/g, ''), /[{}]/, where)
+    assert.deepEqual(technical(text), technical(cardEn[key]), where)
+  }
+  assert(texts.fallback.includes(screen('Pedidos da IA')), label + ' → fallback must name the AI requests screen as the app does')
+  const buttons = ['action', 'again', 'wait', 'sync', 'checking']
+  assert.equal(new Set(buttons.map(key => texts[key].trim().toLowerCase())).size, buttons.length, label + ' → button labels')
+  if (code !== 'en') {
+    const phrases = cardKeys.filter(key => cardEn[key].length > 30)
+    assert.deepEqual(phrases.filter(key => texts[key] === cardEn[key]), [], label + ' has untranslated text')
+  }
+}
+console.log('review.html', cardKeys.length, 'messages in', codes.size, 'languages including pt-BR')

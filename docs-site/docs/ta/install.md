@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian மற்றும் Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "முழுத் தொகுப்பு (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` `PATH`-இல் உள்ளதா என்று சரிபாருங்கள். டெஸ்க்டாப் `vaultcenter-desktop` மூலம் திறக்கும்.
 
-`0.7.1`-ஐ நீங்கள் பதிவிறக்கிய பதிப்பால் மாற்றுங்கள். நிறுவிய பின் பயன்பாடுகள் பட்டியலிலிருந்து VaultCenter-ஐத் திறந்து [தொடக்க வழிகாட்டியைப்](quickstart.md) பின்பற்றுங்கள்.
+`0.7.2`-ஐ நீங்கள் பதிவிறக்கிய பதிப்பால் மாற்றுங்கள். நிறுவிய பின் பயன்பாடுகள் பட்டியலிலிருந்து VaultCenter-ஐத் திறந்து [தொடக்க வழிகாட்டியைப்](quickstart.md) பின்பற்றுங்கள்.
 
 !!! note "RPM, DEB தொகுப்புகளில் CLI"
     கணினித் தொகுப்புகள் CLI-ஐ `PATH`-க்கு வெளியே `/usr/lib/vaultcenter/bin`-இல் வைக்கின்றன. முனையத்தில் `vaultcenter` பயன்படுத்த, உங்கள் தனிப்பட்ட கோப்புறையில் ஒரு இணைப்பை உருவாக்குங்கள்:

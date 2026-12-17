@@ -24,7 +24,7 @@ VaultCenter 拿开发密钥存勒侬自家个电脑浪，由系统密钥环加�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.1 · Linux x86-64 · MIT 许可证</span>
+<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 许可证</span>
 
 ## 可以做点啥 {#o-que-da-para-fazer}
 

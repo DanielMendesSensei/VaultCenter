@@ -78,8 +78,8 @@ Kart, uygulamanın renklerini, yazı tipini ve simgelerini kullanır ve istemcin
 - [Yerel eklentileri](https://developers.openai.com/plugins/deploy/desktop-only) destekleyen **ChatGPT Desktop ve Codex**, sürümler sayfasındaki `vaultcenter-widget` paketini kullanır; bu paket MCP App'i eklenti olarak getirir. Her istekte projeyi Zenity ile sorar. Önce haritayı `0600` izniyle `~/.config/vaultcenter/projects.json` içinde oluşturun ve paketi `SHA256SUMS` ile doğrulayın.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

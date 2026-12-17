@@ -78,8 +78,8 @@ Káàdì náà ń lo àwọn àwọ̀, fọ́ńtì àti àmì ohun èlò náà, 
 - **ChatGPT Desktop àti Codex** pẹ̀lú àtìlẹ̀yìn fún [àwọn plugin lórí ẹ̀rọ](https://developers.openai.com/plugins/deploy/desktop-only) ń lo àpò `vaultcenter-widget` láti ojú ìwé àwọn ẹ̀yà, tí ó mú MCP App wá gẹ́gẹ́ bí plugin. Ó ń béèrè iṣẹ́ àkànṣe nípasẹ̀ Zenity ní ìbéèrè kọ̀ọ̀kan. Kọ́kọ́ ṣẹ̀dá àwòrán ilẹ̀ ní `~/.config/vaultcenter/projects.json` pẹ̀lú àṣẹ `0600` kí o sì ṣàyẹ̀wò àpò náà pẹ̀lú `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

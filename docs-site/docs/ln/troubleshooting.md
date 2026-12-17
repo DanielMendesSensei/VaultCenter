@@ -34,7 +34,7 @@ Masɛngi oyo ezali kozela esilaka nsima ya miniti 15. Sɛngá lisusu ajɛnti mpe
 
 ## Carte emonani na bouton te {#o-cartao-aparece-sem-botoes}
 
-Na bakopi 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na bakopi yango. Kopi 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Kofre ya local → Masɛngi ya AI** na app mpe ndimá kuna.
+Na bakopi 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá lisusu na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na bakopi yango. Kopi 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Kofre ya local → Masɛngi ya AI** na app mpe ndimá kuna.
 
 ## Sélécteur ya mosala emonani te {#o-seletor-de-projeto-nao-aparece}
 

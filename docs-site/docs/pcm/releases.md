@@ -1,6 +1,16 @@
 # Versions
 
-VaultCenter dey follow semantic versioning. Di packages of each version wey dem publish dey for di [releases page for GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), with di `SHA256SUMS` file. Version 0.7.1 come out on 16/12/2026; di other versions below come out on 15/12/2026.
+VaultCenter dey follow semantic versioning. Di packages of each version wey dem publish dey for di [releases page for GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), with di `SHA256SUMS` file. Version 0.7.2 come out on 17/12/2026 and version 0.7.1 on 16/12/2026; di other versions below come out on 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Languages for di app and for di MCP App.
+
+- Di MCP App card now dey show for di 50 languages of di app. E dey follow di language of di AI client and e dey write from right to left for di languages wey need am.
+- We don correct di interface labels for 46 languages. Some words come from machine translation with wrong meaning, and di same idea get two or three names.
+- Di example for di Project field, di `aws login` command, di `desktop.phc` file and di version number no dey translate again.
+
+Native speakers never review di translations. Di card dey come inside `vaultcenter`. After you update, restart di AI client make di MCP process load di new version.
 
 ## 0.7.1 {#0-7-1}
 

@@ -78,8 +78,8 @@ title: एजेंट आ MCP
 - **ChatGPT Desktop आ Codex** जेकरा में [स्थानीय प्लगइन](https://developers.openai.com/plugins/deploy/desktop-only) के सहारा बा, ऊ रिलीज पन्ना के `vaultcenter-widget` पैकेज इस्तेमाल करेलें, जे MCP App के प्लगइन के रूप में लेले आवेला। ऊ हर निहोरा पर Zenity से प्रोजेक्ट पूछेला। पहिले `0600` अनुमति के साथ `~/.config/vaultcenter/projects.json` में मैप बनाईं आ पैकेज `SHA256SUMS` से जाँचीं।
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

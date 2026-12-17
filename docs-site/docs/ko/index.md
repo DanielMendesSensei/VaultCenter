@@ -24,7 +24,7 @@ VaultCenter는 개발용 시크릿을 내 컴퓨터에 시스템 키링으로 �
 </figure>
 </div>
 
-<span class="vc-status">버전 0.7.1 · Linux x86-64 · MIT 라이선스</span>
+<span class="vc-status">버전 0.7.2 · Linux x86-64 · MIT 라이선스</span>
 
 ## 할 수 있는 일 {#o-que-da-para-fazer}
 

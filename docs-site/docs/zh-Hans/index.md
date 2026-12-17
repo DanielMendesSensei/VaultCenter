@@ -24,7 +24,7 @@ VaultCenter 把开发用的密钥保存在你的电脑上，由系统密钥环�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.1 · Linux x86-64 · MIT 许可证</span>
+<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 许可证</span>
 
 ## 你可以做什么 {#o-que-da-para-fazer}
 

@@ -78,8 +78,8 @@ Kadi hutumia rangi, fonti na aikoni za programu na hufuata mandhari ya mwanga au
 - **ChatGPT Desktop na Codex** zenye usaidizi wa [programu-jalizi za ndani](https://developers.openai.com/plugins/deploy/desktop-only) hutumia kifurushi cha `vaultcenter-widget` kutoka ukurasa wa matoleo, kinacholeta MCP App kama programu-jalizi. Huomba mradi kupitia Zenity kila ombi. Tengeneza kwanza ramani kwenye `~/.config/vaultcenter/projects.json` yenye ruhusa `0600` na ukague kifurushi kwa `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

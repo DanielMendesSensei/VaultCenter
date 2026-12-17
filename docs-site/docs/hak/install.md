@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.1-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
     ```
 
 === "Debian 摎 Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.1_amd64.deb
+    sudo apt install ./VaultCenter_0.7.2_amd64.deb
     ```
 
 === "完整套件 (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.1-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.1-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     請確認 `~/.local/bin` 在 `PATH` 內底。桌面版用 `vaultcenter-desktop` 開啟。
 
-請將 `0.7.1` 換成你下載个版本。安裝完成後，從應用程式選單開啟 VaultCenter，再跈[開始使用](quickstart.md)个步驟做。
+請將 `0.7.2` 換成你下載个版本。安裝完成後，從應用程式選單開啟 VaultCenter，再跈[開始使用](quickstart.md)个步驟做。
 
 !!! note "RPM 摎 DEB 套件內底个 CLI"
     系統套件將 CLI 放在 `/usr/lib/vaultcenter/bin`，毋在 `PATH` 內底。愛在終端機使用 `vaultcenter`，請在你个家目錄建立一個連結：

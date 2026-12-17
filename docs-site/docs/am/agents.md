@@ -78,8 +78,8 @@ title: ረዳቶች እና MCP
 - [አካባቢያዊ ተሰኪዎችን](https://developers.openai.com/plugins/deploy/desktop-only) የሚደግፉ **ChatGPT Desktop እና Codex** ከስሪቶች ገጽ `vaultcenter-widget` ጥቅልን ይጠቀማሉ፤ እሱም MCP App ን እንደ ተሰኪ ያመጣል። ለእያንዳንዱ ጥያቄ ፕሮጀክቱን በZenity ይጠይቃል። መጀመሪያ ካርታውን በ`~/.config/vaultcenter/projects.json` ውስጥ በ`0600` ፈቃድ ይፍጠሩና ጥቅሉን በ`SHA256SUMS` ያመሳክሩ።
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

@@ -24,7 +24,7 @@ VaultCenter menyimpan rahasia pengembangan di komputer Anda, dienkripsi oleh key
 </figure>
 </div>
 
-<span class="vc-status">Versi 0.7.1 · Linux x86-64 · lisensi MIT</span>
+<span class="vc-status">Versi 0.7.2 · Linux x86-64 · lisensi MIT</span>
 
 ## Apa yang bisa dilakukan {#o-que-da-para-fazer}
 

@@ -24,7 +24,7 @@ VaultCenter كيحتفظ بأسرار التطوير فالكمبيوتر ديا
 </figure>
 </div>
 
-<span class="vc-status">الإصدار 0.7.1 · Linux x86-64 · رخصة MIT</span>
+<span class="vc-status">الإصدار 0.7.2 · Linux x86-64 · رخصة MIT</span>
 
 ## شنو يمكن ليك دير {#o-que-da-para-fazer}
 

@@ -78,8 +78,8 @@ Thẻ dùng màu sắc, phông chữ và biểu tượng của ứng dụng và 
 - **ChatGPT Desktop và Codex** hỗ trợ [plugin cục bộ](https://developers.openai.com/plugins/deploy/desktop-only) dùng gói `vaultcenter-widget` ở trang phiên bản, gói này mang MCP App dưới dạng plugin. Plugin hỏi dự án qua Zenity ở mỗi yêu cầu. Hãy tạo bản đồ trước ở `~/.config/vaultcenter/projects.json` với quyền `0600` và kiểm tra gói bằng `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

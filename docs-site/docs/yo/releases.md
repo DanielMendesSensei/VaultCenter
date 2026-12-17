@@ -1,6 +1,16 @@
 # Àwọn ẹ̀yà
 
-VaultCenter ń tẹ̀lé ìṣètò ẹ̀yà onítumọ̀ (semantic versioning). Àwọn àpò ẹ̀yà kọ̀ọ̀kan tí a tẹ̀ jáde wà ní [ojú ìwé àwọn ẹ̀yà GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pẹ̀lú fáìlì `SHA256SUMS`. 0.7.1 jáde ní 16/12/2026; àwọn ẹ̀yà yòókù tí ó wà nísàlẹ̀ jáde ní 15/12/2026.
+VaultCenter ń tẹ̀lé ìṣètò ẹ̀yà onítumọ̀ (semantic versioning). Àwọn àpò ẹ̀yà kọ̀ọ̀kan tí a tẹ̀ jáde wà ní [ojú ìwé àwọn ẹ̀yà GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pẹ̀lú fáìlì `SHA256SUMS`. 0.7.2 jáde ní 17/12/2026, 0.7.1 sì jáde ní 16/12/2026; àwọn ẹ̀yà yòókù tí ó wà nísàlẹ̀ jáde ní 15/12/2026.
+
+## 0.7.2 {#0-7-2}
+
+Àwọn èdè ohun èlò náà àti ti MCP App.
+
+- Káàdì MCP App ti ń hàn ní èdè 50 ti ohun èlò náà báyìí. Ó ń tẹ̀lé èdè oníbàárà AI, ó sì ń kọ̀wé láti ọ̀tún sí òsì nínú àwọn èdè tí ó nílò bẹ́ẹ̀.
+- A ti ṣàtúnṣe àwọn àkọlé ojú ìwé ohun èlò ní èdè 46. Àwọn ọ̀rọ̀ kan ní ìtumọ̀ tí kò tọ́ láti inú ìtumọ̀ ẹ̀rọ, èrò kan náà sì ní orúkọ méjì tàbí mẹ́ta.
+- A kò ní túmọ̀ àpẹẹrẹ inú pápá Iṣẹ́ àkànṣe, àṣẹ `aws login`, fáìlì `desktop.phc` àti nọ́ńbà ẹ̀yà mọ́.
+
+Àwọn olùsọ èdè abínibí kò tíì ṣàyẹ̀wò àwọn ìtumọ̀ náà. Káàdì náà wà nínú `vaultcenter`. Lẹ́yìn ìmúdójúìwọ̀n, tún oníbàárà AI bẹ̀rẹ̀ kí ìlànà MCP lè ru ẹ̀yà tuntun.
 
 ## 0.7.1 {#0-7-1}
 

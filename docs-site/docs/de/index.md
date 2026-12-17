@@ -24,7 +24,7 @@ VaultCenter speichert Ihre Entwicklungsgeheimnisse auf Ihrem Computer, verschlü
 </figure>
 </div>
 
-<span class="vc-status">Version 0.7.1 · Linux x86-64 · MIT-Lizenz</span>
+<span class="vc-status">Version 0.7.2 · Linux x86-64 · MIT-Lizenz</span>
 
 ## Was Sie damit tun können {#o-que-da-para-fazer}
 

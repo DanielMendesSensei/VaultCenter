@@ -24,7 +24,7 @@ VaultCenter ڈیولپمنٹ کے راز آپ کے کمپیوٹر پر رکھت�
 </figure>
 </div>
 
-<span class="vc-status">ورژن 0.7.1 · Linux x86-64 · MIT لائسنس</span>
+<span class="vc-status">ورژن 0.7.2 · Linux x86-64 · MIT لائسنس</span>
 
 ## آپ کیا کر سکتے ہیں {#o-que-da-para-fazer}
 

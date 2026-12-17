@@ -78,8 +78,8 @@ title: 代理程式摎 MCP
 - 支援[本機外掛程式](https://developers.openai.com/plugins/deploy/desktop-only)个 **ChatGPT Desktop 摎 Codex**，使用版本頁面个 `vaultcenter-widget` 套件，佢將 MCP App 當做外掛程式提供。每擺請求，佢都會透過 Zenity 詢問專案。請先在 `~/.config/vaultcenter/projects.json` 建立對應表，權限設做 `0600`，並用 `SHA256SUMS` 核對套件。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

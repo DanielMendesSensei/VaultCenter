@@ -24,7 +24,7 @@ VaultCenter conserve vos secrets de développement sur votre ordinateur, chiffr�
 </figure>
 </div>
 
-<span class="vc-status">Version 0.7.1 · Linux x86-64 · licence MIT</span>
+<span class="vc-status">Version 0.7.2 · Linux x86-64 · licence MIT</span>
 
 ## Ce que vous pouvez faire {#o-que-da-para-fazer}
 

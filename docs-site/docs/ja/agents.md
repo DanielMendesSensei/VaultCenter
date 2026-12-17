@@ -78,8 +78,8 @@ Claude Desktop のように、信頼できる作業フォルダーがないク�
 - [ローカルプラグイン](https://developers.openai.com/plugins/deploy/desktop-only)に対応した **ChatGPT Desktop と Codex** は、リリースページの `vaultcenter-widget` パッケージを使います。MCP App がプラグインとして入っています。リクエストのたびに、Zenity でプロジェクトを尋ねます。先に、権限 `0600` で `~/.config/vaultcenter/projects.json` にマップを作成し、パッケージを `SHA256SUMS` で確認してください。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

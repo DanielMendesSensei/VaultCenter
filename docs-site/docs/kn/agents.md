@@ -78,8 +78,8 @@ Claude Desktop ನಂತಹ ವಿಶ್ವಾಸಾರ್ಹ ಕಾರ್ಯ �
 - [ಸ್ಥಳೀಯ ಪ್ಲಗಿನ್‌ಗಳಿಗೆ](https://developers.openai.com/plugins/deploy/desktop-only) ಬೆಂಬಲವಿರುವ **ChatGPT Desktop ಮತ್ತು Codex** ಆವೃತ್ತಿಗಳ ಪುಟದ `vaultcenter-widget` ಪ್ಯಾಕೇಜ್ ಅನ್ನು ಬಳಸುತ್ತವೆ; ಅದು MCP App ಅನ್ನು ಪ್ಲಗಿನ್ ಆಗಿ ತರುತ್ತದೆ. ಅದು ಪ್ರತಿ ವಿನಂತಿಗೂ Zenity ಮೂಲಕ ಯೋಜನೆಯನ್ನು ಕೇಳುತ್ತದೆ. ಮೊದಲು `~/.config/vaultcenter/projects.json` ನಲ್ಲಿ `0600` ಅನುಮತಿಯೊಂದಿಗೆ ನಕ್ಷೆಯನ್ನು ರಚಿಸಿ ಮತ್ತು ಪ್ಯಾಕೇಜ್ ಅನ್ನು `SHA256SUMS` ಮೂಲಕ ಪರಿಶೀಲಿಸಿ.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

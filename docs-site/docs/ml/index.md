@@ -24,7 +24,7 @@ VaultCenter നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ 
 </figure>
 </div>
 
-<span class="vc-status">പതിപ്പ് 0.7.1 · Linux x86-64 · MIT ലൈസൻസ്</span>
+<span class="vc-status">പതിപ്പ് 0.7.2 · Linux x86-64 · MIT ലൈസൻസ്</span>
 
 ## എന്തെല്ലാം ചെയ്യാം {#o-que-da-para-fazer}
 

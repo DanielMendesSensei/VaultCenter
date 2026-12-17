@@ -76,8 +76,8 @@ Kati yana amfani da launuka, rubutu da gumakan manhajar kuma yana bin jigon hask
 - **ChatGPT Desktop da Codex** masu goyon bayan [plugin na gida](https://developers.openai.com/plugins/deploy/desktop-only) suna amfani da fakitin `vaultcenter-widget` na shafin sigogi, wanda ke kawo MCP App a matsayin plugin. Yana neman aikin ta Zenity a kowace buƙata. Fara ƙirƙirar taswira a `~/.config/vaultcenter/projects.json` da izinin `0600` ka tabbatar da fakitin ta `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

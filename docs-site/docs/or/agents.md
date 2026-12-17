@@ -61,7 +61,7 @@ Claude Desktop ଭଳି ଯେଉଁ କ୍ଲାଏଣ୍ଟ୍‌ର ଭର�
 
 କାର୍ଡ୍ ଆପ୍‌ର ରଙ୍ଗ, ଫଣ୍ଟ ଓ ଆଇକନ୍ ବ୍ୟବହାର କରେ ଏବଂ କ୍ଲାଏଣ୍ଟ୍‌ର ହାଲୁକା କିମ୍ବା ଗାଢ଼ ଥିମ୍ ଅନୁସରଣ କରେ। ଏହା ଅନୁରୋଧର ଅବସ୍ଥା, ସମୟସୀମା ଏବଂ ଅନୁମୋଦିତ ଗଣନା ଦେଖାଏ, କେବେ ଭେରିଏବଲ୍ ନାମ, ପଥ କିମ୍ବା ମୂଲ୍ୟ ଦେଖାଏ ନାହିଁ।
 
-![ଏକ କାଳ୍ପନିକ ଅପେକ୍ଷାରତ ଅନୁରୋଧ ଓ ଏହି କମ୍ପ୍ୟୁଟରରେ ସମୀକ୍ଷା ବଟନ୍ ସହ MCP App କାର୍ଡ୍](../assets/images/review-widget.png)
+![ଏକ କାଳ୍ପନିକ ଅପେକ୍ଷାରତ ଅନୁରୋଧ ଓ ଏହି କମ୍ପ୍ୟୁଟରରେ ସମୀକ୍ଷା କରନ୍ତୁ ବଟନ୍ ସହ MCP App କାର୍ଡ୍](../assets/images/review-widget.png)
 
 1. ପ୍ରକଳ୍ପ ଦ୍ୱାରା ଏକ ଆମଦାନୀ କିମ୍ବା ଏକ ବିଦ୍ୟମାନ ରେଫରେନ୍ସର ଲିଙ୍କ୍ ଅନୁରୋଧ କରନ୍ତୁ। ଅନୁରୋଧ 15 ମିନିଟରେ ଶେଷ ହୁଏ। AI କୁ VaultCenter ଆଡ଼କୁ ସୂଚାନ୍ତୁ ଏବଂ ଫାଇଲ୍ ନ ଖୋଲିବାକୁ କିମ୍ବା ତା'ର ବିଷୟବସ୍ତୁ ନ ଦେଖାଇବାକୁ କୁହନ୍ତୁ।
 2. କାର୍ଡ୍‌ରେ **ଏହି କମ୍ପ୍ୟୁଟରରେ ସମୀକ୍ଷା କରନ୍ତୁ** କ୍ଲିକ୍ କରନ୍ତୁ। କ୍ଲାଏଣ୍ଟ୍ କେବଳ ଟେକ୍ସଟ୍ ଦେଖାଇଲେ, ଅନୁରୋଧର ଚିହ୍ନଟକାରୀ ସହ `vaultcenter_review` କୁ ଡାକିବାକୁ କୁହନ୍ତୁ କିମ୍ବା **ସ୍ଥାନୀୟ ଭଣ୍ଡାର → AI ଅନୁରୋଧ → ଗୋଷ୍ଠୀ ସମୀକ୍ଷା କରନ୍ତୁ** ଖୋଲନ୍ତୁ। ନେଟିଭ୍ ୱିଣ୍ଡୋରେ ଭଣ୍ଡାର ଅନଲକ୍ କରନ୍ତୁ। ହାଇଲାଇଟ୍ ହୋଇଥିବା ପ୍ରକଳ୍ପ ଓ ଅନ୍ତର୍ଭୁକ୍ତ ଅନ୍ୟ ଅନୁରୋଧ ଯାଞ୍ଚ କରନ୍ତୁ।
@@ -78,8 +78,8 @@ Claude Desktop ଭଳି ଯେଉଁ କ୍ଲାଏଣ୍ଟ୍‌ର ଭର�
 - [ସ୍ଥାନୀୟ ପ୍ଲଗଇନ୍](https://developers.openai.com/plugins/deploy/desktop-only) ସମର୍ଥନ ଥିବା **ChatGPT Desktop ଓ Codex** ସଂସ୍କରଣ ପୃଷ୍ଠାର `vaultcenter-widget` ପ୍ୟାକେଜ୍ ବ୍ୟବହାର କରନ୍ତି, ଯାହା MCP App କୁ ଏକ ପ୍ଲଗଇନ୍ ଭାବରେ ଆଣେ। ଏହା ପ୍ରତ୍ୟେକ ଅନୁରୋଧରେ Zenity ଦ୍ୱାରା ପ୍ରକଳ୍ପ ମାଗେ। ପ୍ରଥମେ `~/.config/vaultcenter/projects.json` ରେ `0600` ଅନୁମତି ସହ ମ୍ୟାପ୍ ତିଆରି କରନ୍ତୁ ଏବଂ ପ୍ୟାକେଜ୍‌କୁ `SHA256SUMS` ଦ୍ୱାରା ଯାଞ୍ଚ କରନ୍ତୁ।
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

@@ -24,7 +24,7 @@ VaultCenter yana adana sirran ci gaba a kwamfutarka, an ɓoye su da keyring na t
 </figure>
 </div>
 
-<span class="vc-status">Sigar 0.7.1 · Linux x86-64 · lasisin MIT</span>
+<span class="vc-status">Sigar 0.7.2 · Linux x86-64 · lasisin MIT</span>
 
 ## Abin da za ka iya yi {#o-que-da-para-fazer}
 

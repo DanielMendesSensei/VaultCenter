@@ -24,7 +24,7 @@ VaultCenter ನಿಮ್ಮ ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಡೆ
 </figure>
 </div>
 
-<span class="vc-status">ಆವೃತ್ತಿ 0.7.1 · Linux x86-64 · MIT ಪರವಾನಗಿ</span>
+<span class="vc-status">ಆವೃತ್ತಿ 0.7.2 · Linux x86-64 · MIT ಪರವಾನಗಿ</span>
 
 ## ನೀವು ಏನು ಮಾಡಬಹುದು {#o-que-da-para-fazer}
 

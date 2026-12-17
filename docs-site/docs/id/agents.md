@@ -78,8 +78,8 @@ Kartu memakai warna, font, dan ikon aplikasi serta mengikuti tema terang atau ge
 - **ChatGPT Desktop dan Codex** dengan dukungan [plugin lokal](https://developers.openai.com/plugins/deploy/desktop-only) memakai paket `vaultcenter-widget` dari halaman rilis, yang membawa MCP App sebagai plugin. Plugin meminta proyek lewat Zenity pada setiap permintaan. Buat dulu peta di `~/.config/vaultcenter/projects.json` dengan izin `0600` dan periksa paketnya lewat `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.1-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.1"
+tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
