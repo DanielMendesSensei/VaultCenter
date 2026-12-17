@@ -40,26 +40,26 @@ Fichier nyonso oyo okitisi esengeli komonana na `OK`. Motuya ya botali elakisi e
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian mpe Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Paki mobimba (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Talá soki `~/.local/bin` ezali na `PATH`. Desktop efungwami na `vaultcenter-desktop`.
 
-Bongolá `0.7.2` na version oyo okitisi. Nsima ya kotia, fungolá VaultCenter na menu ya baapp mpe landá [mikano ya liboso](quickstart.md).
+Bongolá `0.7.3` na version oyo okitisi. Nsima ya kotia, fungolá VaultCenter na menu ya baapp mpe landá [mikano ya liboso](quickstart.md).
 
 !!! note "CLI na ba paki RPM mpe DEB"
     Ba paki ya système etiaka CLI na `/usr/lib/vaultcenter/bin`, libanda ya `PATH`. Mpo na kosalela `vaultcenter` na terminal, salá lien na folda na yo moko:

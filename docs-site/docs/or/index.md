@@ -24,7 +24,7 @@ VaultCenter ଆପଣଙ୍କ କମ୍ପ୍ୟୁଟରରେ ଡେଭେଲ
 </figure>
 </div>
 
-<span class="vc-status">ସଂସ୍କରଣ 0.7.2 · Linux x86-64 · MIT ଲାଇସେନ୍ସ</span>
+<span class="vc-status">ସଂସ୍କରଣ 0.7.3 · Linux x86-64 · MIT ଲାଇସେନ୍ସ</span>
 
 ## ଆପଣ କ'ଣ କରିପାରିବେ {#o-que-da-para-fazer}
 

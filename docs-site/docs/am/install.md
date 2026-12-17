@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian እና Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "ሙሉ ጥቅል (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` በ`PATH` ውስጥ መሆኑን ያረጋግጡ። ዴስክቶፑ በ`vaultcenter-desktop` ይከፈታል።
 
-`0.7.2` ን ባወረዱት ስሪት ይተኩ። ከጫኑ በኋላ VaultCenter ን ከመተግበሪያዎች ምናሌ ይክፈቱና [የመጀመሪያ እርምጃዎችን](quickstart.md) ይከተሉ።
+`0.7.3` ን ባወረዱት ስሪት ይተኩ። ከጫኑ በኋላ VaultCenter ን ከመተግበሪያዎች ምናሌ ይክፈቱና [የመጀመሪያ እርምጃዎችን](quickstart.md) ይከተሉ።
 
 !!! note "በRPM እና DEB ጥቅሎች ውስጥ CLI"
     የስርዓቱ ጥቅሎች CLI ን ከ`PATH` ውጭ በ`/usr/lib/vaultcenter/bin` ውስጥ ያስቀምጣሉ። በተርሚናል ውስጥ `vaultcenter` ን ለመጠቀም በግል አቃፊዎ ውስጥ አገናኝ ይፍጠሩ፦

@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian, Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "పూర్తి ప్యాకేజీ (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` `PATH` లో ఉందో తనిఖీ చేయండి. డెస్క్‌టాప్ `vaultcenter-desktop` తో తెరుచుకుంటుంది.
 
-`0.7.2` ను మీరు డౌన్‌లోడ్ చేసిన వెర్షన్‌తో మార్చండి. ఇన్‌స్టాల్ చేసిన తర్వాత, అప్లికేషన్ మెనూ నుంచి VaultCenter ను తెరిచి [ప్రారంభ దశలు](quickstart.md) అనుసరించండి.
+`0.7.3` ను మీరు డౌన్‌లోడ్ చేసిన వెర్షన్‌తో మార్చండి. ఇన్‌స్టాల్ చేసిన తర్వాత, అప్లికేషన్ మెనూ నుంచి VaultCenter ను తెరిచి [ప్రారంభ దశలు](quickstart.md) అనుసరించండి.
 
 !!! note "RPM, DEB ప్యాకేజీల్లో CLI"
     సిస్టమ్ ప్యాకేజీలు CLI ని `PATH` బయట `/usr/lib/vaultcenter/bin` లో ఉంచుతాయి. టెర్మినల్‌లో `vaultcenter` వాడటానికి, మీ వ్యక్తిగత ఫోల్డర్‌లో లింక్ సృష్టించండి:

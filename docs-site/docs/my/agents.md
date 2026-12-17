@@ -78,8 +78,8 @@ client သည် identifier၊ အခြေအနေနှင့် သက်တ
 - [စက်တွင်း plugin များ](https://developers.openai.com/plugins/deploy/desktop-only) ကို ပံ့ပိုးသော **ChatGPT Desktop နှင့် Codex** သည် ဗားရှင်းများစာမျက်နှာမှ `vaultcenter-widget` ပက်ကေ့ဂျ်ကို သုံးပြီး ၎င်းသည် MCP App ကို plugin အဖြစ် ယူဆောင်လာသည်။ တောင်းဆိုမှုတိုင်းတွင် Zenity ဖြင့် ပရောဂျက်ကို မေးသည်။ `~/.config/vaultcenter/projects.json` ထဲတွင် `0600` ခွင့်ပြုချက်ဖြင့် မြေပုံကို အရင်ဖန်တီးပြီး `SHA256SUMS` ဖြင့် ပက်ကေ့ဂျ်ကို စစ်ပါ။
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

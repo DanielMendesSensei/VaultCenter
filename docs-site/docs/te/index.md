@@ -24,7 +24,7 @@ VaultCenter మీ డెవలప్‌మెంట్ రహస్యాలన
 </figure>
 </div>
 
-<span class="vc-status">వెర్షన్ 0.7.2 · Linux x86-64 · MIT లైసెన్స్</span>
+<span class="vc-status">వెర్షన్ 0.7.3 · Linux x86-64 · MIT లైసెన్స్</span>
 
 ## మీరు ఏం చేయవచ్చు {#o-que-da-para-fazer}
 

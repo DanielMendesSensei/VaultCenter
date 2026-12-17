@@ -78,8 +78,8 @@ title: الوكلاء وMCP
 - **ChatGPT Desktop وCodex** مع دعم [الإضافات المحلية](https://developers.openai.com/plugins/deploy/desktop-only) بيستخدموا حزمة `vaultcenter-widget` من صفحة الإصدارات، اللي بتجيب MCP App كإضافة. هي بتسأل عن المشروع عبر Zenity مع كل طلب. أنشئ أولاً الخريطة بـ`~/.config/vaultcenter/projects.json` بصلاحية `0600` وتحقق من الحزمة عبر `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

@@ -1,6 +1,15 @@
 # Àwọn ẹ̀yà
 
-VaultCenter ń tẹ̀lé ìṣètò ẹ̀yà onítumọ̀ (semantic versioning). Àwọn àpò ẹ̀yà kọ̀ọ̀kan tí a tẹ̀ jáde wà ní [ojú ìwé àwọn ẹ̀yà GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pẹ̀lú fáìlì `SHA256SUMS`. 0.7.2 jáde ní 17/12/2026, 0.7.1 sì jáde ní 16/12/2026; àwọn ẹ̀yà yòókù tí ó wà nísàlẹ̀ jáde ní 15/12/2026.
+VaultCenter ń tẹ̀lé ìṣètò ẹ̀yà onítumọ̀ (semantic versioning). Àwọn àpò ẹ̀yà kọ̀ọ̀kan tí a tẹ̀ jáde wà ní [ojú ìwé àwọn ẹ̀yà GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pẹ̀lú fáìlì `SHA256SUMS`. 0.7.3 àti 0.7.2 jáde ní 17/12/2026, 0.7.1 sì jáde ní 16/12/2026; àwọn ẹ̀yà yòókù tí ó wà nísàlẹ̀ jáde ní 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Àyẹ̀wò àwọn ìfiránṣẹ́ ohun èlò náà.
+
+- A ti ṣàyẹ̀wò àwọn ìfiránṣẹ́ ojú ìwé ohun èlò ní èdè 20. Àwọn ọ̀rọ̀ kan ní ìtumọ̀ tí kò tọ́, àwọn gbólóhùn kan sọ òdìkejì ẹ̀dà àkọ́kọ́, àwọn apá kan sì wà ní èdè àjùmọ̀lò tó súnmọ́ ọn dípò èdè àdúgbò náà.
+- Àwọn ojú ìwé ìwé yìí ti ń tẹ̀lé àwọn àkọlé tuntun ní èdè 16.
+
+Àwọn olùsọ èdè abínibí kò tíì ṣàyẹ̀wò àwọn ìtumọ̀ náà.
 
 ## 0.7.2 {#0-7-2}
 

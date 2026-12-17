@@ -1,6 +1,15 @@
 # Versi
 
-VaultCenter ngetutake versi semantik. Paket saben versi sing diterbitake ana ing [kaca versi GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), nganggo file `SHA256SUMS`. Versi 0.7.2 metu tanggal 17/12/2026 lan versi 0.7.1 tanggal 16/12/2026; versi liyane ing ngisor iki metu tanggal 15/12/2026.
+VaultCenter ngetutake versi semantik. Paket saben versi sing diterbitake ana ing [kaca versi GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), nganggo file `SHA256SUMS`. Versi 0.7.3 lan 0.7.2 metu tanggal 17/12/2026 lan versi 0.7.1 tanggal 16/12/2026; versi liyane ing ngisor iki metu tanggal 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Tinjauan pesen app.
+
+- Pesen antarmuka ditinjau ing 20 basa. Ana tembung sing tegese salah, ukara sing surasane walikan karo asline, lan perangan sing ditulis nganggo basa baku tetanggan tinimbang ragam basa kasebut.
+- Kaca-kaca dokumentasi iki saiki ngetutake label anyar ing 16 basa.
+
+Terjemahan durung dipriksa dening penutur asli.
 
 ## 0.7.2 {#0-7-2}
 

@@ -1,6 +1,15 @@
 # Matoleo
 
-VaultCenter hufuata uwekaji wa matoleo wa kisemantiki. Vifurushi vya kila toleo lililochapishwa viko kwenye [ukurasa wa matoleo wa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pamoja na faili ya `SHA256SUMS`. Toleo la 0.7.2 lilitoka tarehe 17/12/2026 na toleo la 0.7.1 tarehe 16/12/2026; matoleo mengine yaliyo hapa chini yalitoka tarehe 15/12/2026.
+VaultCenter hufuata uwekaji wa matoleo wa kisemantiki. Vifurushi vya kila toleo lililochapishwa viko kwenye [ukurasa wa matoleo wa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), pamoja na faili ya `SHA256SUMS`. Matoleo ya 0.7.3 na 0.7.2 yalitoka tarehe 17/12/2026 na toleo la 0.7.1 tarehe 16/12/2026; matoleo mengine yaliyo hapa chini yalitoka tarehe 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Ukaguzi wa jumbe za programu.
+
+- Jumbe za kiolesura zimekaguliwa katika lugha 20. Kulikuwa na maneno yenye maana tofauti, sentensi zilizosema kinyume cha asili, na sehemu zilizoandikwa kwa lugha sanifu jirani badala ya lahaja husika.
+- Kurasa za nyaraka hizi sasa zinafuata lebo mpya katika lugha 16.
+
+Tafsiri bado hazijakaguliwa na wazungumzaji asilia.
 
 ## 0.7.2 {#0-7-2}
 

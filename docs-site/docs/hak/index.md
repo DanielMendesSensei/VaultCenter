@@ -24,7 +24,7 @@ VaultCenter 將開發用个機密值加密儲存在你个電腦頂背，加密�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 授權條款</span>
+<span class="vc-status">版本 0.7.3 · Linux x86-64 · MIT 授權條款</span>
 
 ## 做得做麼个 {#o-que-da-para-fazer}
 

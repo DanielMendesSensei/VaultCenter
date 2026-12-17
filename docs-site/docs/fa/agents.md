@@ -78,8 +78,8 @@ title: عامل‌ها و MCP
 - **ChatGPT Desktop و Codex** با پشتیبانی از [افزونه‌های محلی](https://developers.openai.com/plugins/deploy/desktop-only) از بستهٔ `vaultcenter-widget` در صفحهٔ نسخه‌ها استفاده می‌کنند که MCP App را به‌صورت افزونه می‌آورد. این بسته در هر درخواست پروژه را از Zenity می‌پرسد. ابتدا نقشه را در `~/.config/vaultcenter/projects.json` با مجوز `0600` بسازید و بسته را با `SHA256SUMS` بررسی کنید.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

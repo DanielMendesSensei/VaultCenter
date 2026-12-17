@@ -78,8 +78,8 @@ Ginagamit ng card ang mga kulay, font at icon ng application at sumusunod sa mal
 - Ang **ChatGPT Desktop at Codex** na may suporta sa [mga lokal na plugin](https://developers.openai.com/plugins/deploy/desktop-only) ay gumagamit ng package na `vaultcenter-widget` mula sa pahina ng mga release, na may dalang MCP App bilang plugin. Hinihingi nito ang proyekto sa pamamagitan ng Zenity sa bawat kahilingan. Gawin muna ang mapa sa `~/.config/vaultcenter/projects.json` na may pahintulot na `0600` at suriin ang package gamit ang `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

@@ -24,7 +24,7 @@ VaultCenter huhifadhi siri za uundaji wa programu kwenye kompyuta yako, zikiwa z
 </figure>
 </div>
 
-<span class="vc-status">Toleo 0.7.2 · Linux x86-64 · leseni ya MIT</span>
+<span class="vc-status">Toleo 0.7.3 · Linux x86-64 · leseni ya MIT</span>
 
 ## Unachoweza kufanya {#o-que-da-para-fazer}
 

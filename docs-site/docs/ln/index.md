@@ -24,7 +24,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, chiffré na lisungi 
 </figure>
 </div>
 
-<span class="vc-status">Version 0.7.2 · Linux x86-64 · lisansi MIT</span>
+<span class="vc-status">Version 0.7.3 · Linux x86-64 · lisansi MIT</span>
 
 ## Biloko oyo okoki kosala {#o-que-da-para-fazer}
 

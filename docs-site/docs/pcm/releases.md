@@ -1,6 +1,15 @@
 # Versions
 
-VaultCenter dey follow semantic versioning. Di packages of each version wey dem publish dey for di [releases page for GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), with di `SHA256SUMS` file. Version 0.7.2 come out on 17/12/2026 and version 0.7.1 on 16/12/2026; di other versions below come out on 15/12/2026.
+VaultCenter dey follow semantic versioning. Di packages of each version wey dem publish dey for di [releases page for GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), with di `SHA256SUMS` file. Versions 0.7.3 and 0.7.2 come out on 17/12/2026 and version 0.7.1 on 16/12/2026; di other versions below come out on 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Review of di app messages.
+
+- We don review di interface messages for 20 languages. Some words get wrong meaning, some sentences dey talk di opposite of di original, and some parts dem write for di standard language wey dey near am instead of di local variety.
+- Di pages of dis documentation now match di new labels for 16 languages.
+
+Native speakers never review di translations.
 
 ## 0.7.2 {#0-7-2}
 

@@ -24,7 +24,7 @@ VaultCenter သည် ဆော့ဖ်ဝဲ ဖွံ့ဖြိုးရေ
 </figure>
 </div>
 
-<span class="vc-status">ဗားရှင်း 0.7.2 · Linux x86-64 · MIT လိုင်စင်</span>
+<span class="vc-status">ဗားရှင်း 0.7.3 · Linux x86-64 · MIT လိုင်စင်</span>
 
 ## လုပ်ဆောင်နိုင်သည့် အရာများ {#o-que-da-para-fazer}
 

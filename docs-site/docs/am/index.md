@@ -24,7 +24,7 @@ VaultCenter የልማት ሚስጥሮችን በኮምፒውተርዎ ላይ በ�
 </figure>
 </div>
 
-<span class="vc-status">ስሪት 0.7.2 · Linux x86-64 · የMIT ፈቃድ</span>
+<span class="vc-status">ስሪት 0.7.3 · Linux x86-64 · የMIT ፈቃድ</span>
 
 ## ምን ማድረግ ይችላሉ {#o-que-da-para-fazer}
 

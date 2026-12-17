@@ -40,26 +40,26 @@ Kowane fayil da aka sauke dole ya bayyana da `OK`. Jimlar tana tabbatar da cewa 
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian da Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Cikakken fakiti (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Tabbatar `~/.local/bin` yana cikin `PATH`. Tebur yana buɗewa da `vaultcenter-desktop`.
 
-Maye gurbin `0.7.2` da sigar da ka sauke. Bayan shigarwa, buɗe VaultCenter daga menu na manhajoji ka bi [matakan farko](quickstart.md).
+Maye gurbin `0.7.3` da sigar da ka sauke. Bayan shigarwa, buɗe VaultCenter daga menu na manhajoji ka bi [matakan farko](quickstart.md).
 
 !!! note "CLI a fakitin RPM da DEB"
     Fakitin tsarin suna sanya CLI a `/usr/lib/vaultcenter/bin`, wajen `PATH`. Don amfani da `vaultcenter` a tasha, ƙirƙiri hanyar haɗi a babban fayil ɗinka na kai:

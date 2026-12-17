@@ -24,7 +24,7 @@ VaultCenter आपके डेवलपमेंट सीक्रेट आ�
 </figure>
 </div>
 
-<span class="vc-status">संस्करण 0.7.2 · Linux x86-64 · MIT लाइसेंस</span>
+<span class="vc-status">संस्करण 0.7.3 · Linux x86-64 · MIT लाइसेंस</span>
 
 ## आप क्या कर सकते हैं {#o-que-da-para-fazer}
 

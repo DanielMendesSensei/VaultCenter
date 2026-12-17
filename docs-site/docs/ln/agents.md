@@ -78,8 +78,8 @@ Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele t
 - **ChatGPT Desktop mpe Codex** na lisungi ya [ba plugin ya local](https://developers.openai.com/plugins/deploy/desktop-only) esalelaka paki `vaultcenter-widget` ya lokasa ya ba version, oyo ememaka MCP App lokola plugin. Esɛngaka mosala na Zenity na masɛngi nyonso. Salá liboso mwango na `~/.config/vaultcenter/projects.json` na ndingisa `0600` mpe talá paki na `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

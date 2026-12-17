@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian 및 Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "전체 패키지 (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin`이 `PATH`에 있는지 확인하세요. 데스크톱 앱은 `vaultcenter-desktop`으로 실행합니다.
 
-`0.7.2`은 받은 버전으로 바꾸세요. 설치한 뒤에는 애플리케이션 메뉴에서 VaultCenter를 열고 [시작하기](quickstart.md)를 따라 하세요.
+`0.7.3`은 받은 버전으로 바꾸세요. 설치한 뒤에는 애플리케이션 메뉴에서 VaultCenter를 열고 [시작하기](quickstart.md)를 따라 하세요.
 
 !!! note "RPM과 DEB 패키지의 CLI"
     시스템 패키지는 CLI를 `PATH` 밖인 `/usr/lib/vaultcenter/bin`에 둡니다. 터미널에서 `vaultcenter`를 쓰려면 홈 폴더에 링크를 만드세요.

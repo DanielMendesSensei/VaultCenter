@@ -78,8 +78,8 @@ Di card dey use di colours, di font and di icons of di application and e dey fol
 - **ChatGPT Desktop and Codex** wey support [local plugins](https://developers.openai.com/plugins/deploy/desktop-only) dey use di `vaultcenter-widget` package from di releases page, wey carry di MCP App as plugin. E dey ask for di project through Zenity for each request. First create di map for `~/.config/vaultcenter/projects.json` with `0600` permission and check di package with `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

@@ -24,7 +24,7 @@ VaultCenter உங்கள் மேம்பாட்டு ரகசியங
 </figure>
 </div>
 
-<span class="vc-status">பதிப்பு 0.7.2 · Linux x86-64 · MIT உரிமம்</span>
+<span class="vc-status">பதிப்பு 0.7.3 · Linux x86-64 · MIT உரிமம்</span>
 
 ## நீங்கள் என்ன செய்யலாம் {#o-que-da-para-fazer}
 

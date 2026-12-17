@@ -1,6 +1,15 @@
 # Ba version
 
-VaultCenter elandaka versionnement sémantique. Ba paki ya version nyonso ebimisami ezali na [lokasa ya ba version ya GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), na fichier `SHA256SUMS`. Version 0.7.2 ebimaki na 17/12/2026 mpe version 0.7.1 na 16/12/2026; ba version mosusu ya nsima ebimaki na 15/12/2026.
+VaultCenter elandaka versionnement sémantique. Ba paki ya version nyonso ebimisami ezali na [lokasa ya ba version ya GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), na fichier `SHA256SUMS`. Ba version 0.7.3 mpe 0.7.2 ebimaki na 17/12/2026 mpe version 0.7.1 na 16/12/2026; ba version mosusu ya nsima ebimaki na 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Botali lisusu ya makomi ya app.
+
+- Makomi ya interface etalami lisusu na minɔkɔ 20. Ezalaki na maloba ya ndimbola mosusu, ba phrase oyo elobaki likambo ya kokesana na makomi ya ebandeli, mpe biteni oyo ekomamaki na lokota ya standard oyo ezali pembeni na esika ya ndenge ya lokota yango.
+- Nkasa ya mikanda oyo elandi sikoyo ba étiquette ya sika na minɔkɔ 16.
+
+Bato oyo balobaka minɔkɔ yango bátalaki naino mibongoli te.
 
 ## 0.7.2 {#0-7-2}
 

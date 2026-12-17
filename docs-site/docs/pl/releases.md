@@ -1,6 +1,15 @@
 # Wersje
 
-VaultCenter stosuje wersjonowanie semantyczne. Pakiety każdej opublikowanej wersji są na [stronie wydań GitHuba](https://github.com/DanielMendesSensei/VaultCenter/releases), razem z plikiem `SHA256SUMS`. Wersja 0.7.2 ukazała się 17.12.2026, wersja 0.7.1 dzień wcześniej (16.12.2026), a pozostałe wersje poniżej 15.12.2026.
+VaultCenter stosuje wersjonowanie semantyczne. Pakiety każdej opublikowanej wersji są na [stronie wydań GitHuba](https://github.com/DanielMendesSensei/VaultCenter/releases), razem z plikiem `SHA256SUMS`. Wersje 0.7.3 i 0.7.2 ukazały się 17.12.2026, wersja 0.7.1 dzień wcześniej (16.12.2026), a pozostałe wersje poniżej 15.12.2026.
+
+## 0.7.3 {#0-7-3}
+
+Przegląd komunikatów aplikacji.
+
+- Komunikaty interfejsu zostały przejrzane w 20 językach. Niektóre słowa miały inne znaczenie, niektóre zdania mówiły coś odwrotnego niż oryginał, a niektóre fragmenty napisano w sąsiednim języku standardowym zamiast w danej odmianie języka.
+- Strony tej dokumentacji odpowiadają nowym etykietom w 16 językach.
+
+Tłumaczenia nie zostały jeszcze sprawdzone przez rodzimych użytkowników języka.
 
 ## 0.7.2 {#0-7-2}
 

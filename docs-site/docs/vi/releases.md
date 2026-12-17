@@ -1,6 +1,15 @@
 # Phiên bản
 
-VaultCenter tuân theo quy tắc đánh số phiên bản ngữ nghĩa. Các gói của từng phiên bản đã phát hành nằm ở [trang phiên bản của GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), kèm tập tin `SHA256SUMS`. Bản 0.7.2 ra mắt ngày 17/12/2026 và bản 0.7.1 ra mắt ngày 16/12/2026; các phiên bản còn lại bên dưới ra mắt ngày 15/12/2026.
+VaultCenter tuân theo quy tắc đánh số phiên bản ngữ nghĩa. Các gói của từng phiên bản đã phát hành nằm ở [trang phiên bản của GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), kèm tập tin `SHA256SUMS`. Bản 0.7.3 và 0.7.2 ra mắt ngày 17/12/2026 và bản 0.7.1 ra mắt ngày 16/12/2026; các phiên bản còn lại bên dưới ra mắt ngày 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Rà soát các thông báo của ứng dụng.
+
+- Các thông báo của giao diện đã được rà soát ở 20 ngôn ngữ. Có những từ mang nghĩa khác, những câu nói ngược với bản gốc và những đoạn viết bằng ngôn ngữ chuẩn lân cận thay vì biến thể của ngôn ngữ đó.
+- Các trang của tài liệu này đã theo các nhãn mới ở 16 ngôn ngữ.
+
+Các bản dịch chưa được người bản ngữ xem lại.
 
 ## 0.7.2 {#0-7-2}
 

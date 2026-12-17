@@ -24,7 +24,7 @@ VaultCenter تہاڈے کمپیوٹر اُتے ڈویلپمنٹ دے راز سا
 </figure>
 </div>
 
-<span class="vc-status">ورجن 0.7.2 · Linux x86-64 · MIT لائسنس</span>
+<span class="vc-status">ورجن 0.7.3 · Linux x86-64 · MIT لائسنس</span>
 
 ## کی کیتا جا سکدا اے {#o-que-da-para-fazer}
 
