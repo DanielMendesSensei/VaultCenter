@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian နှင့် Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "ပက်ကေ့ဂျ်အပြည့်အစုံ (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` သည် `PATH` ထဲတွင် ရှိမရှိ စစ်ပါ။ ဒက်စ်တော့ပ်ကို `vaultcenter-desktop` ဖြင့် ဖွင့်သည်။
 
-`0.7.2` ကို သင်ဒေါင်းလုဒ်လုပ်ခဲ့သော ဗားရှင်းဖြင့် အစားထိုးပါ။ ထည့်သွင်းပြီးနောက် အက်ပ်မီနူးမှ VaultCenter ကိုဖွင့်ပြီး [စတင်အသုံးပြုရန်](quickstart.md) အဆင့်များကို လိုက်နာပါ။
+`0.7.3` ကို သင်ဒေါင်းလုဒ်လုပ်ခဲ့သော ဗားရှင်းဖြင့် အစားထိုးပါ။ ထည့်သွင်းပြီးနောက် အက်ပ်မီနူးမှ VaultCenter ကိုဖွင့်ပြီး [စတင်အသုံးပြုရန်](quickstart.md) အဆင့်များကို လိုက်နာပါ။
 
 !!! note "RPM နှင့် DEB ပက်ကေ့ဂျ်များရှိ CLI"
     စနစ်ပက်ကေ့ဂျ်များသည် CLI ကို `PATH` အပြင်ဘက်ရှိ `/usr/lib/vaultcenter/bin` ထဲတွင် ထားသည်။ တာမီနယ်တွင် `vaultcenter` ကို သုံးလိုလျှင် သင့်ကိုယ်ပိုင်ဖိုလ်ဒါထဲတွင် link တစ်ခု ဖန်တီးပါ။

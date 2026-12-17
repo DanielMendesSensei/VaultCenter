@@ -78,8 +78,8 @@ title: 智能体搭 MCP
 - 支持 [本机插件](https://developers.openai.com/plugins/deploy/desktop-only) 个 **ChatGPT Desktop 搭 Codex**，用版本页里个 `vaultcenter-widget` 包，里头带着作为插件个 MCP App。每趟请求，伊都会通过 Zenity 问侬要用阿里个项目。先勒 `~/.config/vaultcenter/projects.json` 里创建映射，权限设成 `0600`，再用 `SHA256SUMS` 核对安装包。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

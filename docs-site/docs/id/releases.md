@@ -1,6 +1,15 @@
 # Rilis
 
-VaultCenter mengikuti penomoran versi semantik. Paket setiap versi yang dirilis ada di [halaman rilis GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), dengan berkas `SHA256SUMS`. Versi 0.7.2 dirilis pada 17/12/2026 dan versi 0.7.1 pada 16/12/2026; versi lain di bawah dirilis pada 15/12/2026.
+VaultCenter mengikuti penomoran versi semantik. Paket setiap versi yang dirilis ada di [halaman rilis GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), dengan berkas `SHA256SUMS`. Versi 0.7.3 dan 0.7.2 dirilis pada 17/12/2026 dan versi 0.7.1 pada 16/12/2026; versi lain di bawah dirilis pada 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Peninjauan pesan aplikasi.
+
+- Pesan antarmuka ditinjau dalam 20 bahasa. Ada kata dengan arti lain, kalimat yang menyatakan kebalikan dari aslinya, dan bagian yang ditulis dalam bahasa baku tetangga, bukan dalam ragam setempat.
+- Halaman dokumentasi ini kini selaras dengan label baru dalam 16 bahasa.
+
+Terjemahan ini belum ditinjau oleh penutur asli.
 
 ## 0.7.2 {#0-7-2}
 

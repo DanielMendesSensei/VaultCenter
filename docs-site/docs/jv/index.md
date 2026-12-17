@@ -24,7 +24,7 @@ VaultCenter nyimpen rahasia pangembangan ing komputer sampeyan, dienkripsi ngang
 </figure>
 </div>
 
-<span class="vc-status">Versi 0.7.2 · Linux x86-64 · lisensi MIT</span>
+<span class="vc-status">Versi 0.7.3 · Linux x86-64 · lisensi MIT</span>
 
 ## Apa sing bisa ditindakake {#o-que-da-para-fazer}
 

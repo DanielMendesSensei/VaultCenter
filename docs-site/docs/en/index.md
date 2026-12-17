@@ -24,7 +24,7 @@ VaultCenter keeps your development secrets on your computer, encrypted through t
 </figure>
 </div>
 
-<span class="vc-status">Version 0.7.2 · Linux x86-64 · MIT license</span>
+<span class="vc-status">Version 0.7.3 · Linux x86-64 · MIT license</span>
 
 ## What you can do {#o-que-da-para-fazer}
 

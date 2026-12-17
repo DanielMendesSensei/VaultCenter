@@ -40,26 +40,26 @@ Kila faili iliyopakuliwa lazima ionekane na `OK`. Jumla inathibitisha kwamba nak
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian na Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Kifurushi kamili (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Hakikisha `~/.local/bin` iko kwenye `PATH`. Desktop inafunguliwa kwa `vaultcenter-desktop`.
 
-Badilisha `0.7.2` kwa toleo ulilopakua. Baada ya kusakinisha, fungua VaultCenter kutoka kwenye menyu ya programu na ufuate [hatua za kwanza](quickstart.md).
+Badilisha `0.7.3` kwa toleo ulilopakua. Baada ya kusakinisha, fungua VaultCenter kutoka kwenye menyu ya programu na ufuate [hatua za kwanza](quickstart.md).
 
 !!! note "CLI kwenye vifurushi vya RPM na DEB"
     Vifurushi vya mfumo huweka CLI kwenye `/usr/lib/vaultcenter/bin`, nje ya `PATH`. Ili kutumia `vaultcenter` kwenye terminali, tengeneza kiungo kwenye folda yako ya nyumbani:

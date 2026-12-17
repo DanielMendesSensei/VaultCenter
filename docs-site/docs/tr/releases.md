@@ -1,6 +1,15 @@
 # Sürümler
 
-VaultCenter anlamsal sürümleme kullanır. Yayımlanan her sürümün paketleri, `SHA256SUMS` dosyasıyla birlikte [GitHub sürümler sayfasındadır](https://github.com/DanielMendesSensei/VaultCenter/releases). 0.7.2, 17/12/2026'da, 0.7.1 ise 16/12/2026'da çıktı; aşağıdaki diğer sürümler 15/12/2026'da çıktı.
+VaultCenter anlamsal sürümleme kullanır. Yayımlanan her sürümün paketleri, `SHA256SUMS` dosyasıyla birlikte [GitHub sürümler sayfasındadır](https://github.com/DanielMendesSensei/VaultCenter/releases). 0.7.3 ve 0.7.2, 17/12/2026'da, 0.7.1 ise 16/12/2026'da çıktı; aşağıdaki diğer sürümler 15/12/2026'da çıktı.
+
+## 0.7.3 {#0-7-3}
+
+Uygulama mesajlarının gözden geçirilmesi.
+
+- Arayüz mesajları 20 dilde gözden geçirildi. Başka anlamda kelimeler, orijinalin tersini söyleyen cümleler ve ilgili dil çeşidi yerine komşu standart dilde yazılmış bölümler vardı.
+- Bu belgelerin sayfaları 16 dilde yeni etiketlere uyarlandı.
+
+Çeviriler henüz ana dili konuşan kişiler tarafından incelenmedi.
 
 ## 0.7.2 {#0-7-2}
 

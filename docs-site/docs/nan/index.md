@@ -24,7 +24,7 @@ VaultCenter 共開發用的祕密資料囥佇你的電腦，用系統鑰匙圈�
 </figure>
 </div>
 
-<span class="vc-status">版本 0.7.2 · Linux x86-64 · MIT 授權</span>
+<span class="vc-status">版本 0.7.3 · Linux x86-64 · MIT 授權</span>
 
 ## 會當做啥物 {#o-que-da-para-fazer}
 

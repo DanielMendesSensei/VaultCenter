@@ -1,6 +1,15 @@
 # Mga release
 
-Sumusunod ang VaultCenter sa semantic versioning. Nasa [pahina ng mga release sa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases) ang mga package ng bawat nailathalang bersyon, kasama ang file na `SHA256SUMS`. Lumabas ang 0.7.2 noong 17/12/2026 at ang 0.7.1 noong 16/12/2026; lumabas ang iba pang bersyon sa ibaba noong 15/12/2026.
+Sumusunod ang VaultCenter sa semantic versioning. Nasa [pahina ng mga release sa GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases) ang mga package ng bawat nailathalang bersyon, kasama ang file na `SHA256SUMS`. Lumabas ang 0.7.3 at ang 0.7.2 noong 17/12/2026 at ang 0.7.1 noong 16/12/2026; lumabas ang iba pang bersyon sa ibaba noong 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Pagsusuri sa mga mensahe ng app.
+
+- Sinuri ang mga mensahe ng interface sa 20 wika. May mga salitang mali ang kahulugan, mga pangungusap na kabaligtaran ng sinasabi ng orihinal, at mga bahaging nakasulat sa kalapit na pamantayang wika sa halip na sa mismong barayti.
+- Sinusunod na ng mga pahina ng dokumentasyong ito ang mga bagong label sa 16 na wika.
+
+Hindi pa nasusuri ng mga katutubong nagsasalita ang mga salin.
 
 ## 0.7.2 {#0-7-2}
 

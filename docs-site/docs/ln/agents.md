@@ -6,7 +6,7 @@ title: Bajɛnti mpe MCP
 
 Serveur ezali kosolola [MCP na stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports). Yo otiaka espace, mosala, environnement mpe, soki esengeli, mosala moko kaka na configuration ya client. AI ekoki kosɛnga mbongwana na baliyanganisi. Ndimisi esalemaka na application. Tindá elembo ya kokɔta na lisolo te ata mbala moko.
 
-[Kobongola fungola](rotation.md) mpe [bisika ya STS](temporary-sessions.md) esɛngaka ndimisi ya local libanda ya MCP. Ajɛnti akoki kobongisa manaka, kobimisa session ya AWS to kozwa fungola ya mokambi te. Mosala oyo endimami liboso esalelaka kopi ya sikoyo na mbala oyo ekoya. Talá programɛ mpe ba dépendance na yango liboso ya kopesa nzela yango.
+[Kobongola fungola](rotation.md) mpe [bisika ya STS](temporary-sessions.md) esɛngaka ndimisi ya local libanda ya MCP. Ajɛnti akoki kobongisa manaka, kobimisa session ya AWS to kozwa fungola ya mokambi te. Mosala oyo endimami liboso esalelaka version ya sikoyo na mbala oyo ekoya. Talá programɛ mpe ba dépendance na yango liboso ya kopesa nzela yango.
 
 ## Salelá misala ebele ya local na configuration moko {#usar-varios-projetos-locais-com-uma-configuracao}
 
@@ -57,7 +57,7 @@ Client ezwaka identifiant, etat mpe ntango. Carte emonisi mpe motángo nsima ya 
 
 ## MCP App mpe botali ya lisanga {#widget-e-revisao-em-lote}
 
-Uta kopi 0.5.0, VaultCenter ezali na [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) na serveur ya local: carte ya botali oyo emonanaka kati ya lisolo. Na bakopi ya kala, ebengamaki widget. Ressource `ui://vaultcenter/review.html` esalelaka protocole MCP Apps mpe endimaka pont ya ba widget ya OpenAI, boye carte moko esalelami na Claude mpe Codex. Esalaka na serveur HTTP te, tunnel te mpe compte ya nuage te. Komonana etalelaka client mpe kopi: na terminal, masɛngi emonanaka lokola makomi. Configuration ya local na `stdio` esengeli kozala na komputɛr oyo ezali na kofre. Ekangisaka lisolo ya mosika na komputɛr te.
+Uta version 0.5.0, VaultCenter ezali na [MCP App](https://modelcontextprotocol.io/extensions/apps/overview) na serveur ya local: carte ya botali oyo emonanaka kati ya lisolo. Na ba version ya kala, ebengamaki widget. Ressource `ui://vaultcenter/review.html` esalelaka protocole MCP Apps mpe endimaka pont ya ba widget ya OpenAI, boye carte moko esalelami na Claude mpe Codex. Esalaka na serveur HTTP te, tunnel te mpe compte ya nuage te. Komonana etalelaka client mpe version: na terminal, masɛngi emonanaka lokola makomi. Configuration ya local na `stdio` esengeli kozala na komputɛr oyo ezali na kofre. Ekangisaka lisolo ya mosika na komputɛr te.
 
 Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele to ya molili ya client. Emonisi etat ya masɛngi, ntango mpe motángo endimami, bankombo ya ba variable, banzela to ntalo te ata mbala moko.
 
@@ -73,18 +73,18 @@ Carte esalelaka mbala, police mpe bilembo ya app mpe elandaka thème ya polele t
 
 ### Kotia na ba client ya local {#instalar-nos-clientes-locais}
 
-- **Codex mpe Claude Code** ekoki kosalela mwango na folda oyo elimbolami likolo. Bandisá lisusu processus ya MCP nsima ya kobongisa ba binaire. Mpo na kofungola ya otomatikɛ, tiá `vaultcenter` mpe `vaultcenter-desktop` ya kopi moko na folda moko ya motema.
+- **Codex mpe Claude Code** ekoki kosalela mwango na folda oyo elimbolami likolo. Bandisá lisusu processus ya MCP nsima ya kobongisa ba binaire. Mpo na kofungola ya otomatikɛ, tiá `vaultcenter` mpe `vaultcenter-desktop` ya version moko na folda moko ya motema.
 - **Claude Desktop** emonisi carte na configuration `mcpServers` mpe sélécteur ya Linux ya likolo. Na Linux, fichier ezali `~/.config/Claude/claude_desktop_config.json`. Ekoki kobomba bisekele ya baserveur mosusu, yango wana bongisá yo moko mpe tiká contenu na lisolo te. Soki client ebandisi lisusu boyokani, landá masɛngi ya liboso na VaultCenter moko.
-- **ChatGPT Desktop mpe Codex** na lisungi ya [ba plugin ya local](https://developers.openai.com/plugins/deploy/desktop-only) esalelaka paki `vaultcenter-widget` ya lokasa ya bakopi, oyo ememaka MCP App lokola plugin. Esɛngaka mosala na Zenity na masɛngi nyonso. Salá liboso mwango na `~/.config/vaultcenter/projects.json` na ndingisa `0600` mpe talá paki na `SHA256SUMS`.
+- **ChatGPT Desktop mpe Codex** na lisungi ya [ba plugin ya local](https://developers.openai.com/plugins/deploy/desktop-only) esalelaka paki `vaultcenter-widget` ya lokasa ya ba version, oyo ememaka MCP App lokola plugin. Esɛngaka mosala na Zenity na masɛngi nyonso. Salá liboso mwango na `~/.config/vaultcenter/projects.json` na ndingisa `0600` mpe talá paki na `SHA256SUMS`.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```
 
-Fungolá lisusu client mpe talá soki plugin esalaka. Soki serveur na folda ezali já, poná kaka moko na yango mpo na kotinda masɛngi nyonso. Paki ezali na ba binaire mpe bobongisi ya polele ya plugin. Batelá mwango na yo na esika ya moko libanda na yango. Tiá paki ya sika na kopi nyonso. Mpo na kosala paki uta na code, salá fichier mibale ya kosala na [motambwisi ya kosala](install.md#compilar) mpe salá `bash scripts/package-widget.sh` na folda ya sika, libanda ya dépôt.
+Fungolá lisusu client mpe talá soki plugin esalaka. Soki serveur na folda ezali já, poná kaka moko na yango mpo na kotinda masɛngi nyonso. Paki ezali na ba binaire mpe bobongisi ya polele ya plugin. Batelá mwango na yo na esika ya moko libanda na yango. Tiá paki ya sika na version nyonso. Mpo na kosala paki uta na code, salá fichier mibale ya kosala na [motambwisi ya kosala](install.md#compilar) mpe salá `bash scripts/package-widget.sh` na folda ya sika, libanda ya dépôt.
 
 ## Kokangisa mosala ya local {#conectar-um-projeto-local}
 
@@ -145,7 +145,7 @@ Tiá [CLI](cli.md), salá `vaultcenter demo` mbala moko mpe komisá serveur ya l
 }
 ```
 
-Sɛngá ajɛnti abenga `vaultcenter_status`. Démo ebandi na variable moko. Salá `vaultcenter -w demo save /demo/shared/openai --expected-version 1` na profil ya démo ya sika mpo na komeka kobongwana. Diagnostic oyo ekoya elakisi référence ya kala. `vaultcenter_run` ebongisi kopi ya lokuta. Bisaleli mitano ya liste ya ndimisi emonanaka kaka na bisika ya local to ya AWS.
+Sɛngá ajɛnti abenga `vaultcenter_status`. Démo ebandi na variable moko. Salá `vaultcenter -w demo save /demo/shared/openai --expected-version 1` na profil ya démo ya sika mpo na komeka kobongwana. Diagnostic oyo ekoya elakisi référence ya kala. `vaultcenter_run` ebongisi version ya lokuta. Bisaleli mitano ya liste ya ndimisi emonanaka kaka na bisika ya local to ya AWS.
 
 ## Bisaleli mosusu {#outras-ferramentas}
 
@@ -171,7 +171,7 @@ Na nsima, salelá ba argument moko na configuration ya serveur.
 ["-w", "equipe", "-p", "editor", "-e", "dev", "mcp", "--", "/opt/tools/editor", "check"]
 ```
 
-Na kosala nyonso, ntina etalaka kopi ya mosala, identité ya folda, fichier ya kosala mpe SHA-256 na yango, ba argument, ba variable mpe ntango. Ndimisi ezali mpo na miniti 60 na ebandeli. Pesá ntango ya 1 kino 1440 na `approve --ttl-minutes 15 -- ...`. Kokanga fenɛtɛlɛ elongoli ndingisa ekokaki te. Serveur etiaka kopi ntango ebandi. Soki baliyanganisi ebongwani, bandisá MCP lisusu mpe talá bandingisa.
+Na kosala nyonso, ntina etalaka révision ya mosala, identité ya folda, fichier ya kosala mpe SHA-256 na yango, ba argument, ba variable mpe ntango. Ndimisi ezali mpo na miniti 60 na ebandeli. Pesá ntango ya 1 kino 1440 na `approve --ttl-minutes 15 -- ...`. Kokanga fenɛtɛlɛ elongoli ndingisa ekokaki te. Serveur etiaka révision ntango ebandi. Soki baliyanganisi ebongwani, bandisá MCP lisusu mpe talá bandingisa.
 
 Processus ebandi na environnement ya pɛtɛ, na ba variable endimami kaka mpe, na Unix, `PATH` ekangami. Ndenge ya ajɛnti ekoboyaka ba variable ya bokambi, ebwakaka mikolo misato ya processus mpe ekangaka kosala na miniti mitano. Ajɛnti azwaka kaka ebimeli. Mosala ekomami na katalogi ya local.
 

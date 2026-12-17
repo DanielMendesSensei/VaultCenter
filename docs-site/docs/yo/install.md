@@ -40,26 +40,26 @@ Fáìlì kọ̀ọ̀kan tí o gbà gbọdọ̀ farahàn pẹ̀lú `OK`. Àkóp�
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian àti Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Àpò kíkún (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Rí i dájú pé `~/.local/bin` wà nínú `PATH`. Ẹ̀rọ orí tábìlì náà ṣí pẹ̀lú `vaultcenter-desktop`.
 
-Fi `0.7.2` rọ́pò ẹ̀yà tí o gbà. Lẹ́yìn tí o bá ti fi sórí ẹ̀rọ, ṣí VaultCenter láti inú àtòjọ àwọn ohun èlò kí o sì tẹ̀lé [àwọn ìgbésẹ̀ àkọ́kọ́](quickstart.md).
+Fi `0.7.3` rọ́pò ẹ̀yà tí o gbà. Lẹ́yìn tí o bá ti fi sórí ẹ̀rọ, ṣí VaultCenter láti inú àtòjọ àwọn ohun èlò kí o sì tẹ̀lé [àwọn ìgbésẹ̀ àkọ́kọ́](quickstart.md).
 
 !!! note "CLI nínú àwọn àpò RPM àti DEB"
     Àwọn àpò ẹ̀rọ ń gbé CLI sí `/usr/lib/vaultcenter/bin`, lóde `PATH`. Láti lo `vaultcenter` nínú tẹ́mínà, ṣẹ̀dá ìsopọ̀ kan nínú àpò ara ẹni rẹ:

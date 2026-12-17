@@ -4,7 +4,7 @@ Mwango oyo ememaka yo uta kofungola ya liboso kino programɛ ezwi fungola ya mal
 
 ## Salá mot de passe ya local {#criar-a-senha-local}
 
-Fungolá VaultCenter na session na yo ya graphique mpe salá mot de passe ya bilembo 12 soko koleka. Ezali kofungola fenɛtɛlɛ mpe kobatela misala ya ntina, na app mpe na terminal. Moto oyo azalaki kosalela kopi 0.1 akɔtaka na mot de passe moko.
+Fungolá VaultCenter na session na yo ya graphique mpe salá mot de passe ya bilembo 12 soko koleka. Ezali kofungola fenɛtɛlɛ mpe kobatela misala ya ntina, na app mpe na terminal. Moto oyo azalaki kosalela version 0.1 akɔtaka na mot de passe moko.
 
 Lokota elandaka lokota ya système na mbala ya liboso ya kofungola. Mpo na kobongola yango, salelá sélécteur na ecran ya kokɔta to, na nsima, na **Bobongisi**.
 
@@ -12,7 +12,7 @@ Lokota elandaka lokota ya système na mbala ya liboso ya kofungola. Mpo na kobon
 
 1. Na **Kofre ya local**, fungola **Bafungola** mpe fina **Fungola ya sika**. Soki kofre ezali na eloko te, bouton ebengami **Salá fungola**.
 2. Na **Nzela na kofre**, poná nkombo oyo emonisi fungola ezali mpo na nini, na ndakisa `/local/shared/model`. Tiká ntalo na **Ntalo ya fungola**.
-3. Bombá. Fungola emonani na liste na kopi `v1`.
+3. Bombá. Fungola emonani na liste na version `v1`.
 
 Mpo na kotala ntalo na nsima, **Lakisá fungola** emonisi contenu mpo na bisekondi 15, mpe **Kopiá fungola** ezali komeka kolongola kopi na presse-papiers nsima ya bisekondi 30. Misala mibale yango esɛngaka mot de passe ya local.
 
@@ -43,7 +43,7 @@ vaultcenter -p editor approve --ttl-minutes 30 -- /opt/tools/editor check
 vaultcenter -p editor run -- /opt/tools/editor check
 ```
 
-Programɛ ezwaka ba variable na environnement. Ntango fungola ekozwa kopi ya sika, programɛ ekozwa yango na mbala oyo ekoya. Commande `vaultcenter -p editor doctor` elakisaka nani azali naino na kopi ya kala. Makambo mpenza ezali na [VaultCenter na terminal](cli.md#autorizar-e-executar).
+Programɛ ezwaka ba variable na environnement. Ntango fungola ekozwa version ya sika, programɛ ekozwa yango na mbala oyo ekoya. Commande `vaultcenter -p editor doctor` elakisaka nani azali naino na version ya kala. Makambo mpenza ezali na [VaultCenter na terminal](cli.md#autorizar-e-executar).
 
 ## Salá sauvegarde ya liboso {#criar-o-primeiro-backup}
 
@@ -57,8 +57,8 @@ Fungolá **Bobongisi → Salá sauvegarde**, ndimá mot de passe mpe poná lilob
 Na ecran ya liboso, poná **Meká na ba données ya ndakisa**. Démo esalelaka ntalo ya lokuta, ebengi AWS te, efungoli fichier ya bisekele te mpe ebandisi programɛ te.
 
 1. Poná **OpenAI**. Misala mibale esalelaka fungola moko na nkombo ekeseni.
-2. Fina **Meká mbongwana ya fungola**. Kopi ya fungola ekoli mpe misala mibale elakisami lokola ya kala.
-3. Fina **Kobanda lisusu** na mosala moko kaka. Pesá kopi na kopi mpe fungolá **Historique** mpo na komeka kozongisa.
+2. Fina **Meká mbongwana ya fungola**. Version ya fungola ekoli mpe misala mibale elakisami lokola ya kala.
+3. Fina **Kobanda lisusu** na mosala moko kaka. Kokanisá ba version mpe fungolá **Historique** mpo na komeka kozongisa.
 
 Démo ebombaka ntina kati na ba session. Likambo moko ezali na terminal:
 

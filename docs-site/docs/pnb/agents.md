@@ -78,8 +78,8 @@ title: ایجنٹ تے MCP
 - **ChatGPT Desktop تے Codex** جنہاں نوں [مقامی پلگ اِن](https://developers.openai.com/plugins/deploy/desktop-only) دی حمایت اے، ورجن پنے دا `vaultcenter-widget` پیکیج ورتدے نیں جیہڑا MCP App نوں پلگ اِن دے طور اُتے لیاؤندا اے۔ ایہ ہر درخواست ویلے Zenity راہیں پروجیکٹ منگدا اے۔ پہلاں `~/.config/vaultcenter/projects.json` وچ `0600` اجازت نال نقشہ بݨاؤ تے پیکیج نوں `SHA256SUMS` نال پرکھو۔
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

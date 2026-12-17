@@ -64,9 +64,9 @@ title: 智能体跟 MCP
 ![MCP App 卡片：一个虚构个待处理请求，还有按钮“在这台计算机上审核”](../assets/images/review-widget.png)
 
 1. 请求按项目导入，或者关联一个已有个引用。请求 15 分钟后过期。让 AI 指向 VaultCenter，叫它莫打开文件，也莫显示文件内容。
-2. 在卡片里点 **在这台计算机上审核**。要是客户端只显示文字，就叫它用请求个标识调用 `vaultcenter_review`，或者打开 **本地密钥库 → AI 的请求 → 一批审核**。在原生窗口里解锁密钥库。核对高亮个项目，还有一起包含进来个其他请求。
+2. 在卡片里点 **在这台计算机上审核**。要是客户端只显示文字，就叫它用请求个标识调用 `vaultcenter_review`，或者打开 **本地密钥库 → AI 的请求 → 批量审核**。在原生窗口里解锁密钥库。核对高亮个项目，还有一起包含进来个其他请求。
 3. 审核最多合并 20 个不同个本地 `dev` 项目。对每个导入，应用先试根目录个 `.env`，没得个话再找唯一一个以 `.env` 结尾个文件。要是拿不准，就在应用里自己选文件。用 **选建议项**，再核对名称。带明确引用个关联，要你自己勾项目或者变量个框。要选别个引用，或者在密钥库里找相同个密钥，就用单个审核。
-4. 点 **审核**，核对被排除在外个项目、文件跟目标。勾上确认，输本地密码，选 **一批批准**。核对系统对话框。操作在第一个写入失败个地方停下，已经批准个保留。没选中个请求留得队列里，直到处理或者过期。
+4. 点 **审核**，核对被排除在外个项目、文件跟目标。勾上确认，输本地密码，选 **批量批准**。核对系统对话框。操作在第一个写入失败个地方停下，已经批准个保留。没选中个请求留得队列里，直到处理或者过期。
 5. 刷新卡片，查那个请求。工具 `vaultcenter_review_status` 只返回标识、状态、期限跟已批准个计数。固定项目个全局查询 `vaultcenter_request_status` 也可能返回已批准个名称跟引用。这些工具都不提供值，也不授权命令。
 
 ![应用里个审核界面：三个虚构项目里选中哒一个](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ title: 智能体跟 MCP
 - **ChatGPT Desktop 跟 Codex**，只要支持[本地插件](https://developers.openai.com/plugins/deploy/desktop-only)，就用发布页上个 `vaultcenter-widget` 包，它把 MCP App 当插件带上。它每次请求都通过 Zenity 问你要哪个项目。先在 `~/.config/vaultcenter/projects.json` 里建好映射，权限 `0600`，再用 `SHA256SUMS` 核对安装包。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

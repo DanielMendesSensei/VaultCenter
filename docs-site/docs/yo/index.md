@@ -24,7 +24,7 @@ VaultCenter ń pa àwọn àṣírí ìdàgbàsókè mọ́ sórí kọ̀ǹpút�
 </figure>
 </div>
 
-<span class="vc-status">Ẹ̀yà 0.7.2 · Linux x86-64 · ìwé àṣẹ MIT</span>
+<span class="vc-status">Ẹ̀yà 0.7.3 · Linux x86-64 · ìwé àṣẹ MIT</span>
 
 ## Ohun tí o lè ṣe {#o-que-da-para-fazer}
 

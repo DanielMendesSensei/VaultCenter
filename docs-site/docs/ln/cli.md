@@ -10,7 +10,7 @@ Paki mobimba ezali na baprogramɛ mibale ya soki olingi. Salelá [`vaultcenter-r
 
 ## Kofre ya local {#cofre-local}
 
-Salá na folda ya mosala. Kopi ezali na bakopi nyonso ya bafungola ya local. Poná fichier ya sika libanda ya mosala.
+Salá na folda ya mosala. Kopi ezali na ba version nyonso ya bafungola ya local. Poná fichier ya sika libanda ya mosala.
 
 ```sh
 vaultcenter save /local/shared/model
@@ -34,7 +34,7 @@ vaultcenter -w demo -p transcritor -e dev doctor
 vaultcenter -w demo -p transcritor -e dev run -- simular
 ```
 
-Profil `demo` ebombaka kaka bakopi mpe ba données ya lokuta. Commande `simular` ebongisi kopi oyo esalelami, kobandisa processus te. Démo ekɔtisaka entrée ya `save` te mpe ekoboyaka kotanga mpe kobimisa bafichier ya bisekele.
+Profil `demo` ebombaka kaka ba version mpe ba données ya lokuta. Commande `simular` ebongisi version oyo esalelami, kobandisa processus te. Démo ekɔtisaka entrée ya `save` te mpe ekoboyaka kotanga mpe kobimisa bafichier ya bisekele.
 
 Commande nyonso endimaka `--help`. Salelá `--json` mpo na milɔngɔ moko ya JSON mpo na ebimeli moko na moko. Mabele ya ebandeli ezali `dev`. Poná ba compte ya AWS mpe démo na polele na `-w` mpe mosala na `-p`. Folda ya sikoyo epona compte na yango moko te.
 
@@ -90,7 +90,7 @@ vaultcenter -w equipe -p editor import .env.local --map DB_PASSWORD=/equipe/dev/
 ```
 
 - Mobandisi endimaka bafichier ya pɛtɛ ya UTF-8 kino 1 MiB, na ba variable kino 512, na ndenge `.env`, `.env.sufixo` mpe `nome.env`. Kotinda esɛngi fichier na kati ya mosala. Shell esalemi te mpe ba variable ebongolami te.
-- Salelá `--map` mbala mingi mpo na kopona ba variable ebele. Na `--apply`, CLI etángi fichier lisusu, etalaka ete kotanga yango ezali ndenge moko ntango ekomi, mpe esalelaka ntalo oyo ezali na kosala yango. Aperçu ya liboso ebatelaka kopi ya fichier te.
+- Salelá `--map` mbala mingi mpo na kopona ba variable ebele. Na `--apply`, CLI etángi fichier lisusu, etalaka ete kotanga yango ezali ndenge moko ntango ekomi, mpe esalelaka ntalo oyo ezali na kosala yango. Aperçu ya liboso ebatelaka version ya fichier te.
 - Ntalo ndenge moko na esika ya kokende ekoki kosalelama lisusu. Ntalo ekeseni ekangaka kotinda. Libunga ya réseau na katikati ya kosala ebele ekoki kotika ba paramètre mosusu na SSM. Talá `list` mpe `audit` liboso ya kosala lisusu. Fichier ya ebandeli etikali ndenge moko.
 - Bimisá kaka soki programɛ esɛngi ba données na disque. `vaultcenter -w equipe -p editor export .env.local --confirm` esalaka fichier ya sika ya makomi ya pɛtɛ na folda ya mosala, na ndenge `0600` na Unix. Bafichier oyo ezali já ebongolami te. Talá ndingisa ya folda mpe mibeko ya kolongola ya Git.
 
@@ -104,7 +104,7 @@ vaultcenter -w equipe -p editor run -- /opt/tools/editor check
 vaultcenter -w equipe -p editor revoke -- /opt/tools/editor check
 ```
 
-Ndimisi esɛngaka mot de passe mpe botɔngɔ na terminal. Ezali mpo na miniti 60 na ebandeli, uta miniti 1 kino 1440. Esengeli kosálela lisusu commande mpe ba argument mpenza nsima ya `--`. Ntina etalaka kopi, folda, baliyanganisi mpe SHA-256 ya fichier ya kosala. Bascripte oyo interprétɛr etángi mpe ba dépendance etikali na mokumba na yo.
+Ndimisi esɛngaka mot de passe mpe botɔngɔ na terminal. Ezali mpo na miniti 60 na ebandeli, uta miniti 1 kino 1440. Esengeli kosálela lisusu commande mpe ba argument mpenza nsima ya `--`. Ntina etalaka révision, folda, baliyanganisi mpe SHA-256 ya fichier ya kosala. Bascripte oyo interprétɛr etángi mpe ba dépendance etikali na mokumba na yo.
 
 Ntango mikɔlɔtɔ misato ekangani na terminal ya bosolo, programɛ ezwaka terminal yango. Soki mokɔlɔtɔ moko ebongwani nzela, ndenge ya [bajɛnti](agents.md) ya mikangami esalelami, na entrée to sorti te mpe na mokangami ya miniti mitano. Commande `run` epesaka code ya kobima ya programɛ ntango ezali kati na 0 mpe 255.
 
@@ -119,9 +119,9 @@ vaultcenter -w equipe restore /equipe/dev/shared/model --version 1 --expected-ve
 vaultcenter -w equipe audit
 ```
 
-Salelá motángo ya solo ya lisolo. Kozongisa esalaka kopi mosusu na SSM. Service epesaka kobongola ya atomique na katikati ya botali mpe kokoma te. Soki ezali na bokeseni to libunga, talá historique liboso ya kosala lisusu. Kobongisa paramètre esalaka to elongolaka elembo na mopesi ya libanda te.
+Salelá motángo ya solo ya lisolo. Kozongisa esalaka version mosusu na SSM. Service epesaka kobongola ya atomique na katikati ya botali mpe kokoma te. Soki ezali na bokeseni to libunga, talá historique liboso ya kosala lisusu. Kobongisa paramètre esalaka to elongolaka elembo na mopesi ya libanda te.
 
-Diagnostic ekokanisaka ba paramètre oyo ezali na kosala ya suka oyo VaultCenter ekomi. Fungola ya sika ekoki kokóta na programɛ kaka na kobandisa oyo ekoya. `doctor` ebimaka na 0 soki nyonso ezali malamu, 2 soki ezali na bankombo oyo ezali te to bakopi ya kala mpe 1 soki botuni ebuki.
+Diagnostic ekokanisaka ba paramètre oyo ezali na kosala ya suka oyo VaultCenter ekomi. Fungola ya sika ekoki kokóta na programɛ kaka na kobandisa oyo ekoya. `doctor` ebimaka na 0 soki nyonso ezali malamu, 2 soki ezali na bankombo oyo ezali te to ba version ya kala mpe 1 soki botuni ebuki.
 
 ## Komema kaka ba référence {#transportar-apenas-referencias}
 
@@ -166,9 +166,9 @@ Ba option oyo esalaka mpo na ba commande nyonso:
 | `connect --profile P --account N --region R --prefix /x/ [--kms-key-id ARN]` | Ekangisaka kofre ya `-w` na compte, région mpe préfixe, nsima ya kotala session. |
 | `list` | Etángaka kaka metadonnées ya bafungola. |
 | `compare --confirm` | Ekokanisaka na mémoire kino bafungola 60 ekangani mpe emonisaka kaka banzela oyo ezali mbala mibale. |
-| `save CAMINHO [--expected-version N] [--stdin]` | Esalaka fungola to ekomaka kopi ya sika. Etángaka ntalo na kolakisa bilembo te. |
-| `history CAMINHO` | Etángaka bakopi, na ntalo te. |
-| `restore CAMINHO --version N --expected-version M --confirm` | Ekopaka kopi ya kala lokola kopi ya sika. |
+| `save CAMINHO [--expected-version N] [--stdin]` | Esalaka fungola to ekomaka version ya sika. Etángaka ntalo na kolakisa bilembo te. |
+| `history CAMINHO` | Etángaka ba version, na ntalo te. |
+| `restore CAMINHO --version N --expected-version M --confirm` | Ekopaka version ya kala lokola version ya sika. |
 | `projects` | Etángaka misala mpe baliyanganisi. |
 | `init` | Ekomisaka folda ya sikoyo mpo na `-w`, `-p` mpe `-e`. |
 | `bind NOME=/caminho... [--replace]` | Ebakisaka baliyanganisi. Mbongwana elongolaka bandingisa ya mabele. |
@@ -176,9 +176,9 @@ Ba option oyo esalaka mpo na ba commande nyonso:
 | `manifest write` / `manifest apply [--confirm]` | Ekomaka to esalelaka `vault.toml` ya folda ya sikoyo. |
 | `scan` | Etángaka bafichier `.env` ya folda ya sikoyo, kofungola yango te. |
 | `import [ARQUIVO] [--map NOME=/caminho...] [--apply]` | Emonisaka aperçu ya kotinda. Ekomaka kaka na `--map` mpe `--apply`. |
-| `doctor` | Elakisaka bankombo oyo ezali te mpe bakopi ya kala. Ebimaka na 2 soki makambo ezali kozela. |
+| `doctor` | Elakisaka bankombo oyo ezali te mpe ba version ya kala. Ebimaka na 2 soki makambo ezali kozela. |
 | `export ARQUIVO --confirm` | Ekomaka ntalo na makomi ya pɛtɛ na fichier ya sika, na ndingisa ekangami. |
-| `backup ARQUIVO` | Esalaka kopi ebombami na kobomba mabombi ya bakopi nyonso ya kofre ya local. |
+| `backup ARQUIVO` | Esalaka kopi chiffrée ya ba version nyonso ya kofre ya local. |
 | `recover ARQUIVO` | Ezongisaka kopi na kofre ya local oyo ezali na eloko te. |
 | `approve [--ttl-minutes N] -- COMANDO...` | Endimaka commande moko mpenza, uta miniti 1 kino 1440 (60 na ebandeli). |
 | `revoke -- COMANDO...` | Elongolaka ndingisa ya commande moko mpenza. |

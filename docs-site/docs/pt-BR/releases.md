@@ -1,6 +1,15 @@
 # Versões
 
-O VaultCenter segue versionamento semântico. Os pacotes de cada versão publicada estão na [página de versões do GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), com o arquivo `SHA256SUMS`. A 0.7.2 saiu em 17/12/2026 e a 0.7.1 em 16/12/2026; as demais versões abaixo saíram em 15/12/2026.
+O VaultCenter segue versionamento semântico. Os pacotes de cada versão publicada estão na [página de versões do GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), com o arquivo `SHA256SUMS`. A 0.7.3 e a 0.7.2 saíram em 17/12/2026 e a 0.7.1 em 16/12/2026; as demais versões abaixo saíram em 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Revisão das mensagens do app.
+
+- As mensagens da interface foram revisadas em 20 idiomas. Havia palavras de outro sentido, frases que diziam o contrário do original e trechos escritos na língua padrão vizinha em vez da variedade.
+- As páginas desta documentação acompanham os rótulos novos em 16 idiomas.
+
+As traduções ainda não passaram por falantes nativos.
 
 ## 0.7.2 {#0-7-2}
 

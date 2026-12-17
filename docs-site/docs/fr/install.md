@@ -40,26 +40,26 @@ Chaque fichier téléchargé doit apparaître avec `OK`. La somme confirme que l
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian et Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Paquet complet (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Vérifiez que `~/.local/bin` figure dans le `PATH`. Le bureau s’ouvre avec `vaultcenter-desktop`.
 
-Remplacez `0.7.2` par la version que vous avez téléchargée. Après l’installation, ouvrez VaultCenter depuis le menu des applications et suivez les [premiers pas](quickstart.md).
+Remplacez `0.7.3` par la version que vous avez téléchargée. Après l’installation, ouvrez VaultCenter depuis le menu des applications et suivez les [premiers pas](quickstart.md).
 
 !!! note "CLI dans les paquets RPM et DEB"
     Les paquets système placent la CLI dans `/usr/lib/vaultcenter/bin`, hors du `PATH`. Pour utiliser `vaultcenter` dans le terminal, créez un lien dans votre dossier personnel :

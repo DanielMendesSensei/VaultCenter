@@ -8,7 +8,7 @@ Botali na 15/12/2026. Tableau elimboli oyo **bapesi service** bapesaka. Fungola 
 
 **Kobongola fungola** elakisi kobimisa elembo mosusu, kobongisa baoyo basalelaka yango, kotala mpe kolongola ya liboso na service ya ebandeli. Kobongola kaka ntalo oyo ebombami na kofre etikaka fungola ya liboso ezali naino malamu na mopesi. **Nzela ya mwa ntango** esalelaka elembo oyo esilaka. Na federation ya identité (WIF), service epesaka token ya mokuse na esika ya elembo ya identité oyo bandimi.
 
-**Na VaultCenter 0.7.0**, app epesaka [mayebisi mpo na fungola moko na moko mpe kosala bisekele ya kati](rotation.md). Terminal epesaka kobongola mpo na ba référence ya sika ya ba compte ya service ya OpenAI mpe [ba session ya AWS ya mwa ntango](temporary-sessions.md). Makoki mosusu ya tableau ezali baoption ya bapesi, na otomatisation natif te na kopi oyo. Kopona boyokani esɛngi kondima service mpe identité oyo ebimisaki elembo.
+**Na VaultCenter 0.7.0**, app epesaka [mayebisi mpo na fungola moko na moko mpe kosala bisekele ya kati](rotation.md). Terminal epesaka kobongola mpo na ba référence ya sika ya ba compte ya service ya OpenAI mpe [ba session ya AWS ya mwa ntango](temporary-sessions.md). Makoki mosusu ya tableau ezali baoption ya bapesi, na otomatisation natif te na version oyo. Kopona boyokani esɛngi kondima service mpe identité oyo ebimisaki elembo.
 
 | Service | Kobimisa mpe kolongola na ebandeli | Option ya mwa ntango mpe bokangami |
 | --- | --- | --- |
@@ -29,5 +29,5 @@ Botali na 15/12/2026. Tableau elimboli oyo **bapesi service** bapesaka. Fungola 
 ## Bokangami ya mosala {#limites-operacionais}
 
 - [Ba politique ya Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html) ekoki koyebisa to kolongola paramètre. Mpo na kobongisa mpe ebandeli, [Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html) esɛngi boyokani oyo ekambami to mosala ya kobongola oyo ebongi.
-- Mpo na ba bot, ba mot de passe ya application mpe ba service na yo moko, talá API ya kobimisa mpe kolongola liboso ya kobandisa otomatisation. Mpo na bilembo mpe kobomba mabombi, batelá kotanga bakopi ya liboso ntango ba token to ba données ezali naino kotalela yango.
+- Mpo na ba bot, ba mot de passe ya application mpe ba service na yo moko, talá API ya kobimisa mpe kolongola liboso ya kobandisa otomatisation. Mpo na bilembo mpe chiffrement, batelá kotanga ba version ya liboso ntango ba token to ba données ezali naino kotalela yango.
 - Mpo na OpenAI, [kotánga ba modèle](https://developers.openai.com/api/reference/resources/models/methods/list) etalaka botali mpe esɛngi ndingisa ya kotanga ba modèle. Botali yango elakisi ndingisa ya kosala te, nzela na modèle moko te to mobembo ya misala oyo esalelaka naino fungola ya kala te. Batelá nzela ya bokambi na bokabwani na processus oyo esalelaka yango.

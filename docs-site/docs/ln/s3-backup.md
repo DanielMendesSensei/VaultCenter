@@ -4,9 +4,9 @@ title: Sauvegarde na S3
 
 # Sauvegarde oyo ekoki komema na S3 na Linux
 
-Service elandaka kofre ya local ntango mosaleli akangani. Nsima ya kokoma na SQLite, ezelaka bisekondi mibale, ekokanisaka etat na kotinda ya suka endimami mpe esalaka kopi ntango ezali na mbongwana. Botali esalemaka mpe nsima ya login mpe na miniti mitano mpenza. Mbongwana ya noki ekoki kosala kopi moko na bakopi ebele ya bafungola.
+Service elandaka kofre ya local ntango mosaleli akangani. Nsima ya kokoma na SQLite, ezelaka bisekondi mibale, ekokanisaka etat na kotinda ya suka endimami mpe esalaka kopi ntango ezali na mbongwana. Botali esalemaka mpe nsima ya login mpe na miniti mitano mpenza. Mbongwana ya noki ekoki kosala kopi moko na ba version ebele ya bafungola.
 
-Fichier etikali na ndenge `VCBACK01`. Salelá liloba ya kozongisa moko na kopi oyo oponaki ntango obandisaki série. Mpo na kozongisa, kitisá kopi olingi mpe fungolá **Zongisá sauvegarde** na kofre oyo ezali na eloko te. Kopi ezali na ba référence, ntalo mpe historique ya bakopi. Bamanifeste ya mosala mpe ndingisa ya kosala ezali na bokabwani. Service ekopaka base SQLite, ba données ya botali to bikɔkɔ ya chaveiro na AWS te.
+Fichier etikali na ndenge `VCBACK01`. Salelá liloba ya kozongisa moko na kopi oyo oponaki ntango obandisaki série. Mpo na kozongisa, kitisá version olingi mpe fungolá **Zongisá sauvegarde** na kofre oyo ezali na eloko te. Kopi ezali na ba référence, ntalo mpe historique ya ba version. Bamanifeste ya mosala mpe ndingisa ya kosala ezali na bokabwani. Service ekopaka base SQLite, ba données ya botali to bikɔkɔ ya chaveiro na AWS te.
 
 ## Kotia ya liboso {#primeira-instalacao}
 
@@ -47,16 +47,16 @@ python3 -I -B scripts/install-portable-s3.py \
 
 Talá esika ya kokende, komá `ATIVAR` mpe pesá mot de passe ya local mpe liloba ya kopi na bikolo ebombami. Na nsima, komá ID mpe fungola ya sekele ya nzela ya IAM na bikolo mibale ebombami ya installateur. Tiá ntalo yango na molɔngɔ ya commande ata mbala moko te. Kotinda ya liboso esalelaka kopi oyo etalami. Moniteur ebandi kaka nsima ya S3 ndimisi kokoma.
 
-Soki installateur elakisi ete okoki kokoba, salá commande lisusu na ba paramètre moko mpe `--resume` na distribution moko. Soki objet ezali já na recu ya local te, talá kopi mpe fichier na AWS liboso ya komeka lisusu. Kotinda ya liboso ebongolaka objet oyo ezali já te.
+Soki installateur elakisi ete okoki kokoba, salá commande lisusu na ba paramètre moko mpe `--resume` na distribution moko. Soki objet ezali já na recu ya local te, talá version mpe fichier na AWS liboso ya komeka lisusu. Kotinda ya liboso ebongolaka objet oyo ezali já te.
 
 ## Ndingisa mpe bokangami {#autorizacao-e-limites}
 
 - Ndingisa ezali ya local mpe ekabolami na MCP. Commande `vaultcenter-backup enable` esɛngi ndimisi na terminal, mot de passe ya local mpe liloba ya sauvegarde oyo etalami já. Etalaka fichier mpe ekokanisaka contenu na kofre liboso ya kondima.
-- Série esalelaka salt ya sika ya Argon2id. VaultCenter ebombaka kaka salt mpe fungola oyo euti na série, ebombami na kobomba mabombi na fungola ya système mpe ekangani na identité ya kofre mpe na esika ya kokende ya S3. Fichier moko na moko esalelaka nonce ya mbalakaka ya bits 192 mpe XChaCha20-Poly1305. Mot de passe mpe liloba ya kozongisa ezali libanda ya bobongisi.
-- Fungola oyo euti epesaka nzela ya kofungola bakopi ya otomatikɛ ya série yango. Batelá session ya local mpe chaveiro. Processus oyo esalaka bafichier esengeli kokɔta na ntalo na mémoire. Boyokani na S3 ezwaka fichier ebombami na kobomba mabombi.
-- Ndingisa ezali kino ekolongolama. Kosala sauvegarde ya sika na maboko to kobongola mot de passe ya local ebongoli liloba ya série ya otomatikɛ te. Mpo na kobongola liloba, longolá nzela mpe ndimá série ya sika na kopi ya sika ya kofre moko. Bakopi ya kala esɛngaka naino liloba oyo esalaki yango.
+- Série esalelaka salt ya sika ya Argon2id. VaultCenter ebombaka kaka salt mpe fungola oyo euti na série, ezali chiffré na fungola ya système mpe ekangani na identité ya kofre mpe na esika ya kokende ya S3. Fichier moko na moko esalelaka nonce ya mbalakaka ya bits 192 mpe XChaCha20-Poly1305. Mot de passe mpe liloba ya kozongisa ezali libanda ya bobongisi.
+- Fungola oyo euti epesaka nzela ya kofungola bakopi ya otomatikɛ ya série yango. Batelá session ya local mpe chaveiro. Processus oyo esalaka bafichier esengeli kokɔta na ntalo na mémoire. Boyokani na S3 ezwaka fichier chiffré.
+- Ndingisa ezali kino ekolongolama. Kosala sauvegarde ya sika na maboko to kobongola mot de passe ya local ebongoli liloba ya série ya otomatikɛ te. Mpo na kobongola liloba, longolá nzela mpe ndimá série ya sika na kopi ya sika ya kofre moko. Ba version ya kala esɛngaka naino liloba oyo esalaki yango.
 - Motindi esalelaka elembo ya moko na Secret Service mpe descripteur ya mpamba ekangami mpo na AWS CLI. Esalelaka profil ya bokambi ya masini te. Ndingisa ya IAM oyo esengeli ezali `s3:PutObject` na objet `portable/VaultCenter.vcbackup`, na HTTPS mpe SSE-S3 AES256. Pesá motindi nzela ya kotanga, kotánga to kolongola te. Kozongisa esɛngi login mosusu na ndingisa ya kotanga.
-- Salelá bucket ya moko, na ACL ekangami, versionnement efungwami mpe bokangami ya nzela ya bato nyonso. Système etalaka compte mpe mosaleli na STS, mokonzi ya bucket oyo ezali kozelama, eyano ya checksum SHA-256 mpe identifiant ya kopi. Fichier mpe recu ya local ebongisami kaka nsima ya ndimisi ya S3. Eyano oyo ebungi ekoki kosala kopi ya sika na kotinda lisusu.
+- Salelá bucket ya moko, na ACL ekangami, versionnement efungwami mpe bokangami ya nzela ya bato nyonso. Système etalaka compte mpe mosaleli na STS, mokonzi ya bucket oyo ezali kozelama, eyano ya checksum SHA-256 mpe identifiant ya version. Fichier mpe recu ya local ebongisami kaka nsima ya ndimisi ya S3. Eyano oyo ebungi ekoki kosala version ya sika na kotinda lisusu.
 - Versionnement ebatelaka bakopi ya liboso. Moto oyo azali na nguya ya bokambi akoki naino kolongola yango. Service esalelaka Object Lock te mpe etiaka ntango ya kosila to kolongola ya otomatikɛ te.
 
 ## Mosala na komputɛr oyo ebongisami {#operacao-no-computador-configurado}
@@ -72,7 +72,7 @@ Commande ya lisungi `vaultcenter-backup` esalemaka na bokabwani na Linux. Kotia 
 | Recu ya S3 | `~/.local/state/vaultcenter-s3/latest.json` |
 | Ba unité ya mosaleli | `~/.config/systemd/user/vaultcenter-s3.{path,timer,service}` |
 
-Recu ekomaka dati ya UTC, motángo, identifiant ya kopi ya S3, esika ya kokende mpe digest ya fichier ebombami na kobomba mabombi. Elembo `~/.local/state/vaultcenter-s3/pending` elakisi libunga na komeka ya suka. Ntango session efungwami, service emonisaka mayebisi ya libunga mbala moko na ngonga mingi. Kopi na mbongwana te esalaka mpiko na AWS te.
+Recu ekomaka dati ya UTC, motángo, identifiant ya version ya S3, esika ya kokende mpe digest ya fichier chiffré. Elembo `~/.local/state/vaultcenter-s3/pending` elakisi libunga na komeka ya suka. Ntango session efungwami, service emonisaka mayebisi ya libunga mbala moko na ngonga mingi. Kopi na mbongwana te esalaka mpiko na AWS te.
 
 Mpo na kotala moniteur mpe komeka ya sika, salelá
 
@@ -95,7 +95,7 @@ systemctl --user enable --now vaultcenter-s3.path vaultcenter-s3.timer
 systemctl --user start vaultcenter-s3.service
 ```
 
-Mpo na kokanga série, pemá na kotinda mpe salá `vaultcenter-backup revoke` na terminal ya local. Commande elongolaka ndingisa ebombami na kobomba mabombi. Bakopi ya liboso etikalaka. Mpo na kolongola masini mobimba, kangá mpe elembo ya moko na IAM mpe longolá eloko na Secret Service. Kolongola nzela ya local ekangaka bilembo ya réseau te.
+Mpo na kokanga série, pemá na kotinda mpe salá `vaultcenter-backup revoke` na terminal ya local. Commande elongolaka ndingisa oyo ezali chiffré. Bakopi ya liboso etikalaka. Mpo na kolongola masini mobimba, kangá mpe elembo ya moko na IAM mpe longolá eloko na Secret Service. Kolongola nzela ya local ekangaka bilembo ya réseau te.
 
 ## Botali ya bokabwani {#teste-isolado}
 

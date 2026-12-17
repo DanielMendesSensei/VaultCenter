@@ -12,7 +12,7 @@ Kofre ya local eleki mpo na moto oyo asalaka ye moko. Mpo na kokabola bafungola 
 2. Talá compte oyo STS eyebi. Pesá kofre nkombo mpe tiá folda, na ndakisa `/equipe/dev`. Salelá bakofre ekeseni mpo na compte ya moto moko mpe ya organisation.
 3. Na **Bafungola**, poná paramètre oyo ezali já to salá `SecureString`. Na **Misala**, komisá folda mpe environnement. Salelá **Liyanganisi** mpo na kokangisa nzela na nkombo oyo programɛ ezali kozela.
 4. Mpo na kolongwa na fichier, fungolá **Kɔtisá fichier .env**. Talá bankombo, oyo ezali mbala mibale mpe bisika ya kokende. Fichier ya ebandeli etikali, mpe kotinda ekoboya kobongola ntalo ekeseni.
-5. Ndimá commande ya motema mpe sálá yango. Processus ezwaka ba variable na environnement mpe, na kosala oyo ekoya, bakopi ya sika.
+5. Ndimá commande ya motema mpe sálá yango. Processus ezwaka ba variable na environnement mpe, na kosala oyo ekoya, ba version ya sika.
 
 Paramètre moko ekoki kosalela misala ebele na kofre moko.
 
@@ -21,7 +21,7 @@ Paramètre moko ekoki kosalela misala ebele na kofre moko.
 | Éditɛr | `MODEL_KEY` | `/equipe/dev/shared/model` |
 | Indexɛr | `API_KEY` | `/equipe/dev/shared/model` |
 
-Kokokanisa ya bambala mibale ezali na soki olingi mpe esalemaka na mémoire. Botuni ya bafungola ya mbala nyonso ezwaka kaka metadonnées. Historique epesaka nzela ya kozongisa kopi ya kala lokola kopi ya sika. Kobongola na SSM ebimisaka to elongolaka fungola na mopesi ya libanda te. Matambi moko na terminal ezali na [VaultCenter na terminal](cli.md#conectar-uma-conta).
+Kokokanisa ya bambala mibale ezali na soki olingi mpe esalemaka na mémoire. Botuni ya bafungola ya mbala nyonso ezwaka kaka metadonnées. Historique epesaka nzela ya kozongisa version ya kala lokola version ya sika. Kobongola na SSM ebimisaka to elongolaka fungola na mopesi ya libanda te. Matambi moko na terminal ezali na [VaultCenter na terminal](cli.md#conectar-uma-conta).
 
 ## Zwá ba paramètre na console {#encontrar-os-parametros-no-console}
 
@@ -60,10 +60,10 @@ Ndakisa esalelaka compte ya lokuta. Bongolá région, compte mpe préfixe liboso
 
 Action [DescribeParameters](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html) esɛngi `Resource: "*"`. Ata ecran esaleli ebimeli, ndingisa oyo epesi nzela ya kotala metadonnées ya ba paramètre mosusu ya région libanda ya application. Tiá bisekele na bankombo to bolimbisi te. Soki bankombo yango moko esengeli na bokabwani, kabolá ba compte.
 
-- Mpo na kotala mpe kozongisa bakopi, bakisá `ssm:GetParameterHistory` na eteni ya mibale. Ndingisa oyo ekoki mpe kolakisa kopi ya sikoyo. Tálá yango lokola nzela ya kotanga bisekele.
+- Mpo na kotala mpe kozongisa ba version, bakisá `ssm:GetParameterHistory` na eteni ya mibale. Ndingisa oyo ekoki mpe kolakisa version ya sikoyo. Tálá yango lokola nzela ya kotanga bisekele.
 - Mpo na kosala, kotinda, kobongisa to kozongisa, bakisá `ssm:PutParameter` na eteni ya mibale. Botali ya kokoma esɛngi kotanga. Mosala moko te esɛngi ndingisa ya kolongola.
 - Kokokanisa mpe kosala esalelaka `GetParameter` moko na moko. Esengeli te kopesa `GetParametersByPath`, to nzela ya monene na banzela nyonso.
-- Mpo na ba paramètre oyo ebatelami na fungola ya KMS oyo mosaleli akambi, talá mpe politique ya fungola yango. Kangá ndingisa na fungola ya malamu. Kotanga esɛngi `kms:Decrypt`, kokoma ya Standard esalelaka `kms:Encrypt` mpe ya avancé esalelaka `kms:GenerateDataKey`. Tálá [bolimbisi ya kobomba mabombi ya Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html).
+- Mpo na ba paramètre oyo ebatelami na fungola ya KMS oyo mosaleli akambi, talá mpe politique ya fungola yango. Kangá ndingisa na fungola ya malamu. Kotanga esɛngi `kms:Decrypt`, kokoma ya Standard esalelaka `kms:Encrypt` mpe ya avancé esalelaka `kms:GenerateDataKey`. Tálá [bolimbisi ya chiffrement ya Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html).
 - Ba paramètre ya sika esalelaka niveau Standard. Mpo na kosɛnga fungola ya yo moko na kokoma, pesá ARN mobimba ya fungola ya KMS ntango okangisi espace, to salelá `connect --kms-key-id ARN`. Fungola esengeli kozala ya région mpe compte oyo eponami. Soki ARN ezali te, ya ebandeli ntango ya kosala ezali `alias/aws/ssm`. Kobongisa ebatelaka fungola mpe niveau oyo ezali já mpe eboyami soki identifiant ekeseni na ARN oyo esɛngami. Option ekomisaka ba paramètre oyo ezali já na esika mosusu te mpe ekangaka kotanga na KMS te. Kangá kotanga na IAM mpe politique ya fungola. Mokangami ya kokoma ya application ezali bytes 4096.
 
 Application esalaka bamosaleli te, ebongolaka ba politique IAM te, epesaka nzela kati na ba compte te mpe etiaka bafungola ya KMS te. Tálá [toli ya kokɔta na Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-setting-up.html) liboso ya kopesa nzela ya kokoma.

@@ -24,7 +24,7 @@ VaultCenter は開発用のシークレットをお使いのコンピュータ�
 </figure>
 </div>
 
-<span class="vc-status">バージョン 0.7.2 · Linux x86-64 · MIT ライセンス</span>
+<span class="vc-status">バージョン 0.7.3 · Linux x86-64 · MIT ライセンス</span>
 
 ## できること {#o-que-da-para-fazer}
 

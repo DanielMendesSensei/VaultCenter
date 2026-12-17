@@ -1,6 +1,15 @@
 # Sigogi
 
-VaultCenter yana bin lambobin sigar ma'ana. Fakitin kowace sigar da aka wallafa suna a [shafin sigogi na GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), tare da fayil ɗin `SHA256SUMS`. 0.7.2 ta fito ranar 17/12/2026, 0.7.1 kuma ranar 16/12/2026; sauran sigogin da ke ƙasa sun fito ranar 15/12/2026.
+VaultCenter yana bin lambobin sigar ma'ana. Fakitin kowace sigar da aka wallafa suna a [shafin sigogi na GitHub](https://github.com/DanielMendesSensei/VaultCenter/releases), tare da fayil ɗin `SHA256SUMS`. 0.7.3 da 0.7.2 sun fito ranar 17/12/2026, 0.7.1 kuma ranar 16/12/2026; sauran sigogin da ke ƙasa sun fito ranar 15/12/2026.
+
+## 0.7.3 {#0-7-3}
+
+Bitar saƙonnin manhajar.
+
+- An duba saƙonnin hanyar sadarwa a harsuna 20. Akwai kalmomi masu ma'ana daban, jimloli da suka faɗi akasin ainihin rubutun, da wasu sassa da aka rubuta da daidaitaccen harshe makwabci maimakon karin harshen.
+- Shafukan wannan takardu yanzu suna bin sabbin lakabai a harsuna 16.
+
+Har yanzu masu harshen na asali ba su duba fassarorin ba.
 
 ## 0.7.2 {#0-7-2}
 

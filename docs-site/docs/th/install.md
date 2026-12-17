@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian และ Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "แพ็กเกจครบชุด (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     ตรวจสอบว่า `~/.local/bin` อยู่ใน `PATH` เดสก์ท็อปเปิดด้วย `vaultcenter-desktop`
 
-เปลี่ยน `0.7.2` เป็นเวอร์ชันที่คุณดาวน์โหลด หลังติดตั้งเสร็จ ให้เปิด VaultCenter จากเมนูแอปพลิเคชันแล้วทำตาม[ขั้นตอนเริ่มต้น](quickstart.md)
+เปลี่ยน `0.7.3` เป็นเวอร์ชันที่คุณดาวน์โหลด หลังติดตั้งเสร็จ ให้เปิด VaultCenter จากเมนูแอปพลิเคชันแล้วทำตาม[ขั้นตอนเริ่มต้น](quickstart.md)
 
 !!! note "CLI ในแพ็กเกจ RPM และ DEB"
     แพ็กเกจของระบบวาง CLI ไว้ที่ `/usr/lib/vaultcenter/bin` ซึ่งอยู่นอก `PATH` หากต้องการใช้ `vaultcenter` บนเทอร์มินัล ให้สร้างลิงก์ในโฟลเดอร์ส่วนตัวของคุณ:

@@ -49,7 +49,7 @@ vaultcenter-app run exemplo-check
 vaultcenter-app status
 ```
 
-Option `--compare` etalaka ntalo ekangani na kofre mpe na fichier ya ebandeli liboso ya kokoma bandingisa. Bokeseni moko ekangaka lisanga mobimba. Botali oyo ebongi esengeli kofungola mokotisi ya application na kopi ya moko ya configuration, na bikolo oyo etiami na esika mosusu te. Talá ebimeli liboso ya kolongola bikolo yango na ebandeli. Bombá kopi ebombami na kobomba mabombi mpe meká lisusu nsima ya kobongola.
+Option `--compare` etalaka ntalo ekangani na kofre mpe na fichier ya ebandeli liboso ya kokoma bandingisa. Bokeseni moko ekangaka lisanga mobimba. Botali oyo ebongi esengeli kofungola mokotisi ya application na kopi ya moko ya configuration, na bikolo oyo etiami na esika mosusu te. Talá ebimeli liboso ya kolongola bikolo yango na ebandeli. Bombá kopi chiffrée mpe meká lisusu nsima ya kobongola.
 
 Mpo na kokotisa ba profil ya kosalela ya ntango nyonso, talá mwango moko mpe ndimá na `--checks-only` te. Ntango ya ebandeli ezali ngonga 24. Option `--until-revoked` ya polele ebatelaka ba profil endimami kino kolongola to kobongwana ya baliyanganisi. Nsima ya kopetola bafichier, tiká `--compare` ntango ozali kozongisa. Kobongola fichier ekangami ekangaka kosala kino botali ya sika.
 

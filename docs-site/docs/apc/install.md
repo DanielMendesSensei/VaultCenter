@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian وUbuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "الحزمة الكاملة (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     تأكد إنو `~/.local/bin` موجود بالـ `PATH`. التطبيق بيفتح بـ`vaultcenter-desktop`.
 
-بدّل `0.7.2` بالإصدار اللي نزّلته. بعد التثبيت، افتح VaultCenter من قائمة التطبيقات وكمّل مع [الخطوات الأولى](quickstart.md).
+بدّل `0.7.3` بالإصدار اللي نزّلته. بعد التثبيت، افتح VaultCenter من قائمة التطبيقات وكمّل مع [الخطوات الأولى](quickstart.md).
 
 !!! note "الـ CLI بحزم RPM وDEB"
     حزم النظام بتحط الـ CLI بـ`/usr/lib/vaultcenter/bin`، برّا الـ `PATH`. لتستخدم `vaultcenter` عالطرفية، اعمل رابط بمجلدك الشخصي:

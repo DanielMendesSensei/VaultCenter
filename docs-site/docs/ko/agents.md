@@ -78,8 +78,8 @@ Claude Desktop처럼 믿을 만한 작업 폴더가 없는 클라이언트에서
 - [로컬 플러그인](https://developers.openai.com/plugins/deploy/desktop-only)을 지원하는 **ChatGPT Desktop과 Codex**는 릴리스 페이지의 `vaultcenter-widget` 패키지를 씁니다. 이 패키지가 MCP App을 플러그인으로 제공합니다. 요청마다 Zenity로 프로젝트를 묻습니다. 먼저 `~/.config/vaultcenter/projects.json`에 `0600` 권한으로 맵을 만들고, `SHA256SUMS`로 패키지를 확인하세요.
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

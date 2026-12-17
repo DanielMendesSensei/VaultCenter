@@ -24,7 +24,7 @@ VaultCenter ડેવલપમેન્ટના ગુપ્ત મૂલ્ય
 </figure>
 </div>
 
-<span class="vc-status">સંસ્કરણ 0.7.2 · Linux x86-64 · MIT લાઇસન્સ</span>
+<span class="vc-status">સંસ્કરણ 0.7.3 · Linux x86-64 · MIT લાઇસન્સ</span>
 
 ## તમે શું કરી શકો {#o-que-da-para-fazer}
 

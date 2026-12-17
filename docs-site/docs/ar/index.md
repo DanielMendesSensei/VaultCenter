@@ -24,7 +24,7 @@ hide:
 </figure>
 </div>
 
-<span class="vc-status">الإصدار 0.7.2 · Linux x86-64 · رخصة MIT</span>
+<span class="vc-status">الإصدار 0.7.3 · Linux x86-64 · رخصة MIT</span>
 
 ## ما الذي يمكنك فعله {#o-que-da-para-fazer}
 

@@ -40,26 +40,26 @@ Setiap berkas yang diunduh harus muncul dengan `OK`. Checksum memastikan salinan
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian dan Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Paket lengkap (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Pastikan `~/.local/bin` ada di `PATH`. Desktop dibuka dengan `vaultcenter-desktop`.
 
-Ganti `0.7.2` dengan versi yang Anda unduh. Setelah menginstal, buka VaultCenter dari menu aplikasi dan ikuti [langkah pertama](quickstart.md).
+Ganti `0.7.3` dengan versi yang Anda unduh. Setelah menginstal, buka VaultCenter dari menu aplikasi dan ikuti [langkah pertama](quickstart.md).
 
 !!! note "CLI pada paket RPM dan DEB"
     Paket sistem menaruh CLI di `/usr/lib/vaultcenter/bin`, di luar `PATH`. Untuk memakai `vaultcenter` di terminal, buat tautan di folder pribadi Anda:

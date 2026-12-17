@@ -24,7 +24,7 @@ VaultCenter เก็บข้อมูลลับสำหรับการ�
 </figure>
 </div>
 
-<span class="vc-status">เวอร์ชัน 0.7.2 · Linux x86-64 · สัญญาอนุญาต MIT</span>
+<span class="vc-status">เวอร์ชัน 0.7.3 · Linux x86-64 · สัญญาอนุญาต MIT</span>
 
 ## สิ่งที่ทำได้ {#o-que-da-para-fazer}
 

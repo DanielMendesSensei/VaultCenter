@@ -24,7 +24,7 @@ VaultCenter dey keep your development secrets for your computer, di system keyri
 </figure>
 </div>
 
-<span class="vc-status">Version 0.7.2 · Linux x86-64 · MIT licence</span>
+<span class="vc-status">Version 0.7.3 · Linux x86-64 · MIT licence</span>
 
 ## Wetin you fit do {#o-que-da-para-fazer}
 

@@ -64,9 +64,9 @@ title: 代理程式佮 MCP
 ![MCP App 的卡片，顯示一个虛構、待處理的請求，佮「在這台電腦上審核」按鈕](../assets/images/review-widget.png)
 
 1. 請求用專案匯入，抑是連結一个現有的參照。請求佇 15 分鐘後到期。共 AI 指向 VaultCenter，叫伊毋通開檔案，嘛毋通顯示檔案的內容。
-2. 佇卡片，點 **在這台電腦上審核**。若用戶端干焦顯示文字，請伊用請求的識別碼呼叫 `vaultcenter_review`，抑是開啟 **本機金鑰庫 → AI 的請求 → 規批檢查**。佇原生視窗共金鑰庫開鎖。核對標示出來的專案，佮包含的其他請求。
+2. 佇卡片，點 **在這台電腦上審核**。若用戶端干焦顯示文字，請伊用請求的識別碼呼叫 `vaultcenter_review`，抑是開啟 **本機金鑰庫 → AI 的請求 → 規批審核**。佇原生視窗共金鑰庫開鎖。核對標示出來的專案，佮包含的其他請求。
 3. 審核會集合上濟 20 个佇 `dev` 的本機專案。逐筆匯入，應用程式會先試根目錄的 `.env`，若無，就試結尾是 `.env` 的唯一檔案。若有疑問，請佇應用程式內底揀檔案。使用 **揀建議項目**，核對名稱。有明確參照的連結，需要你勾選專案抑是變數的核取方塊。若欲揀無仝的參照，抑是佇金鑰庫揣相仝的金鑰，請用個別審核。
-4. 點 **審核**，核對會留佇外口的專案、檔案佮目的地。勾選確認，輸入本機密碼，閣揀 **規批批准**。核對系統對話框。操作會佇第一个寫入失敗的時陣停落來，閣保留已經核准的。無佇揀選內的請求，會繼續留佇佇列，到處理抑是到期為止。
+4. 點 **審核**，核對會留佇外口的專案、檔案佮目的地。勾選確認，輸入本機密碼，閣揀 **規批核准**。核對系統對話框。操作會佇第一个寫入失敗的時陣停落來，閣保留已經核准的。無佇揀選內的請求，會繼續留佇佇列，到處理抑是到期為止。
 5. 更新卡片，查詢彼个請求。`vaultcenter_review_status` 工具干焦回傳識別碼、狀態、期限佮核准的數量。固定專案的一般查詢 `vaultcenter_request_status`，嘛可能回傳核准的名稱佮參照。這兩个工具攏袂提供值，嘛袂授權指令。
 
 ![佇應用程式內底的審核，三个虛構專案內底有一个已經揀起來](../assets/images/review-batch.png)
@@ -78,8 +78,8 @@ title: 代理程式佮 MCP
 - 有支援[本機外掛程式](https://developers.openai.com/plugins/deploy/desktop-only)的 **ChatGPT Desktop 佮 Codex**，用版本頁面的 `vaultcenter-widget` 套件，伊會予 MCP App 做外掛程式。伊逐擺請求，攏透過 Zenity 問專案。請先佇 `~/.config/vaultcenter/projects.json` 建立對照表，權限是 `0600`，閣用 `SHA256SUMS` 核對套件。
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

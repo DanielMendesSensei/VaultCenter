@@ -10,7 +10,7 @@ hide:
 
 # Fungola moko mpo na misala ebele, na `.env` te ekosala mobulu na disque
 
-VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi ya chaveiro ya système, mpe epesaka ntalo moko na moko kaka na programɛ oyo opesi ndingisa. Ntango olingi kokabola yango na etuluku, kangisá AWS Parameter Store.
+VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, chiffré na lisungi ya chaveiro ya système, mpe epesaka ntalo moko na moko kaka na programɛ oyo opesi ndingisa. Ntango olingi kokabola yango na etuluku, kangisá AWS Parameter Store.
 
 <div class="vc-actions" markdown>
 [:lucide-download: Kotia](install.md){ .md-button .md-button--primary }
@@ -20,11 +20,11 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 </div>
 
 <figure markdown>
-![Ecran ya bafungola ya VaultCenter: fungola ya OpenAI ezali na kopi ya 2 mpe epesaka nguya na misala mibale, moko ebongisami mpe mosusu ezali naino na kopi ya 1.](../assets/images/vaultcenter.png)
+![Ecran ya bafungola ya VaultCenter: fungola ya OpenAI ezali na version 2 mpe epesaka nguya na misala mibale, moko ebongisami mpe mosusu ezali naino na version 1.](../assets/images/vaultcenter.png)
 </figure>
 </div>
 
-<span class="vc-status">Kopi 0.7.2 · Linux x86-64 · lisansi MIT</span>
+<span class="vc-status">Version 0.7.3 · Linux x86-64 · lisansi MIT</span>
 
 ## Biloko oyo okoki kosala {#o-que-da-para-fazer}
 
@@ -34,7 +34,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
     ---
 
-    Salá bafungola, tinda dossier `.env` mpe bomba kopi nyonso na XChaCha20-Poly1305. Esalaka na internet te, mpe esɛngi compte na esika moko te.
+    Salá bafungola, tinda dossier `.env` mpe bomba version nyonso na XChaCha20-Poly1305. Esalaka na internet te, mpe esɛngi compte na esika moko te.
 
     [Kofre ya local mpe kozongisa](local-vault.md)
 
@@ -42,7 +42,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
     ---
 
-    Kangisá fungola moko na misala ebele, mosala na mosala na nkombo ya variable oyo programɛ ezali kozela, mpe tala nani azali naino kosalela kopi ya kala.
+    Kangisá fungola moko na misala ebele, mosala na mosala na nkombo ya variable oyo programɛ ezali kozela, mpe tala nani azali naino kosalela version ya kala.
 
     [Maloba ya ntina](concepts.md)
 
@@ -82,7 +82,7 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
     ---
 
-    CLI `vaultcenter` esalelaka kofre moko na app: etindaka, ekangisaka, etalaka kopi mpe esalaka misala oyo endimami.
+    CLI `vaultcenter` esalelaka kofre moko na app: etindaka, ekangisaka, etalaka ba version mpe esalaka misala oyo endimami.
 
     [VaultCenter na terminal](cli.md)
 
@@ -98,9 +98,9 @@ VaultCenter ebombaka bisekele ya mosala na komputɛr na yo, ebombami na lisungi 
 
 ## Ndenge esalaka {#como-funciona}
 
-1. **Obombaka fungola mbala moko.** Ntalo ebombami na kofre ya komputɛr na yo, na kobomba mabombi. Fungola ya kobomba mabombi ezali na chaveiro ya système, libanda ya base de données.
+1. **Obombaka fungola mbala moko.** Ntalo ezali chiffré na kofre ya komputɛr na yo. Fungola ya chiffrement ezali na chaveiro ya système, libanda ya base de données.
 2. **Mosala na mosala emonisaka yango.** Éditɛr ezwaka `MODEL_KEY` mpe indexɛr ezwaka `API_KEY`, nyonso bakotángaka yango na `/local/shared/model`.
-3. **Programɛ oyo endimami kaka ezwaka ntalo.** Yo otalaka fichier ya kosala, folda mpe ba argument, ondimaka mpe osalaka yango. Na mbala oyo ekoya, programɛ ezwi kopi ya sika ya fungola.
+3. **Programɛ oyo endimami kaka ezwaka ntalo.** Yo otalaka fichier ya kosala, folda mpe ba argument, ondimaka mpe osalaka yango. Na mbala oyo ekoya, programɛ ezwi version ya sika ya fungola.
 
 !!! tip "Ba compte te mpo na komeka"
     Na ecran ya liboso ya app, poná **Meká na ba données ya ndakisa**. Démo esalelaka ntalo ya lokuta, ebengi AWS te mpe ebandisi programɛ te. Matambi ezali na [Mikano ya liboso](quickstart.md#experimentar-com-dados-de-exemplo).

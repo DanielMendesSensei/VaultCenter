@@ -24,7 +24,7 @@ VaultCenter хранит секреты разработки на вашем к�
 </figure>
 </div>
 
-<span class="vc-status">Версия 0.7.2 · Linux x86-64 · лицензия MIT</span>
+<span class="vc-status">Версия 0.7.3 · Linux x86-64 · лицензия MIT</span>
 
 ## Что можно делать {#o-que-da-para-fazer}
 

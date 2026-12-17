@@ -3,7 +3,7 @@
 VaultCenter Linux x86-64 ପାଇଁ ବିତରଣ ହୁଏ। ପ୍ୟାକେଜ୍‌ଗୁଡ଼ିକ [GitHub ର ସଂସ୍କରଣ ପୃଷ୍ଠା](https://github.com/DanielMendesSensei/VaultCenter/releases) ରୁ ମିଳେ, ସବୁବେଳେ ଡାଉନଲୋଡ୍ ଯାଞ୍ଚ କରିବା ପାଇଁ ଏକ `SHA256SUMS` ଫାଇଲ୍ ସହ।
 
 !!! tip "AI ଇନଷ୍ଟଲ୍ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି?"
-    ଆପଣ ଯଦି କମାଣ୍ଡ୍ ଚଲାଇପାରୁଥିବା ଏଜେଣ୍ଟ୍ ବ୍ୟବହାର କରନ୍ତି, ଯେପରି Claude Code କିମ୍ବା Codex, [ଇନଷ୍ଟଲେସନ୍ ଅନୁରୋଧ](ai-setup.md) କପି କରି କଥାବାର୍ତ୍ତାରେ ଅଠା ଦିଅନ୍ତୁ। ସେ ଏହି ପୃଷ୍ଠାର ପଦକ୍ଷେପଗୁଡ଼ିକ କରେ ଏବଂ କେବଳ ଆପଣ କରିପାରୁଥିବା ସ୍ଥାନରେ ଅଟକେ।
+    ଆପଣ ଯଦି କମାଣ୍ଡ୍ ଚଲାଇପାରୁଥିବା ଏଜେଣ୍ଟ୍ ବ୍ୟବହାର କରନ୍ତି, ଯେପରି Claude Code କିମ୍ବା Codex, [ଇନଷ୍ଟଲେସନ୍ ଅନୁରୋଧ](ai-setup.md) କପି କରି କଥାବାର୍ତ୍ତାରେ ପେଷ୍ଟ କରନ୍ତୁ। ସେ ଏହି ପୃଷ୍ଠାର ପଦକ୍ଷେପଗୁଡ଼ିକ କରେ ଏବଂ କେବଳ ଆପଣ କରିପାରୁଥିବା ସ୍ଥାନରେ ଅଟକେ।
 
 ## ଆବଶ୍ୟକତା {#requisitos}
 
@@ -40,26 +40,26 @@ sha256sum --check --ignore-missing SHA256SUMS
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian ଓ Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "ସମ୍ପୂର୍ଣ୍ଣ ପ୍ୟାକେଜ୍ (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     `~/.local/bin` `PATH` ରେ ଅଛି କି ଯାଞ୍ଚ କରନ୍ତୁ। ଡେସ୍କଟପ୍ `vaultcenter-desktop` ଦ୍ୱାରା ଖୋଲେ।
 
-`0.7.2` କୁ ଆପଣ ଡାଉନଲୋଡ୍ କରିଥିବା ସଂସ୍କରଣ ସହ ବଦଳାନ୍ତୁ। ଇନଷ୍ଟଲ୍ ପରେ, ଆପ୍ଲିକେସନ୍ ମେନୁରୁ VaultCenter ଖୋଲନ୍ତୁ ଏବଂ [ଆରମ୍ଭ](quickstart.md) ଅନୁସରଣ କରନ୍ତୁ।
+`0.7.3` କୁ ଆପଣ ଡାଉନଲୋଡ୍ କରିଥିବା ସଂସ୍କରଣ ସହ ବଦଳାନ୍ତୁ। ଇନଷ୍ଟଲ୍ ପରେ, ଆପ୍ଲିକେସନ୍ ମେନୁରୁ VaultCenter ଖୋଲନ୍ତୁ ଏବଂ [ଆରମ୍ଭ](quickstart.md) ଅନୁସରଣ କରନ୍ତୁ।
 
 !!! note "RPM ଓ DEB ପ୍ୟାକେଜ୍‌ରେ CLI"
     ସିଷ୍ଟମ୍ ପ୍ୟାକେଜ୍ CLI କୁ `/usr/lib/vaultcenter/bin` ରେ ରଖେ, ଯାହା `PATH` ବାହାରେ। ଟର୍ମିନାଲ୍‌ରେ `vaultcenter` ବ୍ୟବହାର କରିବାକୁ ଆପଣଙ୍କ ହୋମ୍ ଫୋଲ୍ଡରରେ ଏକ ଲିଙ୍କ୍ ତିଆରି କରନ୍ତୁ:

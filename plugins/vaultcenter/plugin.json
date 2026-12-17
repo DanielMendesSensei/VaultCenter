@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "vaultcenter",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Review local development secret requests together. Only the native VaultCenter app can approve them.",
   "author": {"name":"Daniel Mendes","url":"https://senseidanielmendes.com"},
   "homepage": "https://github.com/DanielMendesSensei/VaultCenter",

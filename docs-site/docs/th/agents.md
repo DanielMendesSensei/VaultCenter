@@ -78,8 +78,8 @@ title: เอเจนต์และ MCP
 - **ChatGPT Desktop และ Codex** ที่รองรับ[ปลั๊กอินในเครื่อง](https://developers.openai.com/plugins/deploy/desktop-only)ใช้แพ็กเกจ `vaultcenter-widget` จากหน้ารุ่น ซึ่งนำ MCP App มาในรูปปลั๊กอิน ปลั๊กอินจะถามโปรเจกต์ผ่าน Zenity ทุกคำขอ สร้างแผนที่ใน `~/.config/vaultcenter/projects.json` ด้วยสิทธิ์ `0600` ก่อน และตรวจสอบแพ็กเกจด้วย `SHA256SUMS`
 
 ```sh
-tar -xzf vaultcenter-widget-0.7.2-linux-x86_64.tar.gz -C "$HOME/.local/share"
-codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.2"
+tar -xzf vaultcenter-widget-0.7.3-linux-x86_64.tar.gz -C "$HOME/.local/share"
+codex plugin marketplace add "$HOME/.local/share/vaultcenter-plugins-0.7.3"
 codex plugin add vaultcenter@vaultcenter-local
 codex plugin list --marketplace vaultcenter-local
 ```

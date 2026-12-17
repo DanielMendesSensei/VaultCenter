@@ -24,7 +24,7 @@ VaultCenter আপনার কম্পিউটারে ডেভেলপম
 </figure>
 </div>
 
-<span class="vc-status">সংস্করণ 0.7.2 · Linux x86-64 · MIT লাইসেন্স</span>
+<span class="vc-status">সংস্করণ 0.7.3 · Linux x86-64 · MIT লাইসেন্স</span>
 
 ## কী কী করা যায় {#o-que-da-para-fazer}
 

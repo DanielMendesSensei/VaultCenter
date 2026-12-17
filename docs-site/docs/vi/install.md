@@ -40,26 +40,26 @@ Mỗi tập tin đã tải phải hiện `OK`. Tổng kiểm tra xác nhận b�
 === "Fedora (RPM)"
 
     ```sh
-    sudo dnf install ./VaultCenter-0.7.2-1.x86_64.rpm
+    sudo dnf install ./VaultCenter-0.7.3-1.x86_64.rpm
     ```
 
 === "Debian và Ubuntu (DEB)"
 
     ```sh
-    sudo apt install ./VaultCenter_0.7.2_amd64.deb
+    sudo apt install ./VaultCenter_0.7.3_amd64.deb
     ```
 
 === "Gói đầy đủ (tar.gz)"
 
     ```sh
-    tar -xzf vaultcenter-0.7.2-linux-x86_64.tar.gz
+    tar -xzf vaultcenter-0.7.3-linux-x86_64.tar.gz
     install -d -m 700 "$HOME/.local/bin"
-    install -m 755 vaultcenter-0.7.2-linux-x86_64/bin/* "$HOME/.local/bin/"
+    install -m 755 vaultcenter-0.7.3-linux-x86_64/bin/* "$HOME/.local/bin/"
     ```
 
     Hãy kiểm tra `~/.local/bin` đã nằm trong `PATH`. Ứng dụng máy tính mở bằng `vaultcenter-desktop`.
 
-Thay `0.7.2` bằng phiên bản bạn đã tải. Sau khi cài, mở VaultCenter từ menu ứng dụng và làm theo [phần bắt đầu](quickstart.md).
+Thay `0.7.3` bằng phiên bản bạn đã tải. Sau khi cài, mở VaultCenter từ menu ứng dụng và làm theo [phần bắt đầu](quickstart.md).
 
 !!! note "CLI trong các gói RPM và DEB"
     Các gói của hệ thống đặt CLI ở `/usr/lib/vaultcenter/bin`, nằm ngoài `PATH`. Để dùng `vaultcenter` trong terminal, hãy tạo một liên kết trong thư mục cá nhân của bạn:

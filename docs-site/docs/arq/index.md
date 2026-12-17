@@ -24,7 +24,7 @@ VaultCenter يحفظ أسرار التطوير في حاسوبك مشفّرة ب
 </figure>
 </div>
 
-<span class="vc-status">الإصدار 0.7.2 · Linux x86-64 · رخصة MIT</span>
+<span class="vc-status">الإصدار 0.7.3 · Linux x86-64 · رخصة MIT</span>
 
 ## واش تقدر دير {#o-que-da-para-fazer}
 

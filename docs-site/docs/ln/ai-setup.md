@@ -6,7 +6,7 @@ title: Kotia na lisungi ya AI na yo
 
 Soki osalelaka já ajɛnti ya AI oyo esalaka ba commande na komputɛr na yo, lokola Claude Code to Codex, akoki kotia nyonso mpo na yo. Kopiá masɛngi na nsima, tiká yango na lisolo ya sika na ajɛnti mpe tindá.
 
-Ajɛnti atalaka système, akitisaka kopi ya sika uta na GitHub, atalaka motuya SHA-256, atiaka, ameká na ba données ya ndakisa mpe akangisaka VaultCenter na nzela ya MCP. Soki Claude desktop to Codex ezali na komputɛr, akangisaka mpe [MCP App](agents.md#widget-e-revisao-em-lote), carte ya botali oyo emonanaka na lisolo. Atɛlɛmaka na bisika kaka yo okoki kosala: kosala commande na `sudo`, kosala mot de passe na app mpe kondima masɛngi ya liboso.
+Ajɛnti atalaka système, akitisaka version ya sika uta na GitHub, atalaka motuya SHA-256, atiaka, ameká na ba données ya ndakisa mpe akangisaka VaultCenter na nzela ya MCP. Soki Claude desktop to Codex ezali na komputɛr, akangisaka mpe [MCP App](agents.md#widget-e-revisao-em-lote), carte ya botali oyo emonanaka na lisolo. Atɛlɛmaka na bisika kaka yo okoki kosala: kosala commande na `sudo`, kosala mot de passe na app mpe kondima masɛngi ya liboso.
 
 !!! tip "Mpo na nini masɛngi ezali na Lingɛlɛ"
     Masɛngi elandi ASD-STE100, Lingɛlɛ ya mayele ya pɛtɛ oyo ebandaki na mikanda ya bobateli ya bandeke. Mobeko esɛngi ete bókoma na mokuse, likanisi moko na liloba moko, na maloba ya pɛtɛ oyo ekangami. Boye ajɛnti ayokaka eloko mosusu te. Masɛngi yango moko elobi na ajɛnti asolola na yo na lokota na yo.
@@ -165,7 +165,7 @@ Then tell me to do these two tasks:
 
 | Ntango | Nani asalaka | Likambo ekobima |
 | --- | --- | --- |
-| Botali mpe kokitisa | Ajɛnti | Amonisaka système oyo ezwami, kopi oyo eponami mpe ebimeli ya `sha256sum`. |
+| Botali mpe kokitisa | Ajɛnti | Amonisaka système oyo ezwami, version oyo eponami mpe ebimeli ya `sha256sum`. |
 | Kotia RPM to DEB | Yo | Ajɛnti amonisaka commande na `sudo` mpe azelaka ete yo osala yango. Paki `tar.gz` esɛngi matambi oyo te. |
 | Kofungola ya liboso | Yo | Yo osalaka mot de passe ya local na app. Ajɛnti asɛngaka mot de passe yango te mpe amonaka yango te. |
 | Mwango ya misala | Ajɛnti | Atuni bafolda nini ekɔta mpe akomaka `~/.config/vaultcenter/projects.json`. |
@@ -176,7 +176,7 @@ Then tell me to do these two tasks:
 Ajɛnti mingi bakɔtisaka serveur MCP ya sika kaka na lisolo ya sika. Na ndenge wana, ajɛnti atɛlɛmaka liboso ya masɛngi ya liboso mpe asɛngi ete ofungola lisolo mosusu na folda ya mosala mpe otia masɛngi lisusu, na maloba `Start at STEP 12`.
 
 !!! warning "Talá liboso ya kondima"
-    Ajɛnti asalaka ba commande na ndingisa ya mosaleli na yo. Tángá commande nyonso oyo apesi, mingi mingi oyo esalelaka `sudo`. Masɛngi ekitisaka kaka bafichier uta na lokasa ya bakopi ya VaultCenter na GitHub mpe etalaka motuya liboso ya kotia.
+    Ajɛnti asalaka ba commande na ndingisa ya mosaleli na yo. Tángá commande nyonso oyo apesi, mingi mingi oyo esalelaka `sudo`. Masɛngi ekitisaka kaka bafichier uta na lokasa ya ba version ya VaultCenter na GitHub mpe etalaka motuya liboso ya kotia.
 
 ## Nsima ya kotia {#depois-da-instalacao}
 

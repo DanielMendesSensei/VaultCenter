@@ -4,13 +4,13 @@ Mikakatano ya mbala mingi, elakisi nini mpe osala nini. Soki likambo na yo ezali
 
 ## Chaveiro ezali te {#chaveiro-indisponivel}
 
-Kofre ya local ebombaka fungola ya kobomba mabombi na chaveiro ya système. Na Linux, yango esɛngi session ya graphique na Secret Service, lokola GNOME Keyring.
+Kofre ya local ebombaka fungola ya chiffrement na chaveiro ya système. Na Linux, yango esɛngi session ya graphique na Secret Service, lokola GNOME Keyring.
 
 1. Talá soki okɔtaki na session ya graphique, na SSH kaka te.
 2. Fungolá chaveiro mpe meká lisusu.
 3. Soki eloko ya chaveiro ebungi, longola katalogi te mpe tiá app lisusu te: yango ezongisi fungola te. Batelá folda ya kala mpe zongisá sauvegarde na installation ya bokabwani, ndenge [motambwisi ya kofre ya local](local-vault.md#recuperar-em-outro-computador) emonisi.
 
-## App efungwami te: kopi ya glibc {#o-app-nao-abre-versao-da-glibc}
+## App efungwami te: version ya glibc {#o-app-nao-abre-versao-da-glibc}
 
 Ba build oyo ebimisami esɛngaka glibc 2.39 to ya sika koleka. Ba distribution ya kala emonisaka libunga na `GLIBC_2.39 not found`. Bongisá distribution to [salá uta na code](install.md#compilar).
 
@@ -24,7 +24,7 @@ Na mwango ya moko ya misala, serveur MCP epesaka bisaleli kaka ntango processus 
 
 - Talá soki client efungolaki session na folda ya mosala.
 - Talá soki folda ezali na `~/.config/vaultcenter/projects.json`.
-- Nsima ya kobongola baliyanganisi, bandisá session ya MCP lisusu. Session ya kala ekobi na kopi ya liboso.
+- Nsima ya kobongola baliyanganisi, bandisá session ya MCP lisusu. Session ya kala ekobi na révision ya liboso.
 
 Makambo mpenza ezali na [Bajɛnti mpe MCP](agents.md#usar-varios-projetos-locais-com-uma-configuracao).
 
@@ -34,7 +34,7 @@ Masɛngi oyo ezali kozela esilaka nsima ya miniti 15. Sɛngá lisusu ajɛnti mpe
 
 ## Carte emonani na bouton te {#o-cartao-aparece-sem-botoes}
 
-Na bakopi 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá lisusu na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na bakopi yango. Kopi 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Kofre ya local → Masɛngi ya AI** na app mpe ndimá kuna.
+Na ba version 0.6.0 mpe 0.7.0, carte ya MCP App etikalaka na "Review in VaultCenter", na **Talá lisusu na komputɛr oyo** te. Client ekangaka script ya carte mpo hash na yango na politique ya libateli (CSP) ya carte ezalaki ya kala na ba version yango. Version 0.7.1 ebongisi likambo yango: bongisá VaultCenter mpe bandisá client ya AI lisusu. Kino obongisi, masɛngi ezali naino malamu: fungolá **Kofre ya local → Masɛngi ya AI** na app mpe ndimá kuna.
 
 ## Sélécteur ya mosala emonani te {#o-seletor-de-projeto-nao-aparece}
 
@@ -47,7 +47,7 @@ Diagnostic esalelaka ba code misato ya kobima:
 | Code | Elakisi |
 | --- | --- |
 | `0` | Nyonso ezali malamu. |
-| `2` | Nkombo moko ezali te to programɛ moko esalaki na kopi ya kala. Bandisá programɛ lisusu to talá baliyanganisi. |
+| `2` | Nkombo moko ezali te to programɛ moko esalaki na version ya kala. Bandisá programɛ lisusu to talá baliyanganisi. |
 | `1` | Botuni ebuki, na ndakisa mpo na session ya AWS esili. |
 
 ## Kosala eboyami {#a-execucao-foi-recusada}
@@ -62,7 +62,7 @@ Bongisá login ya profil na `aws sso login --profile <perfil>` to `aws login --p
 
 ## Kotinda eboyaki ntalo moko {#a-importacao-recusou-um-valor}
 
-Kotinda ebongolaka ntalo ekeseni oyo ebombami já na esika ya kokende te. Poná nzela mosusu to talá oyo na mibale ezali malamu liboso ya kokoma kopi ya sika. Soki libunga ya réseau ekangi kosala ebele na AWS, talá `list` mpe `audit` liboso ya kosala lisusu.
+Kotinda ebongolaka ntalo ekeseni oyo ebombami já na esika ya kokende te. Poná nzela mosusu to talá oyo na mibale ezali malamu liboso ya kokoma version ya sika. Soki libunga ya réseau ekangi kosala ebele na AWS, talá `list` mpe `audit` liboso ya kosala lisusu.
 
 ## Mobongoli moko emonani mabe {#uma-traducao-parece-errada}
 
